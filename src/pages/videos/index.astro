@@ -3,41 +3,174 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import videos from '../../data/videos.json';
 ---
 
-<BaseLayout title="Videos y animaciones 3D" description="Colección curada de videos y maquetas 3D para ver en movimiento cómo funciona cada sistema y técnica.">
+<BaseLayout title="Animaciones y simuladores" description="Mirá cómo funcionan los motores, el turbo y el diferencial en vivo dentro de Turbo Garage Lab.">
   <div class="container section">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a>
       <span>/</span>
-      <span>Videos</span>
+      <span>Videos y animaciones</span>
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow magenta">En movimiento</span>
-      <h1>Videos y animaciones 3D</h1>
+      <span class="eyebrow magenta">En vivo · Sin salir de la web</span>
+      <h1>Animaciones y simuladores</h1>
       <p>
-        Accesos directos curados a animaciones 3D y pruebas en autos reales para complementar cada módulo del taller.
-        Cada tarjeta abre resultados filtrados en YouTube sin llenar la web de embeds pesados.
+        Controlá la velocidad y mirá en movimiento cómo trabajan el motor de 4 tiempos, el rotativo Wankel,
+        el turbo y el diferencial — todo directo desde la app y liviano para el celular.
       </p>
     </div>
 
-    <div class="grid grid-2" style="margin-bottom: 28px;">
+    <div class="grid grid-2" style="margin-bottom: 34px;">
+      <!-- 1. Motor 4 tiempos animado -->
+      <section class="card sim-card">
+        <div class="sim-head">
+          <span class="badge badge-cyan">Motor 4T · Ciclo Otto</span>
+          <span class="phase-pill" data-4t-phase>ADMISIÓN</span>
+        </div>
+        <h3>Motor de 4 tiempos en movimiento</h3>
+        <svg viewBox="0 0 260 270" class="sim-svg" aria-label="Animación de motor de 4 tiempos">
+          <rect width="260" height="270" rx="12" fill="#090d14"/>
+          <rect x="86" y="42" width="88" height="120" fill="#111826" stroke="#4f658c" stroke-width="2"/>
+          <rect x="88" y="44" width="84" height="44" fill="rgba(0,240,255,0.22)" data-4t-chamber/>
+          <circle cx="130" cy="48" r="9" fill="#fff3a1" opacity="0" data-4t-spark/>
+          <line x1="108" y1="22" x2="108" y2="44" stroke="#00f0ff" stroke-width="4" data-4t-vin/>
+          <line x1="152" y1="22" x2="152" y2="44" stroke="#ff5e1a" stroke-width="4" data-4t-vout/>
+          <circle cx="130" cy="210" r="38" fill="#111826" stroke="#3c4d6b" stroke-width="2"/>
+          <line x1="130" y1="210" x2="130" y2="188" stroke="#39ff88" stroke-width="6" stroke-linecap="round" data-4t-crank/>
+          <line x1="130" y1="120" x2="130" y2="188" stroke="#7c93bd" stroke-width="7" stroke-linecap="round" data-4t-rod/>
+          <rect x="92" y="96" width="76" height="32" rx="4" fill="#2b384e" stroke="#00f0ff" stroke-width="2" data-4t-piston/>
+          <circle cx="130" cy="210" r="6" fill="#39ff88"/>
+        </svg>
+        <div class="sim-controls">
+          <button type="button" class="btn btn-sm btn-primary" data-4t-toggle>Pausar</button>
+          <label class="speed-label">
+            RPM
+            <input type="range" min="0.4" max="3" step="0.2" value="1.2" data-4t-speed />
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Motor rotativo Wankel animado -->
+      <section class="card sim-card">
+        <div class="sim-head">
+          <span class="badge badge-amber">Wankel · Rotativo</span>
+          <span class="phase-pill amber">3 CICLOS / VUELTA</span>
+        </div>
+        <h3>Rotor Wankel girando</h3>
+        <svg viewBox="0 0 260 270" class="sim-svg" aria-label="Animación de motor rotativo Wankel">
+          <rect width="260" height="270" rx="12" fill="#090d14"/>
+          <path d="M68 72 Q130 34 192 72 Q238 135 192 198 Q130 236 68 198 Q22 135 68 72 Z"
+                fill="#111826" stroke="#00f0ff" stroke-width="2.6"/>
+          <text x="220" y="108" fill="#00f0ff" font-family="monospace" font-size="9">ADM</text>
+          <text x="220" y="166" fill="#ff5e1a" font-family="monospace" font-size="9">ESC</text>
+          <circle cx="38" cy="135" r="5" fill="#ff2e63"/>
+          <g data-wankel-rotor transform="translate(130,135)">
+            <path d="M0 -52 Q48 12 44 30 Q0 46 -44 30 Q-48 12 0 -52 Z"
+                  fill="#243045" stroke="#ff8c1a" stroke-width="2.6"/>
+            <circle cx="0" cy="-52" r="5" fill="#39ff88"/>
+            <circle cx="44" cy="30" r="5" fill="#39ff88"/>
+            <circle cx="-44" cy="30" r="5" fill="#39ff88"/>
+            <circle cx="0" cy="0" r="14" fill="#0d111a" stroke="#9aa4b8" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="sim-controls">
+          <button type="button" class="btn btn-sm btn-primary" data-wk-toggle>Pausar</button>
+          <label class="speed-label">
+            Velocidad
+            <input type="range" min="0.4" max="3" step="0.2" value="1" data-wk-speed />
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. Sistema Turbo animado -->
+      <section class="card sim-card">
+        <div class="sim-head">
+          <span class="badge badge-magenta">Sobrealimentación</span>
+          <span class="phase-pill" data-tb-boost>0.65 bar</span>
+        </div>
+        <h3>Turbina y compresor en vivo</h3>
+        <svg viewBox="0 0 260 220" class="sim-svg" aria-label="Animación de un turbocompresor">
+          <rect width="260" height="220" rx="12" fill="#090d14"/>
+          <text x="24" y="28" fill="#00f0ff" font-family="monospace" font-size="9">COMPRESOR (FRÍO)</text>
+          <text x="166" y="28" fill="#ff5e1a" font-family="monospace" font-size="9">TURBINA (ESCAPE)</text>
+          <rect x="82" y="102" width="96" height="16" rx="4" fill="#1e2738" stroke="#39ff88" stroke-width="2"/>
+          <circle cx="70" cy="110" r="42" fill="#112030" stroke="#00f0ff" stroke-width="2.5"/>
+          <g data-tb-comp transform="translate(70,110)">
+            <line x1="-26" y1="0" x2="26" y2="0" stroke="#00f0ff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="0" y1="-26" x2="0" y2="26" stroke="#00f0ff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-18" y1="-18" x2="18" y2="18" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="18" y1="-18" x2="-18" y2="18" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <circle cx="190" cy="110" r="42" fill="#2b1615" stroke="#ff5e1a" stroke-width="2.5"/>
+          <g data-tb-turb transform="translate(190,110)">
+            <line x1="-26" y1="0" x2="26" y2="0" stroke="#ff5e1a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="0" y1="-26" x2="0" y2="26" stroke="#ff5e1a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-18" y1="-18" x2="18" y2="18" stroke="#ff5e1a" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="18" y1="-18" x2="-18" y2="18" stroke="#ff5e1a" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <text x="130" y="186" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="9">Subí el acelerador para ver cómo carga el turbo</text>
+        </svg>
+        <div class="sim-controls">
+          <label class="speed-label" style="width:100%;">
+            Acelerador / Boost
+            <input type="range" min="0.2" max="3" step="0.1" value="1" data-tb-slider />
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. Diferencial en curva -->
+      <section class="card sim-card">
+        <div class="sim-head">
+          <span class="badge badge-lime">Transmisión</span>
+          <span class="phase-pill amber" data-df-mode>RECTA</span>
+        </div>
+        <h3>Diferencial: recta vs curva</h3>
+        <svg viewBox="0 0 260 220" class="sim-svg" aria-label="Animación de diferencial repartiendo velocidad entre ruedas">
+          <rect width="260" height="220" rx="12" fill="#090d14"/>
+          <rect x="44" y="102" width="172" height="14" rx="4" fill="#1a2434" stroke="#00f0ff" stroke-width="1.8"/>
+          <g data-df-left transform="translate(44,109)">
+            <rect x="-12" y="-36" width="24" height="72" rx="6" fill="#162436" stroke="#00f0ff" stroke-width="2.4"/>
+            <line x1="-10" y1="0" x2="10" y2="0" stroke="#39ff88" stroke-width="3"/>
+          </g>
+          <g data-df-right transform="translate(216,109)">
+            <rect x="-12" y="-36" width="24" height="72" rx="6" fill="#162436" stroke="#00f0ff" stroke-width="2.4"/>
+            <line x1="-10" y1="0" x2="10" y2="0" stroke="#39ff88" stroke-width="3"/>
+          </g>
+          <rect x="104" y="84" width="52" height="50" rx="10" fill="#231826" stroke="#ff2e63" stroke-width="2.4"/>
+          <text x="130" y="112" text-anchor="middle" fill="#ff2e63" font-family="monospace" font-size="9" font-weight="700">DIFF</text>
+          <text x="44" y="168" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="9" data-df-lrpm>100 RPM</text>
+          <text x="216" y="168" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="9" data-df-rrpm>100 RPM</text>
+          <rect x="20" y="182" width="48" height="10" rx="5" fill="#1f2636"/>
+          <rect x="20" y="182" width="24" height="10" rx="5" fill="#39ff88" data-df-lbar/>
+          <rect x="192" y="182" width="48" height="10" rx="5" fill="#1f2636"/>
+          <rect x="192" y="182" width="24" height="10" rx="5" fill="#39ff88" data-df-rbar/>
+        </svg>
+        <div class="sim-controls">
+          <button type="button" class="btn btn-sm btn-primary" data-df-btn="recta">Recta</button>
+          <button type="button" class="btn btn-sm" data-df-btn="curva">Curva izq.</button>
+          <button type="button" class="btn btn-sm" data-df-btn="hielo">Abierto en hielo</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow amber">Para ver en autos reales</span>
+        <h2>Búsquedas curadas en YouTube</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom: 24px;">
       {videos.map((v) => (
-        <a href={v.url} target="_blank" rel="noopener noreferrer" class={`card accent-${v.acento} video-card`}>
-          <div class="video-meta">
+        <a href={v.url} target="_blank" rel="noopener noreferrer" class={`card accent-${v.acento}`}>
+          <div class="sim-head">
             <span class={`badge badge-${v.acento}`}>{v.categoria}</span>
-            <span class="play-pill" aria-hidden="true">▶ Ver en YouTube</span>
+            <span class="play-pill">↗ YouTube</span>
           </div>
           <h3>{v.titulo}</h3>
           <p>{v.desc}</p>
         </a>
       ))}
-    </div>
-
-    <div class="card">
-      <span class="badge badge-cyan">Comunidad</span>
-      <h3>¿Tenés un video propio o uno buenísimo para recomendar?</h3>
-      <p>Mandanos el link por ticket y lo evaluamos para sumarlo a esta sección.</p>
-      <a href="/contacto/" class="btn btn-primary btn-sm" style="width: fit-content;">Sugerir un video</a>
     </div>
   </div>
 </BaseLayout>
@@ -51,16 +184,62 @@ import videos from '../../data/videos.json';
     max-width: 68ch;
   }
 
-  .video-card {
-    gap: 10px;
+  .sim-card {
+    gap: 12px;
   }
 
-  .video-meta {
+  .sim-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+  }
+
+  .phase-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--cyan);
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--cyan-soft);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+  }
+
+  .phase-pill.amber {
+    color: var(--amber);
+    background: var(--amber-soft);
+    border-color: rgba(255, 140, 26, 0.3);
+  }
+
+  .sim-svg {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .speed-label {
+    flex: 1 1 150px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .speed-label input[type='range'] {
+    flex: 1;
+    accent-color: var(--cyan);
   }
 
   .play-pill {
@@ -69,3 +248,134 @@ import videos from '../../data/videos.json';
     color: var(--cyan);
   }
 </style>
+
+<script>
+  const piston = document.querySelector<SVGRectElement>('[data-4t-piston]');
+  const rod = document.querySelector<SVGLineElement>('[data-4t-rod]');
+  const crank = document.querySelector<SVGLineElement>('[data-4t-crank]');
+  const chamber = document.querySelector<SVGRectElement>('[data-4t-chamber]');
+  const spark = document.querySelector<SVGCircleElement>('[data-4t-spark]');
+  const vIn = document.querySelector<SVGLineElement>('[data-4t-vin]');
+  const vOut = document.querySelector<SVGLineElement>('[data-4t-vout]');
+  const phaseEl = document.querySelector<HTMLElement>('[data-4t-phase]');
+  const toggle4t = document.querySelector<HTMLButtonElement>('[data-4t-toggle]');
+  const speed4t = document.querySelector<HTMLInputElement>('[data-4t-speed]');
+
+  let run4t = true;
+  let angle4t = 0;
+
+  toggle4t?.addEventListener('click', () => {
+    run4t = !run4t;
+    toggle4t.textContent = run4t ? 'Pausar' : 'Reanudar';
+  });
+
+  const rotor = document.querySelector<SVGGElement>('[data-wankel-rotor]');
+  const toggleWk = document.querySelector<HTMLButtonElement>('[data-wk-toggle]');
+  const speedWk = document.querySelector<HTMLInputElement>('[data-wk-speed]');
+  let runWk = true;
+  let angleWk = 0;
+
+  toggleWk?.addEventListener('click', () => {
+    runWk = !runWk;
+    toggleWk.textContent = runWk ? 'Pausar' : 'Reanudar';
+  });
+
+  const compWheel = document.querySelector<SVGGElement>('[data-tb-comp]');
+  const turbWheel = document.querySelector<SVGGElement>('[data-tb-turb]');
+  const tbSlider = document.querySelector<HTMLInputElement>('[data-tb-slider]');
+  const tbBoost = document.querySelector<HTMLElement>('[data-tb-boost]');
+  let angleTb = 0;
+
+  const dfModeEl = document.querySelector<HTMLElement>('[data-df-mode]');
+  const dfL = document.querySelector<HTMLElement>('[data-df-lrpm]');
+  const dfR = document.querySelector<HTMLElement>('[data-df-rrpm]');
+  const dfLBar = document.querySelector<SVGRectElement>('[data-df-lbar]');
+  const dfRBar = document.querySelector<SVGRectElement>('[data-df-rbar]');
+  const dfBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-df-btn]'));
+
+  const dfStates: Record<string, { label: string; l: number; r: number }> = {
+    recta: { label: 'RECTA', l: 100, r: 100 },
+    curva: { label: 'CURVA IZQ.', l: 65, r: 135 },
+    hielo: { label: 'ABIERTO / HIELO', l: 195, r: 5 },
+  };
+  let dfCur = dfStates.recta;
+  const applyDf = (key: string) => {
+    dfCur = dfStates[key] || dfStates.recta;
+    if (dfModeEl) dfModeEl.textContent = dfCur.label;
+    if (dfL) dfL.textContent = `${dfCur.l} RPM`;
+    if (dfR) dfR.textContent = `${dfCur.r} RPM`;
+    if (dfLBar) dfLBar.setAttribute('width', String(Math.round((dfCur.l / 200) * 48)));
+    if (dfRBar) dfRBar.setAttribute('width', String(Math.round((dfCur.r / 200) * 48)));
+    dfBtns.forEach((b) => {
+      b.classList.toggle('btn-primary', b.dataset.dfBtn === key);
+    });
+  };
+  dfBtns.forEach((b) => b.addEventListener('click', () => applyDf(b.dataset.dfBtn!)));
+
+  function tick() {
+    if (run4t) {
+      const sp = parseFloat(speed4t?.value || '1.2');
+      angle4t = (angle4t + 0.045 * sp) % (Math.PI * 4);
+      const deg = (angle4t * 180) / Math.PI;
+      const cx = 130 + Math.sin(angle4t) * 24;
+      const cy = 210 - Math.cos(angle4t) * 24;
+      const py = 74 + (1 - Math.cos(angle4t)) * 26;
+
+      piston?.setAttribute('y', String(py));
+      crank?.setAttribute('x2', String(cx));
+      crank?.setAttribute('y2', String(cy));
+      rod?.setAttribute('x1', '130');
+      rod?.setAttribute('y1', String(py + 18));
+      rod?.setAttribute('x2', String(cx));
+      rod?.setAttribute('y2', String(cy));
+      chamber?.setAttribute('height', String(Math.max(8, py - 44)));
+
+      if (deg < 180) {
+        if (phaseEl) phaseEl.textContent = 'ADMISIÓN';
+        chamber?.setAttribute('fill', 'rgba(0,240,255,0.28)');
+        vIn?.setAttribute('y2', '54');
+        vOut?.setAttribute('y2', '44');
+        spark?.setAttribute('opacity', '0');
+      } else if (deg < 360) {
+        if (phaseEl) phaseEl.textContent = 'COMPRESIÓN';
+        chamber?.setAttribute('fill', 'rgba(255,140,26,0.34)');
+        vIn?.setAttribute('y2', '44');
+        vOut?.setAttribute('y2', '44');
+        spark?.setAttribute('opacity', deg > 342 ? '1' : '0');
+      } else if (deg < 540) {
+        if (phaseEl) phaseEl.textContent = 'COMBUSTIÓN';
+        chamber?.setAttribute('fill', 'rgba(255,46,99,0.42)');
+        vIn?.setAttribute('y2', '44');
+        vOut?.setAttribute('y2', '44');
+        spark?.setAttribute('opacity', deg < 395 ? '1' : '0');
+      } else {
+        if (phaseEl) phaseEl.textContent = 'ESCAPE';
+        chamber?.setAttribute('fill', 'rgba(255,94,26,0.22)');
+        vIn?.setAttribute('y2', '44');
+        vOut?.setAttribute('y2', '54');
+        spark?.setAttribute('opacity', '0');
+      }
+    }
+
+    if (runWk) {
+      const wsp = parseFloat(speedWk?.value || '1');
+      angleWk = (angleWk + 1.2 * wsp) % 360;
+      const ox = 130 + Math.cos((angleWk * 3 * Math.PI) / 180) * 6;
+      const oy = 135 + Math.sin((angleWk * 3 * Math.PI) / 180) * 6;
+      rotor?.setAttribute('transform', `translate(${ox.toFixed(1)},${oy.toFixed(1)}) rotate(${angleWk.toFixed(1)})`);
+    }
+
+    const tbSp = parseFloat(tbSlider?.value || '1');
+    angleTb = (angleTb + 4 * tbSp) % 360;
+    compWheel?.setAttribute('transform', `translate(70,110) rotate(${angleTb})`);
+    turbWheel?.setAttribute('transform', `translate(190,110) rotate(${angleTb})`);
+    if (tbBoost) {
+      const bar = (tbSp * 0.65).toFixed(2);
+      tbBoost.textContent = `${bar} bar`;
+    }
+
+    requestAnimationFrame(tick);
+  }
+  applyDf('recta');
+  requestAnimationFrame(tick);
+</script>

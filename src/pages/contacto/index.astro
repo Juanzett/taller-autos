@@ -60,8 +60,8 @@ const endpoint = sitio.contacto.formEndpoint;
       </label>
 
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Generar ticket y enviar</button>
-        <span class="mono-dim">Destino: {email}</span>
+        <button type="submit" class="btn btn-primary" data-ticket-submit>Enviar ticket</button>
+        <span class="mono-dim">Envío directo a {email}</span>
       </div>
     </form>
 
@@ -195,6 +195,7 @@ const endpoint = sitio.contacto.formEndpoint;
   import { trackEvent } from '../../lib/analytics';
 
   const form = document.querySelector<HTMLFormElement>('[data-ticket-form]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-ticket-submit]');
   const doneBox = document.querySelector<HTMLElement>('[data-ticket-done]');
   const idOut = document.querySelector<HTMLElement>('[data-ticket-id-out]');
   const statusOut = document.querySelector<HTMLElement>('[data-ticket-status]');
@@ -245,6 +246,11 @@ const endpoint = sitio.contacto.formEndpoint;
     if (mailtoLink) mailtoLink.href = mailtoHref;
     if (doneBox) doneBox.hidden = false;
 
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+
     trackEvent('sugerencia_enviada', { categoria });
 
     if (endpoint) {
@@ -252,22 +258,53 @@ const endpoint = sitio.contacto.formEndpoint;
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ticketId, categoria, nombre, correo, link, mensaje, _subject: subject }),
+          body: JSON.stringify({
+            ticketId,
+            categoria,
+            nombre,
+            email: correo,
+            link: link || 'No informado',
+            mensaje,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+          }),
         });
-        if (res.ok && statusOut) {
-          statusOut.textContent = '¡Enviado directamente a la casilla! Guardá este número de ticket.';
+        const json = await res.json().catch(() => ({}));
+        const msg = String(json?.message || '');
+
+        if (res.ok && json?.success !== 'false') {
+          if (statusOut) {
+            statusOut.textContent = `¡Ticket enviado directo a ${email}! Guardá tu número (${ticketId}) para seguimiento.`;
+          }
           form.reset();
-          return;
+        } else if (msg.toLowerCase().includes('activation') || msg.toLowerCase().includes('confirm')) {
+          if (statusOut) {
+            statusOut.textContent = `¡Casi listo! El envío directo necesita activación única: revisá la casilla ${email} y hacé clic en "Activate Form" en el correo de FormSubmit.`;
+          }
+        } else if (statusOut) {
+          statusOut.textContent = `No se pudo confirmar el envío automático (${msg || 'error de red'}). Podés copiar el ticket o usar "Abrir correo" como respaldo.`;
         }
       } catch {
-        // Fallback to mailto below
+        if (statusOut) {
+          statusOut.textContent = 'Hubo un problema de conexión con el envío automático. Podés copiar el ticket o usar "Abrir correo" como respaldo.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar ticket';
+        }
       }
+      return;
     }
 
     if (statusOut) {
-      statusOut.textContent = `Abrimos tu app de correo lista para enviar a ${email}. Si no se abrió, usá el botón "Abrir correo" o copiá el ticket.`;
+      statusOut.textContent = `Ticket generado. Podés enviarlo con "Abrir correo" o copiar el texto.`;
     }
-    window.location.href = mailtoHref;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar ticket';
+    }
   });
 
   copyBtn?.addEventListener('click', async () => {
