@@ -5,6 +5,8 @@ import turbo from '../../data/sistemas/turbo.json';
 import diferencial from '../../data/sistemas/diferencial.json';
 import cajaManual from '../../data/sistemas/caja-manual.json';
 import frenos from '../../data/sistemas/frenos.json';
+import suspension from '../../data/sistemas/suspension.json';
+import inyeccion from '../../data/sistemas/inyeccion.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 const sistemas: SistemaMecanico[] = [
@@ -13,11 +15,13 @@ const sistemas: SistemaMecanico[] = [
   diferencial as SistemaMecanico,
   cajaManual as SistemaMecanico,
   frenos as SistemaMecanico,
+  suspension as SistemaMecanico,
+  inyeccion as SistemaMecanico,
 ];
 
 const proximos = [
-  { nombre: 'Suspensión coilover', desc: 'Espiral, amortiguador, copela, camber, caster y convergencia.' },
-  { nombre: 'Inyección electrónica', desc: 'Sensores MAF/MAP, sonda lambda, riel, inyectores y ECU.' },
+  { nombre: 'Motor rotativo Wankel', desc: 'Rotor triangular, estator epitrocoidal, sellos apex y ventajas/contras.' },
+  { nombre: 'Sistema híbrido / F1', desc: 'Motor térmico, MGU-K, batería y regeneración en frenada.' },
 ];
 ---
 

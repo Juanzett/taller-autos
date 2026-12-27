@@ -1,0 +1,117 @@
+{
+  "id": "suspension",
+  "nombre": "Suspensión coilover",
+  "subtitulo": "Sistema interactivo · Chasis y geometría",
+  "descripcion": "Identificá las piezas clave de una suspensión deportiva regulable y entendé cómo afectan el agarre, el rolido y el manejo.",
+  "svg": "/svg/suspension.svg",
+  "piezas": [
+    {
+      "id": "copela",
+      "nombre": "Copela (top hat)",
+      "funcion": "Fija el conjunto de suspensión al chasis. En coilovers deportivos permite regular la caída (camber) mediante correderas o rótulas.",
+      "pista": "Es el soporte superior rosa atornillado a la torre del amortiguador.",
+      "x": 50,
+      "y": 14
+    },
+    {
+      "id": "espiral",
+      "nombre": "Espiral (muelle)",
+      "funcion": "Soporta el peso del auto y absorbe la energía de los baches. Su dureza (spring rate) determina cuánto se inclina el chasis.",
+      "pista": "Es el resorte en zigzag naranja que rodea al amortiguador.",
+      "x": 45,
+      "y": 37
+    },
+    {
+      "id": "amortiguador",
+      "nombre": "Amortiguador",
+      "funcion": "Controla y frena las oscilaciones del espiral (compresión y rebote) para que el auto no quede rebotando y la rueda copie el piso.",
+      "pista": "Es el cuerpo cilíndrico azul dentro del espiral.",
+      "x": 50,
+      "y": 60
+    },
+    {
+      "id": "estabilizadora",
+      "nombre": "Barra estabilizadora",
+      "funcion": "Conecta el lado izquierdo y derecho del mismo eje para reducir el rolido (inclinación lateral) en curva.",
+      "pista": "Es la barra horizontal cian que conecta hacia el brazo inferior.",
+      "x": 28,
+      "y": 67
+    },
+    {
+      "id": "brazo-control",
+      "nombre": "Brazo de control (parrilla)",
+      "funcion": "Vincula el subchasis con la mangueta manteniendo la geometría de la rueda mientras sube y baja.",
+      "pista": "Es la barra horizontal verde de la parte baja.",
+      "x": 36,
+      "y": 80.5
+    },
+    {
+      "id": "mangueta",
+      "nombre": "Mangueta (portamazas)",
+      "funcion": "Pieza central donde se montan el rulemán de rueda, la pinza de freno, la dirección y los brazos de suspensión.",
+      "pista": "Es la pieza gris a la derecha que sostiene el eje de la rueda.",
+      "x": 66,
+      "y": 75
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "sus-1",
+      "texto": "¿Qué diferencia cumple el espiral respecto al amortiguador?",
+      "opciones": [
+        "El espiral frena las ruedas y el amortiguador acelera",
+        "El espiral sostiene el peso y absorbe el golpe; el amortiguador controla el rebote y las oscilaciones",
+        "Ambos hacen exactamente lo mismo",
+        "El amortiguador reemplaza al diferencial"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin amortiguador, un auto con solo espirales seguiría rebotando durante segundos después de cada loma de burro.",
+      "dificultad": 1
+    },
+    {
+      "id": "sus-2",
+      "texto": "¿Qué es el 'camber' (caída) negativo en las ruedas?",
+      "opciones": [
+        "Cuando la parte superior de la rueda se inclina ligeramente hacia adentro del auto",
+        "Cuando las ruedas apuntan hacia afuera en recta",
+        "Cuando las ruedas traseras están desinfladas",
+        "Cuando el auto está más alto atrás"
+      ],
+      "correcta": 0,
+      "explicacion": "El camber negativo ayuda a que el neumático exterior apoye plano al doblar fuerte, aumentando el agarre lateral en curva.",
+      "dificultad": 1
+    },
+    {
+      "id": "sus-3",
+      "texto": "¿Para qué sirve principalmente una barra estabilizadora más gruesa adelante?",
+      "opciones": [
+        "Para hacer el auto más bajo",
+        "Para reducir el rolido lateral en curva (y endurecer relativamente el eje delantero, tendiendo ligeramente al subviraje)",
+        "Para aumentar la velocidad final",
+        "Para suavizar los pozos en línea recta"
+      ],
+      "correcta": 1,
+      "explicacion": "La estabilizadora transfiere carga lateral entre ambas ruedas del mismo eje: más rígida adelante = menos rolido pero más tendencia a ir de trompa.",
+      "dificultad": 2
+    },
+    {
+      "id": "sus-4",
+      "texto": "¿Por qué una suspensión excesivamente dura puede ser MÁS lenta en una pista bacheada?",
+      "opciones": [
+        "Porque aumenta el peso del motor",
+        "Porque las ruedas pierden contacto con el asfalto al rebotar sobre las irregularidades, reduciendo el agarre real",
+        "Porque gasta menos las cubiertas",
+        "Porque anula el servofreno"
+      ],
+      "correcta": 1,
+      "explicacion": "El objetivo de la suspensión es mantener el neumático pegado al piso todo el tiempo posible, no simplemente ser lo más dura posible.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Coilover",
+    "https://en.wikipedia.org/wiki/Camber_angle",
+    "https://en.wikipedia.org/wiki/Anti-roll_bar"
+  ],
+  "verificado": true
+}

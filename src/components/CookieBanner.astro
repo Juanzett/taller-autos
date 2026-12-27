@@ -1,0 +1,117 @@
+---
+import sitio from '../data/sitio.json';
+
+const gaId = sitio.gaMeasurementId || '';
+---
+
+<div class="consent-banner" data-consent-banner hidden role="dialog" aria-label="Preferencias de analítica">
+  <div class="consent-text">
+    <strong>Privacidad</strong>
+    <p>Usamos métricas anónimas (sin datos personales) para saber qué módulos sirven más. Solo se activan si aceptás.</p>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-sm" data-consent-reject>Rechazar</button>
+    <button type="button" class="btn btn-primary btn-sm" data-consent-accept>Aceptar</button>
+  </div>
+</div>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(var(--nav-bottom-h) + 12px);
+    z-index: 60;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: rgba(16, 20, 30, 0.97);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .consent-banner[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .consent-banner {
+      bottom: 20px;
+    }
+  }
+
+  .consent-text {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+  }
+
+  .consent-text strong {
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 8px;
+  }
+</style>
+
+<script define:vars={{ gaId }}>
+  const KEY = 'tgl_analytics_consent';
+  const banner = document.querySelector('[data-consent-banner]');
+  const acceptBtn = document.querySelector('[data-consent-accept]');
+  const rejectBtn = document.querySelector('[data-consent-reject]');
+
+  function loadGA() {
+    if (!gaId || window.__TGL_GA_ID) return;
+    window.__TGL_GA_ID = gaId;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
+
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(s);
+  }
+
+  window.__TGL_TRACK = function (evento, params) {
+    if (localStorage.getItem(KEY) !== 'granted') return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', evento, params || {});
+    }
+  };
+
+  const saved = localStorage.getItem(KEY);
+  if (saved === 'granted') {
+    loadGA();
+  } else if (!saved && gaId && banner) {
+    banner.hidden = false;
+  }
+
+  acceptBtn?.addEventListener('click', () => {
+    localStorage.setItem(KEY, 'granted');
+    if (banner) banner.hidden = true;
+    loadGA();
+  });
+
+  rejectBtn?.addEventListener('click', () => {
+    localStorage.setItem(KEY, 'denied');
+    if (banner) banner.hidden = true;
+  });
+</script>

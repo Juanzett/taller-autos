@@ -1,0 +1,15 @@
+{
+  "nombre": "Turbo Garage Lab",
+  "url": "https://turbo-garage-lab.web.app",
+  "contacto": {
+    "email": "juan.nunez00@hotmail.com",
+    "formEndpoint": ""
+  },
+  "donaciones": {
+    "cafecito": "",
+    "mercadopago": "",
+    "kofi": "",
+    "paypal": ""
+  },
+  "gaMeasurementId": ""
+}

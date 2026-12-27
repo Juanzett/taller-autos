@@ -1,0 +1,112 @@
+{
+  "id": "inyeccion",
+  "nombre": "Inyección electrónica (EFI)",
+  "subtitulo": "Sistema interactivo · Electrónica y mezcla",
+  "descripcion": "Descubrí cómo la computadora del motor (ECU) lee el aire que entra, calcula el combustible exacto y corrige la mezcla mirando el escape.",
+  "svg": "/svg/inyeccion.svg",
+  "piezas": [
+    {
+      "id": "maf",
+      "nombre": "Sensor MAF / MAP",
+      "funcion": "Mide cuánta masa de aire (MAF) o qué presión hay en el múltiple (MAP) para que la ECU sepa cuánto combustible corresponde inyectar.",
+      "pista": "Es el sensor azul al inicio del conducto de aire a la izquierda.",
+      "x": 20.5,
+      "y": 31
+    },
+    {
+      "id": "mariposa",
+      "nombre": "Cuerpo de aceleración",
+      "funcion": "Regula la cantidad de aire que entra al motor según cuánto pisás el pedal del acelerador.",
+      "pista": "Es el cuerpo circular con la válvula inclinada naranja antes del riel.",
+      "x": 42,
+      "y": 31
+    },
+    {
+      "id": "riel",
+      "nombre": "Riel de combustible",
+      "funcion": "Distribuye la nafta presurizada de forma pareja hacia todos los inyectores.",
+      "pista": "Es el tubo horizontal naranja arriba de los inyectores.",
+      "x": 73,
+      "y": 27.5
+    },
+    {
+      "id": "inyector",
+      "nombre": "Inyector",
+      "funcion": "Válvula electromagnética que pulveriza combustible en el conducto o directo en la cámara durante los milisegundos que ordena la ECU.",
+      "pista": "Son los cilindros verticales rosas debajo del riel.",
+      "x": 73,
+      "y": 37
+    },
+    {
+      "id": "lambda",
+      "nombre": "Sonda lambda (sensor O₂)",
+      "funcion": "Mide el oxígeno restante en los gases de escape para decirle a la ECU si la mezcla está rica (mucha nafta) o pobre (demasiado aire).",
+      "pista": "Es el sensor verde ubicado en el tubo de escape abajo a la derecha.",
+      "x": 73,
+      "y": 75
+    },
+    {
+      "id": "ecu",
+      "nombre": "ECU (computadora)",
+      "funcion": "Cerebro del motor: lee sensores decenas de veces por segundo y controla pulso de inyección, avance de encendido y presión de turbo.",
+      "pista": "Es el módulo rectangular rosa en la parte inferior izquierda.",
+      "x": 34,
+      "y": 73
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "iny-1",
+      "texto": "¿Qué relación aire-combustible aproximada busca un motor naftero estándar en crucero (estequiométrica)?",
+      "opciones": ["14.7 : 1", "5 : 1", "30 : 1", "1 : 1"],
+      "correcta": 0,
+      "explicacion": "Para nafta estándar, 14,7 partes de aire por 1 de combustible permiten una combustión completa y óptima para el catalizador.",
+      "dificultad": 1
+    },
+    {
+      "id": "iny-2",
+      "texto": "¿Qué indica una mezcla 'pobre' (lean) bajo carga o turbo?",
+      "opciones": [
+        "Demasiado combustible respecto al aire",
+        "Demasiado aire (o poco combustible), lo que sube peligrosamente la temperatura y riesgo de detonación",
+        "Batería baja",
+        "Exceso de aceite en el cárter"
+      ],
+      "correcta": 1,
+      "explicacion": "Ir pobre a pleno gas/boost puede recalentar pistones y válvulas en pocos segundos.",
+      "dificultad": 2
+    },
+    {
+      "id": "iny-3",
+      "texto": "¿Qué ventaja aporta una sonda lambda 'wideband' (banda ancha) frente a una 'narrowband'?",
+      "opciones": [
+        "Mide con precisión valores lejos de 14.7:1 (crucial para afinar motores turbo o preparados)",
+        "Solo funciona en autos diésel",
+        "Reemplaza la bujía",
+        "No requiere cableado"
+      ],
+      "correcta": 0,
+      "explicacion": "Una narrowband solo indica 'rica o pobre' alrededor de 14.7:1; la wideband lee el valor exacto AFR/lambda en todo el rango.",
+      "dificultad": 2
+    },
+    {
+      "id": "iny-4",
+      "texto": "¿Qué significa 'reprogramar' (remap / tune) la ECU?",
+      "opciones": [
+        "Cambiar el tamaño físico del motor",
+        "Ajustar los mapas de combustible, encendido y boost para optimizar rendimiento y seguridad según las modificaciones del auto",
+        "Desconectar los sensores de seguridad",
+        "Borrar los kilómetros del tablero"
+      ],
+      "correcta": 1,
+      "explicacion": "Al cambiar escape, turbo o inyectores cambia el flujo de aire; el mapa de la ECU debe recalibrarse para mantener la mezcla segura.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Electronic_fuel_injection",
+    "https://en.wikipedia.org/wiki/Air%E2%80%93fuel_ratio",
+    "https://en.wikipedia.org/wiki/Oxygen_sensor"
+  ],
+  "verificado": true
+}

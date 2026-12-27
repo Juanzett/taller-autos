@@ -42,7 +42,10 @@ const preguntasJson = JSON.stringify(preguntas);
     <span class="badge badge-lime" data-quiz-result-badge>Completado</span>
     <h3 data-quiz-result-title></h3>
     <p data-quiz-result-text></p>
-    <button type="button" class="btn btn-primary" data-quiz-retry>Volver a intentar</button>
+    <div class="result-actions">
+      <button type="button" class="btn btn-primary" data-quiz-retry>Volver a intentar</button>
+      <button type="button" class="btn" data-quiz-share>Compartir puntaje</button>
+    </div>
   </div>
 </section>
 
@@ -163,10 +166,17 @@ const preguntasJson = JSON.stringify(preguntas);
   .quiz-result[hidden] {
     display: none;
   }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 </style>
 
 <script>
   import type { PreguntaQuiz } from '../lib/tipos';
+  import { trackEvent } from '../lib/analytics';
 
   const diffLabels: Record<number, string> = {
     1: 'Nivel 1 · Básico',
@@ -190,6 +200,7 @@ const preguntasJson = JSON.stringify(preguntas);
     const resultTitleEl = root.querySelector<HTMLElement>('[data-quiz-result-title]')!;
     const resultTextEl = root.querySelector<HTMLElement>('[data-quiz-result-text]')!;
     const retryBtn = root.querySelector<HTMLButtonElement>('[data-quiz-retry]')!;
+    const shareBtn = root.querySelector<HTMLButtonElement>('[data-quiz-share]');
 
     let index = 0;
     let score = 0;
@@ -232,6 +243,7 @@ const preguntasJson = JSON.stringify(preguntas);
         clickedBtn.classList.add('is-wrong');
         explanationEl.textContent = `✗ ${q.explicacion}`;
       }
+      trackEvent('quiz_respondida', { pregunta: q.id, acierto: chosen === q.correcta });
 
       explanationEl.hidden = false;
       nextBtn.hidden = false;
@@ -261,6 +273,28 @@ const preguntasJson = JSON.stringify(preguntas);
       resultEl.hidden = true;
       bodyEl.hidden = false;
       renderQuestion();
+    });
+
+    shareBtn?.addEventListener('click', async () => {
+      const pct = Math.round((score / preguntas.length) * 100);
+      const text = `Saqué ${score}/${preguntas.length} (${pct}%) en Turbo Garage Lab (${document.title.split('·')[0].trim()}). Probá acá: ${window.location.href}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Turbo Garage Lab', text, url: window.location.href });
+          return;
+        } catch {
+          // fallback to clipboard
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        shareBtn.textContent = '¡Puntaje copiado!';
+        window.setTimeout(() => {
+          shareBtn.textContent = 'Compartir puntaje';
+        }, 1800);
+      } catch {
+        shareBtn.textContent = 'No se pudo copiar';
+      }
     });
 
     renderQuestion();

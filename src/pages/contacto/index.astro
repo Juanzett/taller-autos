@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import sitio from '../../data/sitio.json';
+
+const email = sitio.contacto.email;
+const endpoint = sitio.contacto.formEndpoint;
+---
+
+<BaseLayout title="Contacto y tickets" description="Enviá una solicitud, sumá tu evento o pedí aparecer en Turbo Garage Lab.">
+  <div class="container section contact-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Contacto</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow amber">Mesa de entrada · Tickets</span>
+      <h1>Contacto y solicitudes</h1>
+      <p>
+        ¿Querés que tu <strong>evento, encuentro, taller, equipo o auto</strong> aparezca en la página?
+        Generá un ticket y envialo directo a <a href={`mailto:${email}`} class="inline-mail">{email}</a>.
+      </p>
+    </div>
+
+    <form class="ticket-form card" data-ticket-form data-email={email} data-endpoint={endpoint}>
+      <div class="form-grid">
+        <label class="field">
+          <span>Motivo del ticket</span>
+          <select name="categoria" required>
+            <option value="Sumar mi evento / encuentro">Sumar mi evento / encuentro</option>
+            <option value="Aparecer en la página (auto / creador / taller)">Aparecer en la página (auto / creador / taller)</option>
+            <option value="Sugerencia de tema o sistema nuevo">Sugerencia de tema o sistema nuevo</option>
+            <option value="Reportar un error técnico o dato">Reportar un error técnico o dato</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Tu nombre o proyecto</span>
+          <input type="text" name="nombre" placeholder="Ej. Club Drift Sur / Juan" required />
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Tu correo (para responderte)</span>
+          <input type="email" name="correo" placeholder="tu@email.com" required />
+        </label>
+
+        <label class="field">
+          <span>Link de referencia (opcional)</span>
+          <input type="url" name="link" placeholder="https://instagram.com/..." />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Contanos los detalles</span>
+        <textarea name="mensaje" rows="5" placeholder="Fecha, ciudad, disciplina, qué te gustaría que aparezca o qué podemos mejorar..." required></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Generar ticket y enviar</button>
+        <span class="mono-dim">Destino: {email}</span>
+      </div>
+    </form>
+
+    <div class="card ticket-created" data-ticket-done hidden aria-live="polite">
+      <span class="badge badge-lime">Ticket generado</span>
+      <h2 data-ticket-id-out>TGL-2026-0000</h2>
+      <p data-ticket-status>Se preparó tu correo listo para enviar. Si no se abrió tu app de correo, usá el botón o copiá el ticket.</p>
+      <pre class="ticket-preview" data-ticket-preview></pre>
+      <div class="form-actions">
+        <a href={`mailto:${email}`} class="btn btn-primary" data-ticket-mailto>Abrir correo</a>
+        <button type="button" class="btn" data-ticket-copy>Copiar ticket</button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-wrap {
+    max-width: 780px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .inline-mail {
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+  }
+
+  .inline-mail:hover {
+    text-decoration: underline;
+  }
+
+  .ticket-form {
+    gap: 16px;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .field span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #0d111a;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mono-dim {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .ticket-created {
+    margin-top: 20px;
+    border-color: rgba(57, 255, 136, 0.4);
+    gap: 12px;
+  }
+
+  .ticket-created[hidden] {
+    display: none;
+  }
+
+  .ticket-preview {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #0b0d12;
+    border: 1px solid var(--border);
+    color: #dce6f5;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
+
+<script>
+  import { trackEvent } from '../../lib/analytics';
+
+  const form = document.querySelector<HTMLFormElement>('[data-ticket-form]');
+  const doneBox = document.querySelector<HTMLElement>('[data-ticket-done]');
+  const idOut = document.querySelector<HTMLElement>('[data-ticket-id-out]');
+  const statusOut = document.querySelector<HTMLElement>('[data-ticket-status]');
+  const previewOut = document.querySelector<HTMLElement>('[data-ticket-preview]');
+  const mailtoLink = document.querySelector<HTMLAnchorElement>('[data-ticket-mailto]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-ticket-copy]');
+
+  function genTicketId(): string {
+    const year = new Date().getFullYear();
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return `TGL-${year}-${rand}`;
+  }
+
+  let lastText = '';
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const email = form.dataset.email || 'juan.nunez00@hotmail.com';
+    const endpoint = form.dataset.endpoint || '';
+
+    const ticketId = genTicketId();
+    const categoria = String(data.get('categoria') || '');
+    const nombre = String(data.get('nombre') || '').trim();
+    const correo = String(data.get('correo') || '').trim();
+    const link = String(data.get('link') || '').trim();
+    const mensaje = String(data.get('mensaje') || '').trim();
+
+    const subject = `[${ticketId}] ${categoria} — ${nombre}`;
+    const body = [
+      `Ticket: ${ticketId}`,
+      `Motivo: ${categoria}`,
+      `Nombre / Proyecto: ${nombre}`,
+      `Correo de respuesta: ${correo}`,
+      link ? `Link: ${link}` : null,
+      '',
+      'Detalles:',
+      mensaje,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+
+    lastText = body;
+    const mailtoHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (idOut) idOut.textContent = ticketId;
+    if (previewOut) previewOut.textContent = body;
+    if (mailtoLink) mailtoLink.href = mailtoHref;
+    if (doneBox) doneBox.hidden = false;
+
+    trackEvent('sugerencia_enviada', { categoria });
+
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ticketId, categoria, nombre, correo, link, mensaje, _subject: subject }),
+        });
+        if (res.ok && statusOut) {
+          statusOut.textContent = '¡Enviado directamente a la casilla! Guardá este número de ticket.';
+          form.reset();
+          return;
+        }
+      } catch {
+        // Fallback to mailto below
+      }
+    }
+
+    if (statusOut) {
+      statusOut.textContent = `Abrimos tu app de correo lista para enviar a ${email}. Si no se abrió, usá el botón "Abrir correo" o copiá el ticket.`;
+    }
+    window.location.href = mailtoHref;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!lastText) return;
+    try {
+      await navigator.clipboard.writeText(lastText);
+      copyBtn.textContent = '¡Copiado!';
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copiar ticket';
+      }, 1800);
+    } catch {
+      copyBtn.textContent = 'No se pudo copiar';
+    }
+  });
+</script>

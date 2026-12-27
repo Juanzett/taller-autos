@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" fill="none" role="img" aria-label="Esquema simplificado de suspensión coilover delantera">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,240,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="380" rx="16" fill="#0d111a"/>
+  <rect width="420" height="380" rx="16" fill="url(#grid)"/>
+
+  <text x="24" y="28" fill="#00f0ff" font-family="monospace" font-size="10" opacity="0.8">TORRE DE AMORTIGUADOR</text>
+
+  <!-- Chassis mount / Top hat (copela) -->
+  <rect x="148" y="42" width="124" height="24" rx="6" fill="#231826" stroke="#ff2e63" stroke-width="2.4"/>
+  <circle cx="176" cy="54" r="5" fill="#ff2e63"/>
+  <circle cx="244" cy="54" r="5" fill="#ff2e63"/>
+
+  <!-- Coilover shaft / Damper body (amortiguador) -->
+  <rect x="200" y="66" width="20" height="104" fill="#2a364b" stroke="#9aa4b8" stroke-width="1.8"/>
+  <rect x="188" y="170" width="44" height="102" rx="5" fill="#132231" stroke="#00f0ff" stroke-width="2.4"/>
+
+  <!-- Coil Spring (espiral) -->
+  <path d="M174 80 L246 96 L174 114 L246 132 L174 150 L246 168 L174 186 L246 202"
+        stroke="#ff8c1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Spring perch / collars -->
+  <rect x="172" y="202" width="76" height="10" rx="3" fill="#ff2e63" fill-opacity="0.7"/>
+  <rect x="172" y="214" width="76" height="8" rx="3" fill="#ff8c1a" fill-opacity="0.65"/>
+
+  <!-- Knuckle / upright (mangueta) -->
+  <path d="M216 254 L272 254 L288 300 L226 306 Z" fill="#1a2434" stroke="#7c93bd" stroke-width="2.2"/>
+  <circle cx="288" cy="284" r="22" fill="#0d111a" stroke="#5b7099" stroke-width="2"/>
+  <circle cx="288" cy="284" r="7" fill="#00f0ff" fill-opacity="0.5"/>
+
+  <!-- Lower Control Arm (brazo de control / parrilla) -->
+  <line x1="76" y1="306" x2="236" y2="306" stroke="#39ff88" stroke-width="14" stroke-linecap="round" stroke-opacity="0.24"/>
+  <line x1="76" y1="306" x2="236" y2="306" stroke="#39ff88" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="76" cy="306" r="10" fill="#162926" stroke="#39ff88" stroke-width="2.2"/>
+
+  <!-- Sway bar (barra estabilizadora) -->
+  <path d="M40 248 L126 248 L156 286 L204 286" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="156" cy="286" r="5" fill="#00f0ff"/>
+
+  <text x="210" y="354" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="10">Controla altura, apoyo en curva y transferencia de peso</text>
+</svg>

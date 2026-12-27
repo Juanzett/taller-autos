@@ -10,17 +10,24 @@ const conceptos = await getCollection('conceptos');
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <div class="telemetry-bar" aria-label="Estado de la plataforma">
+          <span><span class="telemetry-dot"></span>LIVE · TURBO GARAGE LAB</span>
+          <span>7 SISTEMAS</span>
+          <span>6 DISCIPLINAS</span>
+          <span>23 FECHAS F1</span>
+        </div>
         <span class="eyebrow">Street Garage · Mobile-first · 100% gratis</span>
         <h1>
           Aprendé de autos <span class="neon-text">armando</span> y probando.
         </h1>
         <p class="hero-lead">
-          Mecánica interactiva, drift, F1, rally, guías de manejo y comparativas técnicas claras.
+          Mecánica interactiva, drift, F1, rally, WEC, drag, guías de manejo y comparativas técnicas claras.
           Todo en español, sin registro y pensado primero para el celular.
         </p>
         <div class="hero-actions">
-          <a href="/taller/motor-4t/" class="btn btn-primary">Armar motor 4 tiempos</a>
+          <a href="/taller/" class="btn btn-primary">Entrar al Taller</a>
           <a href="/disciplinas/drift/" class="btn">Explorar Drift</a>
+          <a href="/apoyar/" class="btn btn-donate">Donar</a>
         </div>
       </div>
 
@@ -45,9 +52,9 @@ const conceptos = await getCollection('conceptos');
 
       <div class="grid grid-2">
         <a href="/taller/" class="card">
-          <span class="badge badge-cyan">5 sistemas interactivos</span>
+          <span class="badge badge-cyan">7 sistemas interactivos</span>
           <h3>Taller · Armá la pieza</h3>
-          <p>Arrastrá y soltá piezas: motor 4 tiempos, turbo, diferencial, caja manual y frenos.</p>
+          <p>Motor 4T, turbo, diferencial, caja manual, frenos, suspensión coilover e inyección electrónica.</p>
         </a>
 
         <a href="/disciplinas/" class="card accent-magenta">
@@ -126,17 +133,16 @@ const conceptos = await getCollection('conceptos');
 
   <section class="section">
     <div class="container">
-      <div class="roadmap-strip">
+      <div class="checker-divider" aria-hidden="true"></div>
+      <div class="roadmap-strip" style="margin-top: 18px;">
         <div>
-          <span class="eyebrow">Próximos pasos</span>
-          <h2>En evolución continua</h2>
-          <p>Más sistemas interactivos (suspensión coilover, inyección), métricas con consentimiento y compartir puntaje.</p>
+          <span class="eyebrow amber">Comunidad</span>
+          <h2>¿Querés aparecer o sumar tu evento?</h2>
+          <p>Generá un ticket directo para promocionar tu encuentro, auto, taller o equipo, o apoyá el proyecto para seguir creciendo.</p>
         </div>
-        <div class="roadmap-pills">
-          <span class="badge badge-lime">5 sistemas listos</span>
-          <span class="badge badge-magenta">6 disciplinas</span>
-          <span class="badge badge-amber">Calendario F1</span>
-          <span class="badge badge-cyan">Mapa de marcas</span>
+        <div class="hero-actions">
+          <a href="/contacto/" class="btn btn-primary">Abrir ticket de contacto</a>
+          <a href="/apoyar/" class="btn btn-donate">Donar y apoyar la web</a>
         </div>
       </div>
     </div>

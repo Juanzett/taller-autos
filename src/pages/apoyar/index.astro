@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import sitio from '../../data/sitio.json';
+
+const plataformas = [
+  { key: 'mercadopago', nombre: 'Mercado Pago', desc: 'Aporte rápido en pesos argentinos.', url: sitio.donaciones.mercadopago },
+  { key: 'cafecito', nombre: 'Cafecito', desc: 'Invitá un café para apoyar el desarrollo.', url: sitio.donaciones.cafecito },
+  { key: 'kofi', nombre: 'Ko-fi', desc: 'Apoyo internacional sin comisión.', url: sitio.donaciones.kofi },
+  { key: 'paypal', nombre: 'PayPal', desc: 'Aporte único o recurrente desde cualquier país.', url: sitio.donaciones.paypal },
+];
+
+const activas = plataformas.filter((p) => Boolean(p.url));
+---
+
+<BaseLayout title="Apoyar el proyecto" description="Ayudá a mantener Turbo Garage Lab gratis, sin anuncios molestos y con nuevos sistemas interactivos.">
+  <div class="container section support-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Apoyar</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow amber">100% gratis y abierto</span>
+      <h1>Apoyá a Turbo Garage Lab</h1>
+      <p>
+        Todo el contenido es gratuito y sin registro. Si te sirvió para aprender o querés ayudar a que crezca,
+        tu aporte financia mejoras directas en la plataforma.
+      </p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 24px;">
+      <div class="card">
+        <span class="badge badge-cyan">Infraestructura</span>
+        <h3>Dominio propio y hosting</h3>
+        <p>Pasar de `.web.app` a un dominio `.com` / `.com.ar` fácil de recordar y mantener la velocidad alta.</p>
+      </div>
+      <div class="card accent-magenta">
+        <span class="badge badge-magenta">Contenido</span>
+        <h3>Más esquemas interactivos</h3>
+        <p>Nuevos diagramas SVG de motores rotativos, híbridos, aerodinámica, tracción integral y cajas secuenciales.</p>
+      </div>
+      <div class="card accent-amber">
+        <span class="badge badge-amber">Comunidad</span>
+        <h3>Eventos y guías reales</h3>
+        <p>Más fichas de categorías locales, calendarios actualizados y cobertura de proyectos de la comunidad.</p>
+      </div>
+    </div>
+
+    {activas.length > 0 ? (
+      <div class="grid grid-2">
+        {activas.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" class="card accent-amber">
+            <span class="badge badge-amber">Disponible</span>
+            <h3>{p.nombre}</h3>
+            <p>{p.desc}</p>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="card pending-card">
+        <span class="badge badge-amber">Medios de pago por activar</span>
+        <h3>Todavía estamos conectando los links de Mercado Pago / Cafecito / PayPal</h3>
+        <p>
+          Mientras tanto, si querés colaborar (económico, con material técnico o difundiendo tu evento),
+          escribinos por la sección de tickets.
+        </p>
+        <div class="actions">
+          <a href="/contacto/" class="btn btn-primary">Abrir un ticket de contacto</a>
+          <a href={`mailto:${sitio.contacto.email}`} class="btn">{sitio.contacto.email}</a>
+        </div>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .support-wrap {
+    max-width: 880px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    max-width: 66ch;
+  }
+
+  .pending-card {
+    border-color: rgba(255, 140, 26, 0.4);
+    gap: 12px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
