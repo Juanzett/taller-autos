@@ -1,7 +1,5 @@
 ---
-import sitio from '../data/sitio.json';
-
-const gaId = sitio.gaMeasurementId || '';
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '';
 ---
 
 <div class="consent-banner" data-consent-banner hidden role="dialog" aria-label="Preferencias de analítica">

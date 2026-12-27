@@ -12,18 +12,28 @@ import {
   arrayUnion,
   type Firestore,
 } from 'firebase/firestore';
-import sitio from '../data/sitio.json';
 import type { Lang } from './i18n';
+
+const firebaseConfig = {
+  apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
+  authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
+  measurementId: import.meta.env.PUBLIC_FIREBASE_MEASUREMENT_ID,
+};
 
 let appInstance: FirebaseApp | null = null;
 let dbInstance: Firestore | null = null;
 
 export function getDb(): Firestore | null {
   if (typeof window === 'undefined') return null;
-  if (!sitio.firebase?.apiKey || !sitio.firebase?.projectId) return null;
+  if (!firebaseConfig.apiKey || !firebaseConfig.projectId) return null;
   try {
     if (!appInstance) {
-      appInstance = getApps().length ? getApps()[0] : initializeApp(sitio.firebase);
+      appInstance = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     }
     if (!dbInstance) {
       dbInstance = getFirestore(appInstance);

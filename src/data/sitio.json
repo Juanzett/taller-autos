@@ -10,16 +10,5 @@
     "mercadopago": "https://link.mercadopago.com.ar/juanzet",
     "kofi": "",
     "paypal": ""
-  },
-  "gaMeasurementId": "G-JBC72QKM7G",
-  "firebase": {
-    "apiKey": "AIzaSyDvHNVW31A29pXM8jnFb2pUkdzoN14-y54",
-    "authDomain": "turbo-garage-lab.firebaseapp.com",
-    "databaseURL": "https://turbo-garage-lab-default-rtdb.firebaseio.com",
-    "projectId": "turbo-garage-lab",
-    "storageBucket": "turbo-garage-lab.firebasestorage.app",
-    "messagingSenderId": "39239208128",
-    "appId": "1:39239208128:web:04f28171b3bbf5565c3125",
-    "measurementId": "G-JBC72QKM7G"
   }
 }
