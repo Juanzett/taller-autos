@@ -1,0 +1,91 @@
+{
+  "id": "tc",
+  "nombre": "Turismo Carretera (TC)",
+  "sigla": "TC",
+  "resumen": "La categoría de automovilismo más antigua del mundo aún en actividad: pasión popular argentina, chasis tubulares, motores 6 cilindros y lucha al milímetro en succión.",
+  "acento": "amber",
+  "estado": "activo",
+  "objetivo": "Cruzar la bandera a cuadros primero en finales con series previas, combinando ritmo de clasificación, succión en rectas y puesta a punto mecánica.",
+  "claves": [
+    "Historia única: nacida en 1937, es un ícono cultural del automovilismo argentino con hinchadas por marca.",
+    "Chasis tubular y nueva generación: jaula estructural diseñada por reglamento con carrocerías deportivas modernas (Mustang, Camaro, Challenger, Camry, Torino NG).",
+    "Succión y sobrepasos: en circuitos rápidos el rebufo (drafting) y las maniobras de tijera son decisivos."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Motor 6 cilindros multiválvulas",
+      "detalle": "Configuración característica de la categoría, con gran sonido, régimen alto y fuerte entrega de potencia en recta."
+    },
+    {
+      "componente": "Caja secuencial y diferencial",
+      "detalle": "Relaciones ajustadas a cada autódromo (desde circuitos veloces como Rafaela hasta técnicos como Toay o El Villicum)."
+    },
+    {
+      "componente": "Puesta a punto de suspensión",
+      "detalle": "Buscar el equilibrio ideal entre tracción a la salida de curva y estabilidad en frenada."
+    },
+    {
+      "componente": "Aerodinámica regulada",
+      "detalle": "Alerones y cargas limitadas por reglamento para priorizar la paridad y los sobrepasos."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "tc-1",
+      "texto": "¿Qué récord histórico ostenta el Turismo Carretera (TC) a nivel mundial?",
+      "opciones": [
+        "Ser la categoría más cara del mundo",
+        "Ser el campeonato de automovilismo más antiguo del mundo aún en actividad (desde 1937)",
+        "Correrse solo en óvalos de tierra",
+        "Usar motores exclusivamente eléctricos"
+      ],
+      "correcta": 1,
+      "explicacion": "El TC comenzó en 1937 y es reconocido como la categoría más longeva todavía vigente en el automovilismo internacional.",
+      "dificultad": 1
+    },
+    {
+      "id": "tc-2",
+      "texto": "¿Qué papel juega la 'succión' (rebufo / drafting) en el Turismo Carretera?",
+      "opciones": [
+        "Sirve para enfriar las ruedas traseras",
+        "Aprovechar la baja presión detrás del auto de adelante para ganar velocidad en recta y preparar el sobrepaso",
+        "Reduce la potencia del motor",
+        "Solo funciona en pista mojada"
+      ],
+      "correcta": 1,
+      "explicacion": "En rectas largas el auto que persigue encuentra menos resistencia al aire, se acerca y puede abrirse para intentar el adelantamiento.",
+      "dificultad": 1
+    },
+    {
+      "id": "tc-3",
+      "texto": "¿Qué característica técnica define al chasis de un TC moderno?",
+      "opciones": [
+        "Es un monocasco de madera",
+        "Estructura tubular reglamentada de alta seguridad con carrocería deportiva de nueva generación",
+        "Es un auto de calle sin modificaciones",
+        "Solo tiene tracción delantera"
+      ],
+      "correcta": 1,
+      "explicacion": "La jaula tubular brinda máxima rigidez y seguridad, manteniendo paridad técnica entre los distintos modelos.",
+      "dificultad": 2
+    },
+    {
+      "id": "tc-4",
+      "texto": "¿Qué formato típico precede a la carrera final de un fin de semana de TC?",
+      "opciones": [
+        "Un sorteo al azar",
+        "Clasificación y series cortas que definen la grilla de partida de la final",
+        "Una carrera de 24 horas",
+        "Pruebas de drift"
+      ],
+      "correcta": 1,
+      "explicacion": "Los resultados de clasificación ordenan las series; los puntos y tiempos de cada serie determinan desde dónde larga cada piloto la final.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Turismo_Carretera",
+    "https://www.actc.org.ar/"
+  ],
+  "verificado": true
+}
