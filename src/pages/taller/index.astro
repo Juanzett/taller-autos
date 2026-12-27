@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import motor4t from '../../data/sistemas/motor-4t.json';
+import turbo from '../../data/sistemas/turbo.json';
+import diferencial from '../../data/sistemas/diferencial.json';
+import type { SistemaMecanico } from '../../lib/tipos';
+
+const sistemas: SistemaMecanico[] = [
+  motor4t as SistemaMecanico,
+  turbo as SistemaMecanico,
+  diferencial as SistemaMecanico,
+];
+
+const proximos = [
+  { nombre: 'Caja manual y embrague', desc: 'Ejes primario y secundario, sincronizadores, relaciones y embrague.' },
+  { nombre: 'Sistema de frenos', desc: 'Bomba, servofreno, pinza, disco ventilado, pastillas y reparto de frenada.' },
+];
+---
+
+<BaseLayout title="Taller interactivo" description="Armá sistemas mecánicos reales: motor de 4 tiempos, turbo y diferencial.">
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Taller</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Sistemas interactivos</span>
+      <h1>Taller · Armá la pieza</h1>
+      <p>Elegí un sistema, ubicá cada componente sobre el esquema y probá tus conocimientos con el quiz.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: 28px;">
+      {sistemas.map((s) => (
+        <a href={`/taller/${s.id}/`} class="card sys-card">
+          <img src={s.svg} alt={s.nombre} class="sys-thumb" />
+          <div class="sys-meta">
+            <span class="badge badge-cyan">{s.piezas.length} piezas</span>
+            <span class="badge badge-amber">{s.preguntas.length} preguntas</span>
+          </div>
+          <h3>{s.nombre}</h3>
+          <p>{s.descripcion}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="section-head">
+      <h2>Próximamente</h2>
+    </div>
+    <div class="grid grid-2">
+      {proximos.map((p) => (
+        <div class="card card-disabled">
+          <span class="badge">Próximamente</span>
+          <h3>{p.nombre}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    max-width: 66ch;
+  }
+
+  .sys-card {
+    gap: 12px;
+  }
+
+  .sys-thumb {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background: #0d111a;
+    border: 1px solid var(--border);
+    padding: 8px;
+  }
+
+  .sys-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" fill="none" role="img" aria-label="Esquema de un sistema turbo con intercooler, wastegate y válvula de alivio">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,240,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="380" rx="16" fill="#0d111a"/>
+  <rect width="420" height="380" rx="16" fill="url(#grid)"/>
+
+  <!-- Labels -->
+  <text x="24" y="28" fill="#00f0ff" font-family="monospace" font-size="10" opacity="0.8">AIRE FRÍO / ADMISIÓN</text>
+  <text x="266" y="28" fill="#ff5e1a" font-family="monospace" font-size="10" opacity="0.8">GASES DE ESCAPE</text>
+
+  <!-- Pipes connecting compressor -> BOV -> intercooler -> motor -->
+  <path d="M126 112 L126 246 L160 246" stroke="#00f0ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.22"/>
+  <path d="M126 112 L126 246 L160 246" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M266 246 L316 246 L316 320" stroke="#00f0ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.22"/>
+  <path d="M266 246 L316 246 L316 320" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Intake filter arrow -->
+  <path d="M24 112 L88 112" stroke="#00f0ff" stroke-width="3" stroke-dasharray="5 4"/>
+
+  <!-- Exhaust manifold (right) -->
+  <path d="M388 86 L342 86 L342 150 L294 150" stroke="#ff5e1a" stroke-width="12" stroke-linejoin="round" stroke-opacity="0.22"/>
+  <path d="M388 86 L342 86 L342 150 L294 150" stroke="#ff5e1a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M388 118 L342 118" stroke="#ff5e1a" stroke-width="10" stroke-opacity="0.22"/>
+  <path d="M388 118 L342 118" stroke="#ff5e1a" stroke-width="2"/>
+  <path d="M388 150 L342 150" stroke="#ff5e1a" stroke-width="10" stroke-opacity="0.22"/>
+  <path d="M388 150 L342 150" stroke="#ff5e1a" stroke-width="2"/>
+
+  <!-- Compressor housing (left, cold side) -->
+  <circle cx="126" cy="112" r="46" fill="#132231" stroke="#00f0ff" stroke-width="2.6"/>
+  <circle cx="126" cy="112" r="24" fill="#0d1724" stroke="#00f0ff" stroke-width="1.5" stroke-opacity="0.7"/>
+  <!-- Blades -->
+  <path d="M126 92 L126 132 M106 112 L146 112 M112 98 L140 126 M140 98 L112 126" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.8"/>
+
+  <!-- Center shaft / CHRA -->
+  <rect x="172" y="96" width="76" height="32" rx="6" fill="#1b2333" stroke="#9aa4b8" stroke-width="2"/>
+  <line x1="150" y1="112" x2="270" y2="112" stroke="#39ff88" stroke-width="4" stroke-linecap="round"/>
+  <!-- Oil feed hint -->
+  <line x1="210" y1="68" x2="210" y2="96" stroke="#ff8c1a" stroke-width="2.5" stroke-dasharray="3 3"/>
+  <circle cx="210" cy="68" r="4" fill="#ff8c1a"/>
+
+  <!-- Turbine housing (right, hot side) -->
+  <circle cx="294" cy="112" r="46" fill="#291716" stroke="#ff5e1a" stroke-width="2.6"/>
+  <circle cx="294" cy="112" r="24" fill="#1b0f0e" stroke="#ff5e1a" stroke-width="1.5" stroke-opacity="0.75"/>
+  <!-- Blades -->
+  <path d="M294 92 L294 132 M274 112 L314 112 M280 98 L308 126 M308 98 L280 126" stroke="#ff5e1a" stroke-width="1.6" stroke-opacity="0.85"/>
+
+  <!-- Wastegate (bottom right of turbine) -->
+  <g transform="translate(294,186)">
+    <rect x="-26" y="-14" width="52" height="28" rx="6" fill="#26171d" stroke="#ff2e63" stroke-width="2"/>
+    <line x1="0" y1="-28" x2="0" y2="-14" stroke="#ff2e63" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="6" fill="#ff2e63" fill-opacity="0.45"/>
+  </g>
+  <path d="M320 186 L364 186 L364 218" stroke="#ff5e1a" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Blow-off Valve (BOV) on cold pipe -->
+  <g transform="translate(126,188)">
+    <rect x="-24" y="-14" width="48" height="28" rx="6" fill="#132231" stroke="#39ff88" stroke-width="2"/>
+    <path d="M-40 0 L-24 0" stroke="#39ff88" stroke-width="2.5"/>
+    <path d="M-46 -6 L-40 0 L-46 6" stroke="#39ff88" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Intercooler (bottom center) -->
+  <g transform="translate(160,224)">
+    <rect x="0" y="0" width="106" height="58" rx="6" fill="#111a28" stroke="#00f0ff" stroke-width="2.2"/>
+    <line x1="10" y1="12" x2="96" y2="12" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+    <line x1="10" y1="22" x2="96" y2="22" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+    <line x1="10" y1="32" x2="96" y2="32" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+    <line x1="10" y1="42" x2="96" y2="42" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+    <line x1="10" y1="50" x2="96" y2="50" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+  </g>
+
+  <!-- Engine intake label -->
+  <rect x="266" y="320" width="104" height="34" rx="8" fill="#171c28" stroke="#3c4d6b" stroke-width="1.8"/>
+  <text x="318" y="341" text-anchor="middle" fill="#f3f6fb" font-family="monospace" font-size="11">AL MOTOR</text>
+</svg>

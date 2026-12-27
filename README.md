@@ -8,17 +8,16 @@
 ![Astro](https://img.shields.io/badge/Astro-5-FF5D01?style=flat-square&logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Deploy](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)
-![Status](https://img.shields.io/badge/Estado-Fase%201-00F0FF?style=flat-square)
+![Status](https://img.shields.io/badge/Estado-Fase%202-00F0FF?style=flat-square)
 
 ---
 
-## ¿Qué incluye hoy (Fase 1)?
+## ¿Qué incluye hoy?
 
-- **Motor de 4 tiempos interactivo (`/taller/motor-4t`)**
-  - Esquema SVG en corte estilo *blueprint neón*.
-  - *Drag & drop* con **Pointer Events** (funciona en celular y desktop) + alternativa **tocar pieza → tocar destino** accesible con teclado.
-  - Explicación técnica de cada pieza al colocarla y pista cuando te equivocás.
-  - Quiz de 8 preguntas con niveles de dificultad, explicación inmediata y fuentes citadas.
+- **Taller interactivo (`/taller`)** — *drag & drop* con Pointer Events + tap-to-place + quizzes con fuentes:
+  - **Motor de 4 tiempos** (`/taller/motor-4t`): 8 piezas + 8 preguntas.
+  - **Sistema turbo** (`/taller/turbo`): 7 piezas (compresor, CHRA, turbina, múltiple, BOV, wastegate, intercooler) + 6 preguntas.
+  - **Diferencial** (`/taller/diferencial`): 6 piezas (piñón, corona, satélites, planetarios, caja, palieres) + 6 preguntas.
 - **Disciplinas (`/disciplinas`)**
   - **Drift**: qué es, cómo se puntúa, setup esencial del auto y quiz de 4 preguntas.
   - Estructura lista para sumar **F1, Rally/WRC, WEC y Picadas/Drag**.

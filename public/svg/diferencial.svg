@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" fill="none" role="img" aria-label="Esquema simplificado de un diferencial trasero">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,240,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="360" rx="16" fill="#0d111a"/>
+  <rect width="420" height="360" rx="16" fill="url(#grid)"/>
+
+  <text x="210" y="28" text-anchor="middle" fill="#39ff88" font-family="monospace" font-size="10" opacity="0.85">DESDE LA CAJA (CARDÁN)</text>
+
+  <!-- Driveshaft & Pinion (top center) -->
+  <rect x="196" y="38" width="28" height="44" rx="4" fill="#1e2738" stroke="#39ff88" stroke-width="2"/>
+  <path d="M188 82 L232 82 L222 114 L198 114 Z" fill="#233245" stroke="#39ff88" stroke-width="2.2"/>
+
+  <!-- Outer differential housing hint -->
+  <rect x="108" y="106" width="204" height="176" rx="28" fill="rgba(19,25,38,0.85)" stroke="#3c4d6b" stroke-width="2.2"/>
+
+  <!-- Left & Right Axles (palieres) -->
+  <rect x="18" y="182" width="134" height="24" rx="4" fill="#1a2434" stroke="#00f0ff" stroke-width="2"/>
+  <rect x="268" y="182" width="134" height="24" rx="4" fill="#1a2434" stroke="#00f0ff" stroke-width="2"/>
+  <text x="48" y="172" fill="#00f0ff" font-family="monospace" font-size="10" opacity="0.8">RUEDA IZQ</text>
+  <text x="318" y="172" fill="#00f0ff" font-family="monospace" font-size="10" opacity="0.8">RUEDA DER</text>
+
+  <!-- Ring gear (corona) -->
+  <rect x="132" y="122" width="26" height="144" rx="5" fill="#2a1f1b" stroke="#ff8c1a" stroke-width="2.4"/>
+  <!-- Teeth marks -->
+  <line x1="132" y1="136" x2="158" y2="136" stroke="#ff8c1a" stroke-width="1.5" opacity="0.7"/>
+  <line x1="132" y1="152" x2="158" y2="152" stroke="#ff8c1a" stroke-width="1.5" opacity="0.7"/>
+  <line x1="132" y1="168" x2="158" y2="168" stroke="#ff8c1a" stroke-width="1.5" opacity="0.7"/>
+  <line x1="132" y1="220" x2="158" y2="220" stroke="#ff8c1a" stroke-width="1.5" opacity="0.7"/>
+  <line x1="132" y1="236" x2="158" y2="236" stroke="#ff8c1a" stroke-width="1.5" opacity="0.7"/>
+  <line x1="132" y1="252" x2="158" y2="252" stroke="#ff8c1a" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Differential Carrier / Cage (caja de satélites) -->
+  <rect x="158" y="138" width="124" height="112" rx="14" fill="#141c2b" stroke="#9aa4b8" stroke-width="2"/>
+
+  <!-- Spider gears (satélites: top & bottom) -->
+  <path d="M202 146 L238 146 L230 172 L210 172 Z" fill="#291722" stroke="#ff2e63" stroke-width="2"/>
+  <path d="M202 242 L238 242 L230 216 L210 216 Z" fill="#291722" stroke="#ff2e63" stroke-width="2"/>
+  <!-- Cross pin -->
+  <line x1="220" y1="146" x2="220" y2="242" stroke="#6f7f9e" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+  <!-- Side gears (planetarios: left & right) -->
+  <path d="M168 168 L194 176 L194 212 L168 220 Z" fill="#132231" stroke="#00f0ff" stroke-width="2"/>
+  <path d="M272 168 L246 176 L246 212 L272 220 Z" fill="#132231" stroke="#00f0ff" stroke-width="2"/>
+
+  <!-- Caption -->
+  <text x="210" y="318" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="10">Permite que las ruedas giren a distinta velocidad en curva</text>
+</svg>

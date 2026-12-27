@@ -1,19 +1,19 @@
 # Roadmap — Taller
 
-## Fase 1 — Base y MVP interactivo ✅ (en curso)
+## Fase 1 — Base y MVP interactivo ✅
 - Estructura Astro + TypeScript mobile-first con estética street/drift (grafito oscuro + acentos neón).
 - **Motor de 4 tiempos**: esquema SVG + drag & drop (Pointer Events + tap-to-place) + quiz de 8 preguntas con fuentes.
 - Primeras fichas reales para validar la arquitectura extensible:
   - Disciplina: **Drift** (setup + quiz).
   - Guía: **Cómo hacer drift y qué necesita el auto**.
   - Conceptos: **Óxido nitroso vs aire comprimido** y **Tipos de turbo**.
-- Repositorio en GitHub listo para deploy en Cloudflare Pages.
+- Repositorio en GitHub publicado en Cloudflare Workers (`https://taller-autos.juan-nunez00.workers.dev`).
 
-## Fase 2 — Más sistemas mecánicos interactivos
-- **Turbo y sobrealimentación** (single, twin-scroll, bi-turbo, VGT/VTG, supercharger).
-- **Caja manual y embrague**.
-- **Diferencial** (abierto, LSD helicoidal/embragues, soldado/spool).
-- **Sistema de frenos** y **suspensión coilover**.
+## Fase 2 — Más sistemas mecánicos interactivos ✅ (en curso)
+- Hub `/taller/` con los sistemas disponibles y próximos.
+- **Sistema turbo** (7 piezas + intercooler, wastegate, BOV + quiz de 6 preguntas).
+- **Diferencial** (6 piezas: piñón, corona, satélites, planetarios, caja, palieres + quiz abierto/LSD/Torsen/soldado).
+- Pendiente sumar: **Caja manual y embrague** y **Sistema de frenos**.
 
 ## Fase 3 — Métricas y feedback
 - Eventos GA4 con banner de consentimiento (`modulo_abierto`, `pieza_colocada`, `quiz_respondida`, `quiz_completado`, `pais_tocado`, `sugerencia_enviada`).

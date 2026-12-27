@@ -1,0 +1,143 @@
+{
+  "id": "diferencial",
+  "nombre": "Diferencial",
+  "subtitulo": "Sistema interactivo · Transmisión y tracción",
+  "descripcion": "Aprendé cómo el diferencial reparte el giro del cardán hacia las dos ruedas y por qué es clave entender la diferencia entre abierto, LSD y soldado.",
+  "svg": "/svg/diferencial.svg",
+  "piezas": [
+    {
+      "id": "pinon",
+      "nombre": "Piñón de ataque",
+      "funcion": "Recibe el giro longitudinal del cardán y lo transmite en ángulo de 90° hacia la corona, reduciendo la velocidad y multiplicando el torque.",
+      "pista": "Es el engranaje cónico verde que baja desde el cardán arriba.",
+      "x": 50,
+      "y": 27
+    },
+    {
+      "id": "corona",
+      "nombre": "Corona",
+      "funcion": "Engranaje grande que gira movido por el piñón de ataque y hace rotar toda la caja de satélites. La relación corona/piñón define el 'grupo final'.",
+      "pista": "Es el gran engranaje vertical naranja dentro de la carcasa.",
+      "x": 34.5,
+      "y": 54
+    },
+    {
+      "id": "satelites",
+      "nombre": "Satélites",
+      "funcion": "Engranajes pequeños montados en un eje dentro de la caja. En recta giran junto con la caja; en curva rotan sobre sí mismos para compensar la diferencia de velocidad entre ruedas.",
+      "pista": "Son los engranajes rosas ubicados arriba y abajo dentro de la caja.",
+      "x": 52.5,
+      "y": 44
+    },
+    {
+      "id": "planetarios",
+      "nombre": "Planetarios",
+      "funcion": "Engranajes acoplados directamente a cada palier. Reciben el movimiento desde los satélites y lo entregan a las ruedas izquierda y derecha.",
+      "pista": "Son los engranajes cian laterales unidos a los palieres dentro de la caja.",
+      "x": 61.5,
+      "y": 54
+    },
+    {
+      "id": "caja-satelites",
+      "nombre": "Caja de satélites (carrier)",
+      "funcion": "Jaula solidaria a la corona que sostiene los satélites y gira como una sola pieza. En un LSD aloja discos de embrague o engranajes helicoidales.",
+      "pista": "Es la carcasa central gris que contiene a satélites y planetarios.",
+      "x": 52.5,
+      "y": 67
+    },
+    {
+      "id": "palieres",
+      "nombre": "Palieres (semiejes)",
+      "funcion": "Ejes que salen hacia los costados para transmitir el par final directamente a los cubos de las ruedas.",
+      "pista": "Son las barras horizontales azules que salen hacia las ruedas.",
+      "x": 18,
+      "y": 54
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "dif-1",
+      "texto": "¿Para qué existe el diferencial en un auto?",
+      "opciones": [
+        "Para frenar más rápido",
+        "Para permitir que la rueda externa e interna giren a distintas velocidades al doblar",
+        "Para aumentar los caballos de fuerza del motor",
+        "Para desactivar una rueda en autopista"
+      ],
+      "correcta": 1,
+      "explicacion": "En una curva, la rueda exterior recorre más distancia que la interior; sin diferencial, las cubiertas arrastrarían y forzarían la transmisión.",
+      "dificultad": 1
+    },
+    {
+      "id": "dif-2",
+      "texto": "¿Qué pasa con un diferencial abierto si una rueda motriz queda en el aire o sobre barro?",
+      "opciones": [
+        "Toda la fuerza va a la rueda con buen agarre",
+        "La rueda con menos agarre patina casi sola y el auto no avanza bien",
+        "El motor se apaga automáticamente",
+        "Se bloquea solo como un 4x4"
+      ],
+      "correcta": 1,
+      "explicacion": "Un diferencial abierto entrega el mismo par a ambas ruedas: si una no ofrece resistencia, el par máximo queda limitado al de esa rueda y patina.",
+      "dificultad": 1
+    },
+    {
+      "id": "dif-3",
+      "texto": "¿Qué es una relación final más 'corta' (por ejemplo 4.10 vs 3.55)?",
+      "opciones": [
+        "El cardán es físicamente más corto",
+        "La corona gira menos veces por cada vuelta del piñón, dando mejor aceleración a costa de RPM más altas en ruta",
+        "El auto tiene más velocidad final siempre",
+        "Las ruedas se vuelven más chicas"
+      ],
+      "correcta": 1,
+      "explicacion": "Con 4.10 el piñón da 4,10 vueltas por cada giro de rueda (más torque/aceleración), ideal para drift, rally o picadas.",
+      "dificultad": 2
+    },
+    {
+      "id": "dif-4",
+      "texto": "¿Qué ventaja tiene un LSD (autoblocante) frente a un diferencial soldado en un auto de calle?",
+      "opciones": [
+        "Permite doblar suave en uso normal y bloquea parcialmente cuando detecta deslizamiento o torque",
+        "Hace más ruido al estacionar",
+        "No deja patinar nunca las ruedas",
+        "Solo funciona en tracción delantera"
+      ],
+      "correcta": 0,
+      "explicacion": "El soldado bloquea siempre al 100% (arrastra en maniobras cerradas). El LSD reparte tracción al exigirle sin sacrificar manejabilidad diaria.",
+      "dificultad": 2
+    },
+    {
+      "id": "dif-5",
+      "texto": "En drift, ¿qué diferencia práctica hay entre un LSD '1-way', '1.5-way' y '2-way'?",
+      "opciones": [
+        "La cantidad de ruedas que tiene el auto",
+        "Cuándo bloquea: 1-way solo al acelerar; 2-way al acelerar y desacelerar; 1.5-way al acelerar y parcialmente al desacelerar",
+        "El tipo de aceite del motor",
+        "El tamaño del piñón de ataque"
+      ],
+      "correcta": 1,
+      "explicacion": "Un LSD de 2 vías mantiene el bloqueo incluso al soltar el acelerador, haciendo las transiciones y el frenado de motor en drift muy predecibles.",
+      "dificultad": 3
+    },
+    {
+      "id": "dif-6",
+      "texto": "¿Qué característica tiene un diferencial Torsen (engranajes helicoidales) frente a uno de discos de embrague?",
+      "opciones": [
+        "No tiene discos que se desgasten y reacciona progresivamente al torque, pero pierde efecto si una rueda queda completamente en el aire",
+        "Bloquea al 100% con la rueda en el aire",
+        "Solo sirve en autos eléctricos",
+        "Funciona sin aceite"
+      ],
+      "correcta": 0,
+      "explicacion": "El Torsen multiplica el torque disponible en la rueda con agarre; si el agarre de la otra es exactamente cero (rueda en el aire), multiplica por cero.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Differential_(mechanical_device)",
+    "https://en.wikipedia.org/wiki/Limited-slip_differential",
+    "https://en.wikipedia.org/wiki/Torsen"
+  ],
+  "verificado": true
+}

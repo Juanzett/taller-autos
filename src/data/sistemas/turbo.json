@@ -1,0 +1,152 @@
+{
+  "id": "turbo",
+  "nombre": "Sistema turbo",
+  "subtitulo": "Sistema interactivo · Sobrealimentación",
+  "descripcion": "Identificá los 7 componentes clave de un sistema turboalimentado: lado frío, lado caliente, control de presión y enfriamiento del aire.",
+  "svg": "/svg/turbo.svg",
+  "piezas": [
+    {
+      "id": "compresor",
+      "nombre": "Compresor (lado frío)",
+      "funcion": "Aspira aire ambiente y lo comprime para enviarlo con mayor presión (y más oxígeno) hacia el motor.",
+      "pista": "Es la caracola azul del lado izquierdo, conectada al filtro de aire y al intercooler.",
+      "x": 30,
+      "y": 29
+    },
+    {
+      "id": "eje-chra",
+      "nombre": "Eje central (CHRA)",
+      "funcion": "Une la turbina y el compresor mediante cojinetes lubricados por aceite (y a veces refrigerados por agua). Puede girar a más de 150.000 RPM.",
+      "pista": "Está justo en el medio, conectando la caracola fría con la caliente.",
+      "x": 50,
+      "y": 29
+    },
+    {
+      "id": "turbina",
+      "nombre": "Turbina (lado caliente)",
+      "funcion": "Aprovecha la energía térmica y cinética de los gases de escape para hacer girar el eje del turbo.",
+      "pista": "Es la caracola naranja del lado derecho, donde entran los gases de escape.",
+      "x": 70,
+      "y": 29
+    },
+    {
+      "id": "multiple-escape",
+      "nombre": "Múltiple de escape",
+      "funcion": "Recolecta los gases calientes que salen de los cilindros y los dirige de forma ordenada hacia la turbina.",
+      "pista": "Son los caños naranjas del extremo derecho que llegan a la turbina.",
+      "x": 86,
+      "y": 31
+    },
+    {
+      "id": "bov",
+      "nombre": "Válvula de alivio (BOV)",
+      "funcion": "Libera la presión acumulada en el caño de admisión cuando cerrás la mariposa al soltar el acelerador, evitando que el aire golpee las paletas del compresor.",
+      "pista": "Va en la cañería fría (izquierda), entre el compresor y el intercooler.",
+      "x": 30,
+      "y": 49.5
+    },
+    {
+      "id": "wastegate",
+      "nombre": "Wastegate",
+      "funcion": "Regula la presión máxima de sobrealimentación (boost) desviando parte de los gases de escape para que no pasen por la turbina.",
+      "pista": "Está debajo de la turbina caliente (derecha), desviando gases de escape.",
+      "x": 70,
+      "y": 49
+    },
+    {
+      "id": "intercooler",
+      "nombre": "Intercooler",
+      "funcion": "Enfría el aire comprimido antes de entrar al motor. Al bajar su temperatura, el aire se vuelve más denso y reduce el riesgo de detonación.",
+      "pista": "Es el radiador rectangular ubicado en la parte baja central.",
+      "x": 50.5,
+      "y": 66.5
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "trb-1",
+      "texto": "¿Qué energía utiliza un turbo para hacer girar la turbina?",
+      "opciones": [
+        "Una correa conectada al cigüeñal",
+        "Los gases de escape saliendo del motor",
+        "El alternador eléctrico del auto",
+        "La presión del aire acondicionado"
+      ],
+      "correcta": 1,
+      "explicacion": "El turbo aprovecha la energía de los gases de escape. Si fuera movido por correa sería un compresor mecánico (supercharger).",
+      "dificultad": 1
+    },
+    {
+      "id": "trb-2",
+      "texto": "¿Para qué sirve el intercooler?",
+      "opciones": [
+        "Para calentar la mezcla en invierno",
+        "Para enfriar el aire comprimido, hacerlo más denso y evitar detonación",
+        "Para silenciar el escape",
+        "Para lubricar el eje del turbo"
+      ],
+      "correcta": 1,
+      "explicacion": "Comprimir aire lo calienta; el intercooler baja su temperatura para que entre más oxígeno por litro y proteger el motor.",
+      "dificultad": 1
+    },
+    {
+      "id": "trb-3",
+      "texto": "¿Qué controla la wastegate?",
+      "opciones": [
+        "La presión máxima de boost, desviando gases de escape de la turbina",
+        "La altura de la suspensión",
+        "El corte de inyección",
+        "La temperatura del refrigerante"
+      ],
+      "correcta": 0,
+      "explicacion": "Cuando se alcanza la presión objetivo, la wastegate se abre y deja pasar parte de los gases sin acelerar más la turbina.",
+      "dificultad": 2
+    },
+    {
+      "id": "trb-4",
+      "texto": "¿Cuál es la función real de la válvula de alivio (blow-off valve / BOV)?",
+      "opciones": [
+        "Dar más potencia en línea recta",
+        "Liberar la presión del lado frío al soltar el acelerador para evitar 'compressor surge'",
+        "Enfriar el múltiple de escape",
+        "Aumentar las RPM máximas"
+      ],
+      "correcta": 1,
+      "explicacion": "Al cerrar la mariposa de golpe, el aire comprimido rebota contra el compresor; la BOV descarga ese exceso (generando el clásico 'pssssh').",
+      "dificultad": 2
+    },
+    {
+      "id": "trb-5",
+      "texto": "¿Qué ventaja principal aporta un turbo twin-scroll frente a uno single scroll del mismo tamaño?",
+      "opciones": [
+        "No necesita aceite",
+        "Separa los pulsos de escape en dos canales, reduciendo interferencia y mejorando la respuesta en baja",
+        "Funciona sin intercooler",
+        "Elimina la necesidad de wastegate"
+      ],
+      "correcta": 1,
+      "explicacion": "Separar cilindros con fases de escape opuestas hace que los pulsos lleguen más limpios a la turbina y el turbo cargue antes.",
+      "dificultad": 3
+    },
+    {
+      "id": "trb-6",
+      "texto": "¿Por qué en un turbo de geometría variable (VGT/VTG) los álabes se cierran a bajas RPM?",
+      "opciones": [
+        "Para apagar el motor más rápido",
+        "Para acelerar el paso de los pocos gases de escape disponibles y reducir el turbo lag",
+        "Para bloquear el paso de aire al filtro",
+        "Para gastar más combustible"
+      ],
+      "correcta": 1,
+      "explicacion": "Al estrechar la entrada de la turbina aumenta la velocidad del gas a bajas RPM, haciendo girar el turbo más pronto; arriba se abren para no ahogar el flujo.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Turbocharger",
+    "https://en.wikipedia.org/wiki/Wastegate",
+    "https://en.wikipedia.org/wiki/Blowoff_valve",
+    "https://en.wikipedia.org/wiki/Twin-scroll_turbocharger"
+  ],
+  "verificado": true
+}
