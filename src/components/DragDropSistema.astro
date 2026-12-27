@@ -1,0 +1,507 @@
+---
+import type { SistemaMecanico } from '../lib/tipos';
+
+interface Props {
+  sistema: SistemaMecanico;
+}
+
+const { sistema } = Astro.props;
+const piezasJson = JSON.stringify(sistema.piezas);
+---
+
+<section class="dd-wrapper" data-dd-root data-piezas={piezasJson}>
+  <div class="dd-toolbar">
+    <div class="dd-progress">
+      <span class="badge badge-cyan" data-dd-counter>0 / {sistema.piezas.length} piezas</span>
+      <span class="dd-hint-mode">Arrastrá o tocá pieza → tocá destino</span>
+    </div>
+    <button type="button" class="btn btn-sm" data-dd-reset>Reiniciar</button>
+  </div>
+
+  <div class="dd-layout">
+    <!-- Stage -->
+    <div class="dd-stage" data-dd-stage>
+      <img src={sistema.svg} alt={`Esquema de ${sistema.nombre}`} class="dd-svg" draggable="false" />
+      {sistema.piezas.map((pieza, idx) => (
+        <button
+          type="button"
+          class="dd-hotspot"
+          style={`left: ${pieza.x}%; top: ${pieza.y}%;`}
+          data-target-id={pieza.id}
+          aria-label={`Ubicación ${idx + 1} en el esquema`}
+        >
+          <span class="dd-hotspot-num">{idx + 1}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Tray & Info Panel -->
+    <div class="dd-sidebar">
+      <div class="dd-tray" aria-label="Piezas para colocar">
+        {sistema.piezas.map((pieza) => (
+          <button
+            type="button"
+            class="dd-chip"
+            data-piece-id={pieza.id}
+            aria-pressed="false"
+          >
+            {pieza.nombre}
+          </button>
+        ))}
+      </div>
+
+      <div class="dd-feedback" data-dd-feedback aria-live="polite">
+        <span class="dd-feedback-label">Estado</span>
+        <p data-dd-message>Elegí una pieza y colocala en el número correcto del esquema.</p>
+      </div>
+
+      <div class="dd-complete" data-dd-complete hidden>
+        <span class="badge badge-lime">¡Sistema armado!</span>
+        <h3>Completaste las {sistema.piezas.length} piezas</h3>
+        <p>Ahora bajá al quiz para fijar lo que aprendiste.</p>
+        <a href="#quiz" class="btn btn-primary btn-sm">Ir al quiz</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dd-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dd-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dd-progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dd-hint-mode {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+
+  .dd-layout {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 820px) {
+    .dd-layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: start;
+    }
+  }
+
+  .dd-stage {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    background: #0d111a;
+    box-shadow: 0 0 32px rgba(0, 240, 255, 0.08);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .dd-svg {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .dd-hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 240, 255, 0.72);
+    background: rgba(11, 13, 18, 0.78);
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .dd-hotspot:hover,
+  .dd-hotspot:focus-visible,
+  .dd-hotspot.is-hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    border-style: solid;
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+    outline: none;
+  }
+
+  .dd-hotspot.is-placed {
+    border-style: solid;
+    border-color: var(--lime);
+    background: rgba(57, 255, 136, 0.24);
+    color: var(--lime);
+    box-shadow: 0 0 16px rgba(57, 255, 136, 0.35);
+    cursor: default;
+  }
+
+  .dd-hotspot.is-wrong {
+    border-color: var(--magenta);
+    background: rgba(255, 46, 99, 0.28);
+    color: #fff;
+    animation: shake 0.32s ease;
+  }
+
+  .dd-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dd-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dd-chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+  }
+
+  .dd-chip:hover {
+    border-color: rgba(0, 240, 255, 0.45);
+    background: var(--surface-hover);
+  }
+
+  .dd-chip.is-selected {
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
+  }
+
+  .dd-chip.is-placed {
+    border-color: rgba(57, 255, 136, 0.4);
+    background: var(--lime-soft);
+    color: var(--lime);
+    opacity: 0.72;
+    cursor: pointer;
+  }
+
+  .dd-chip.is-dragging {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    cursor: grabbing;
+    border-color: var(--cyan);
+    background: #142230;
+    color: var(--cyan);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 240, 255, 0.4);
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .dd-feedback {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dd-feedback.is-ok {
+    border-color: rgba(57, 255, 136, 0.45);
+    background: rgba(57, 255, 136, 0.06);
+  }
+
+  .dd-feedback.is-error {
+    border-color: rgba(255, 140, 26, 0.5);
+    background: rgba(255, 140, 26, 0.07);
+  }
+
+  .dd-feedback-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .dd-feedback.is-ok .dd-feedback-label {
+    color: var(--lime);
+  }
+
+  .dd-feedback.is-error .dd-feedback-label {
+    color: var(--amber);
+  }
+
+  .dd-complete {
+    padding: 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(57, 255, 136, 0.12), rgba(0, 240, 255, 0.08));
+    border: 1px solid rgba(57, 255, 136, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dd-complete[hidden] {
+    display: none;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translate(-50%, -50%); }
+    25% { transform: translate(calc(-50% - 6px), -50%); }
+    75% { transform: translate(calc(-50% + 6px), -50%); }
+  }
+</style>
+
+<script>
+  import type { PiezaSistema } from '../lib/tipos';
+
+  document.querySelectorAll<HTMLElement>('[data-dd-root]').forEach((root) => {
+    const piezas: PiezaSistema[] = JSON.parse(root.dataset.piezas || '[]');
+    const byId = new Map(piezas.map((p) => [p.id, p]));
+
+    const counterEl = root.querySelector<HTMLElement>('[data-dd-counter]');
+    const feedbackEl = root.querySelector<HTMLElement>('[data-dd-feedback]');
+    const labelEl = root.querySelector<HTMLElement>('.dd-feedback-label');
+    const msgEl = root.querySelector<HTMLElement>('[data-dd-message]');
+    const completeEl = root.querySelector<HTMLElement>('[data-dd-complete]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-dd-reset]');
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.dd-chip'));
+    const hotspots = Array.from(root.querySelectorAll<HTMLButtonElement>('.dd-hotspot'));
+
+    const placed = new Set<string>();
+    let selectedId: string | null = null;
+    let dragging: {
+      chip: HTMLButtonElement;
+      ghost: HTMLElement;
+      id: string;
+      startX: number;
+      startY: number;
+      moved: boolean;
+      hoverTarget: HTMLButtonElement | null;
+    } | null = null;
+
+    const setFeedback = (tone: 'idle' | 'ok' | 'error', label: string, text: string) => {
+      if (!feedbackEl || !labelEl || !msgEl) return;
+      feedbackEl.classList.remove('is-ok', 'is-error');
+      if (tone === 'ok') feedbackEl.classList.add('is-ok');
+      if (tone === 'error') feedbackEl.classList.add('is-error');
+      labelEl.textContent = label;
+      msgEl.textContent = text;
+    };
+
+    const updateProgress = () => {
+      if (counterEl) {
+        counterEl.textContent = `${placed.size} / ${piezas.length} piezas`;
+      }
+      if (completeEl) {
+        completeEl.hidden = placed.size !== piezas.length;
+      }
+    };
+
+    const clearSelection = () => {
+      selectedId = null;
+      chips.forEach((c) => {
+        c.classList.remove('is-selected');
+        c.setAttribute('aria-pressed', 'false');
+      });
+    };
+
+    const selectPiece = (id: string) => {
+      const piece = byId.get(id);
+      if (!piece) return;
+
+      if (placed.has(id)) {
+        setFeedback('ok', piece.nombre, piece.funcion);
+        return;
+      }
+
+      if (selectedId === id) {
+        clearSelection();
+        setFeedback('idle', 'Estado', 'Elegí una pieza y colocala en el número correcto del esquema.');
+        return;
+      }
+
+      clearSelection();
+      selectedId = id;
+      const chip = chips.find((c) => c.dataset.pieceId === id);
+      if (chip) {
+        chip.classList.add('is-selected');
+        chip.setAttribute('aria-pressed', 'true');
+      }
+      setFeedback('idle', `Seleccionada: ${piece.nombre}`, 'Ahora tocá el número donde va en el esquema.');
+    };
+
+    const attemptPlace = (pieceId: string, targetId: string) => {
+      const piece = byId.get(pieceId);
+      const chip = chips.find((c) => c.dataset.pieceId === pieceId);
+      const spot = hotspots.find((h) => h.dataset.targetId === targetId);
+      if (!piece || !spot || placed.has(targetId)) return;
+
+      if (pieceId === targetId) {
+        placed.add(pieceId);
+        clearSelection();
+        spot.classList.add('is-placed');
+        spot.innerHTML = `<span aria-hidden="true">✓</span>`;
+        spot.setAttribute('aria-label', `${piece.nombre} colocada`);
+        if (chip) {
+          chip.classList.add('is-placed');
+        }
+        setFeedback('ok', `Correcto · ${piece.nombre}`, piece.funcion);
+        updateProgress();
+      } else {
+        spot.classList.add('is-wrong');
+        window.setTimeout(() => spot.classList.remove('is-wrong'), 350);
+        setFeedback('error', `Pista · ${piece.nombre}`, piece.pista);
+      }
+    };
+
+    const findHotspotAt = (x: number, y: number): HTMLButtonElement | null => {
+      const el = document.elementFromPoint(x, y);
+      const spot = el?.closest<HTMLButtonElement>('.dd-hotspot') ?? null;
+      return spot && !spot.classList.contains('is-placed') ? spot : null;
+    };
+
+    chips.forEach((chip) => {
+      const id = chip.dataset.pieceId!;
+
+      chip.addEventListener('pointerdown', (e) => {
+        if (placed.has(id) || e.button !== 0) return;
+        const ghost = chip.cloneNode(true) as HTMLElement;
+        ghost.classList.add('is-dragging');
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+        ghost.hidden = true;
+        document.body.appendChild(ghost);
+        dragging = {
+          chip,
+          ghost,
+          id,
+          startX: e.clientX,
+          startY: e.clientY,
+          moved: false,
+          hoverTarget: null,
+        };
+      });
+
+      chip.addEventListener('click', () => {
+        if (chip.dataset.justDragged === '1') {
+          chip.dataset.justDragged = '0';
+          return;
+        }
+        selectPiece(id);
+      });
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dist = Math.hypot(e.clientX - dragging.startX, e.clientY - dragging.startY);
+      if (dist > 6) {
+        dragging.moved = true;
+        dragging.ghost.hidden = false;
+      }
+      if (!dragging.moved) return;
+
+      dragging.ghost.style.left = `${e.clientX}px`;
+      dragging.ghost.style.top = `${e.clientY}px`;
+
+      const spot = findHotspotAt(e.clientX, e.clientY);
+      if (dragging.hoverTarget && dragging.hoverTarget !== spot) {
+        dragging.hoverTarget.classList.remove('is-hover');
+      }
+      if (spot) {
+        spot.classList.add('is-hover');
+      }
+      dragging.hoverTarget = spot;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      const current = dragging;
+      dragging = null;
+
+      if (current.hoverTarget) {
+        current.hoverTarget.classList.remove('is-hover');
+      }
+      current.ghost.remove();
+
+      if (current.moved) {
+        current.chip.dataset.justDragged = '1';
+        const spot = findHotspotAt(e.clientX, e.clientY);
+        if (spot?.dataset.targetId) {
+          attemptPlace(current.id, spot.dataset.targetId);
+        } else {
+          const piece = byId.get(current.id);
+          if (piece) {
+            setFeedback('error', `Pista · ${piece.nombre}`, `Soltala sobre un círculo numerado. ${piece.pista}`);
+          }
+        }
+      }
+    });
+
+    hotspots.forEach((spot) => {
+      const targetId = spot.dataset.targetId!;
+      spot.addEventListener('click', () => {
+        if (placed.has(targetId)) {
+          const piece = byId.get(targetId);
+          if (piece) setFeedback('ok', piece.nombre, piece.funcion);
+          return;
+        }
+        if (!selectedId) {
+          setFeedback('idle', 'Primero elegí una pieza', 'Tocá una pieza de la lista y después volvé a tocar este número.');
+          return;
+        }
+        attemptPlace(selectedId, targetId);
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      placed.clear();
+      clearSelection();
+      chips.forEach((c) => c.classList.remove('is-placed'));
+      hotspots.forEach((s, idx) => {
+        s.classList.remove('is-placed', 'is-wrong', 'is-hover');
+        s.innerHTML = `<span class="dd-hotspot-num">${idx + 1}</span>`;
+        s.setAttribute('aria-label', `Ubicación ${idx + 1} en el esquema`);
+      });
+      setFeedback('idle', 'Estado', 'Elegí una pieza y colocala en el número correcto del esquema.');
+      updateProgress();
+    });
+  });
+</script>

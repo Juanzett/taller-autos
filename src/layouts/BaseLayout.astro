@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import NavBottom from '../components/NavBottom.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Aprendé de autos jugando: mecánica interactiva, drift, disciplinas, guías de manejo y comparativas técnicas.',
+} = Astro.props;
+
+const activePath = Astro.url.pathname;
+const navLinks = [
+  { href: '/taller/motor-4t/', label: 'Taller', match: (p: string) => p.startsWith('/taller') },
+  { href: '/disciplinas/', label: 'Disciplinas', match: (p: string) => p.startsWith('/disciplinas') },
+  { href: '/guias/', label: 'Guías', match: (p: string) => p.startsWith('/guias') },
+  { href: '/conceptos/', label: 'Conceptos', match: (p: string) => p.startsWith('/conceptos') },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>{title} · Taller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <span class="brand-mark">4T</span>
+          <span>Taller</span>
+          <span class="brand-tag">Beta</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          {navLinks.map((link) => (
+            <a href={link.href} aria-current={link.match(activePath) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Taller · Proyecto gratuito para aprender automovilismo en español.</span>
+        <span>Fase 1 · Contenido técnico con fuentes verificables.</span>
+      </div>
+    </footer>
+
+    <NavBottom activePath={activePath} />
+  </body>
+</html>

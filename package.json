@@ -1,0 +1,19 @@
+{
+  "name": "taller-autos",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web app gratuita en español, mobile-first y estética street/drift para aprender de autos jugando.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "motor-4t",
+  "nombre": "Motor de 4 tiempos",
+  "subtitulo": "Sistema interactivo · Ciclo Otto",
+  "descripcion": "Arrastrá cada pieza (o tocala y después elegí su lugar) sobre el corte del motor. Al acertar vas a ver qué función cumple y al final podés probar tus conocimientos con el quiz.",
+  "svg": "/svg/motor-4t.svg",
+  "piezas": [
+    {
+      "id": "arbol-levas",
+      "nombre": "Árbol de levas",
+      "funcion": "Gira sincronizado con el cigüeñal (a la mitad de sus RPM) y usa sus lóbulos para abrir y cerrar las válvulas en el momento exacto.",
+      "pista": "Está en la parte alta del motor (culata), justo arriba de las válvulas.",
+      "x": 33,
+      "y": 14
+    },
+    {
+      "id": "bujia",
+      "nombre": "Bujía",
+      "funcion": "Genera la chispa eléctrica que enciende la mezcla comprimida de aire y combustible al final de la compresión.",
+      "pista": "Va centrada en la tapa de cilindros, apuntando directo a la cámara de combustión.",
+      "x": 50,
+      "y": 16
+    },
+    {
+      "id": "valvula-admision",
+      "nombre": "Válvula de admisión",
+      "funcion": "Se abre durante el tiempo de admisión para dejar entrar aire (o mezcla aire-combustible) al cilindro.",
+      "pista": "Es la válvula del lado izquierdo, conectada al conducto de admisión.",
+      "x": 36.5,
+      "y": 31
+    },
+    {
+      "id": "valvula-escape",
+      "nombre": "Válvula de escape",
+      "funcion": "Se abre al terminar la explosión para expulsar los gases quemados hacia el múltiple de escape.",
+      "pista": "Es la válvula del lado derecho, conectada al conducto de escape.",
+      "x": 63.5,
+      "y": 31
+    },
+    {
+      "id": "piston",
+      "nombre": "Pistón",
+      "funcion": "Se mueve arriba y abajo dentro del cilindro sellado por los aros; comprime la mezcla y recibe la fuerza de la combustión.",
+      "pista": "Es el cuerpo cilíndrico metálico con aros que sube y baja dentro del cilindro.",
+      "x": 50,
+      "y": 51
+    },
+    {
+      "id": "bloque",
+      "nombre": "Bloque",
+      "funcion": "Estructura principal del motor que aloja los cilindros, conductos de refrigeración y los apoyos del cigüeñal.",
+      "pista": "Es la pared externa maciza que rodea al cilindro (mirá los costados).",
+      "x": 21.5,
+      "y": 55
+    },
+    {
+      "id": "biela",
+      "nombre": "Biela",
+      "funcion": "Conecta el pistón con el cigüeñal y transforma el movimiento lineal (arriba-abajo) en fuerza sobre el muñón del cigüeñal.",
+      "pista": "Es el brazo rígido que une la parte baja del pistón con el cigüeñal.",
+      "x": 50,
+      "y": 68
+    },
+    {
+      "id": "ciguenal",
+      "nombre": "Cigüeñal",
+      "funcion": "Convierte el movimiento alternativo de los pistones en movimiento rotativo para enviarlo a la caja de cambios y las ruedas.",
+      "pista": "Está en la parte más baja del motor y tiene contrapesos circulares.",
+      "x": 50,
+      "y": 84
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "m4t-1",
+      "texto": "¿Cuál es el orden correcto de los 4 tiempos en un motor Otto?",
+      "opciones": [
+        "Admisión, compresión, combustión (expansión), escape",
+        "Compresión, admisión, escape, combustión",
+        "Admisión, escape, compresión, combustión",
+        "Combustión, compresión, admisión, escape"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero entra la mezcla (admisión), se comprime (compresión), la chispa la enciende generando trabajo (combustión/expansión) y salen los gases (escape).",
+      "dificultad": 1
+    },
+    {
+      "id": "m4t-2",
+      "texto": "¿Cuántas vueltas da el cigüeñal para completar un ciclo completo de 4 tiempos?",
+      "opciones": ["1 vuelta (360°)", "2 vueltas (720°)", "4 vueltas (1440°)", "Media vuelta (180°)"],
+      "correcta": 1,
+      "explicacion": "Cada tiempo equivale a media vuelta (180°). Cuatro tiempos suman 720°, es decir, dos vueltas completas del cigüeñal.",
+      "dificultad": 1
+    },
+    {
+      "id": "m4t-3",
+      "texto": "¿Qué pieza convierte el movimiento lineal del pistón en movimiento rotativo?",
+      "opciones": ["La bujía", "El árbol de levas", "El cigüeñal (junto con la biela)", "Los aros del pistón"],
+      "correcta": 2,
+      "explicacion": "La biela transmite el empuje del pistón al muñón descentrado del cigüeñal, transformándolo en giro continuo.",
+      "dificultad": 1
+    },
+    {
+      "id": "m4t-4",
+      "texto": "En un motor de 4 tiempos, ¿a qué velocidad gira el árbol de levas respecto al cigüeñal?",
+      "opciones": ["Al doble de RPM", "A las mismas RPM", "A la mitad de RPM", "No gira, solo vibra"],
+      "correcta": 2,
+      "explicacion": "Como cada válvula debe abrir una sola vez por cada 2 vueltas del cigüeñal, el árbol de levas gira exactamente a la mitad de velocidad.",
+      "dificultad": 2
+    },
+    {
+      "id": "m4t-5",
+      "texto": "¿Para qué sirven principalmente los aros del pistón?",
+      "opciones": [
+        "Suavizar el sonido del escape",
+        "Sellar la cámara de combustión y controlar el aceite en la pared del cilindro",
+        "Sincronizar el árbol de levas",
+        "Enfriar la bujía directamente"
+      ],
+      "correcta": 1,
+      "explicacion": "Los aros superiores sellan la compresión para que no fuguen gases al cárter y el aro inferior rasca el exceso de aceite.",
+      "dificultad": 2
+    },
+    {
+      "id": "m4t-6",
+      "texto": "¿Qué ocurre si se corta la correa o cadena de distribución en un motor de interferencia?",
+      "opciones": [
+        "Solo se apaga la luz del tablero",
+        "El motor gana potencia temporalmente",
+        "Los pistones pueden golpear las válvulas abiertas y dañar gravemente el motor",
+        "Solo deja de funcionar el aire acondicionado"
+      ],
+      "correcta": 2,
+      "explicacion": "Sin sincronía entre cigüeñal y árbol de levas, las válvulas quedan abiertas mientras el pistón sube al punto muerto superior y chocan.",
+      "dificultad": 2
+    },
+    {
+      "id": "m4t-7",
+      "texto": "¿Qué es el 'cruce de válvulas' (overlap)?",
+      "opciones": [
+        "Cuando una válvula se rompe y cae al cilindro",
+        "El breve instante en que admisión y escape están abiertas a la vez entre el final del escape y el inicio de la admisión",
+        "El cruce de cables de bujía",
+        "La distancia entre la bujía y el pistón"
+      ],
+      "correcta": 1,
+      "explicacion": "El cruce de válvulas aprovecha la inercia de los gases de escape saliendo para ayudar a aspirar mezcla fresca, mejorando el llenado a altas RPM.",
+      "dificultad": 3
+    },
+    {
+      "id": "m4t-8",
+      "texto": "¿En qué se diferencia la relación de compresión geométrica de un motor atmosférico vs uno turbo de calle?",
+      "opciones": [
+        "El turbo suele usar una relación de compresión geométrica algo menor para evitar detonación bajo presión",
+        "El turbo siempre usa el doble de compresión geométrica",
+        "No tiene relación con el detonado",
+        "Los motores turbo no tienen compresión"
+      ],
+      "correcta": 0,
+      "explicacion": "Como el turbo ya mete aire comprimido, la presión efectiva en cámara sube mucho; bajar un poco la compresión geométrica reduce el riesgo de detonación (pistoneo).",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Four-stroke_engine",
+    "https://www.bosch-mobility.com/en/solutions/powertrain/gasoline/"
+  ],
+  "verificado": true
+}

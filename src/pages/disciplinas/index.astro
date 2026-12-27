@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import drift from '../../data/disciplinas/drift.json';
+import type { Disciplina } from '../../lib/tipos';
+
+const activas: Disciplina[] = [drift as Disciplina];
+
+const proximas = [
+  { sigla: 'F1', nombre: 'Fórmula 1', desc: 'Aerodinámica, efecto suelo, estrategia de neumáticos y calendario oficial.' },
+  { sigla: 'WRC', nombre: 'Rally', desc: 'Tramos mixtos, notas del copiloto, tracción integral y suspensión de recorrido largo.' },
+  { sigla: 'WEC', nombre: 'Resistencia', desc: 'Carreras de larga duración (Le Mans), gestión de tráfico, híbridos y fiabilidad.' },
+  { sigla: 'DRAG', nombre: 'Picadas / Drag', desc: 'Tracción en lanzamiento, cajas secuenciales, slicks arrugados y N₂O / turbo.' },
+  { sigla: 'TD', nombre: 'Track Day / Turismo', desc: 'Trazada ideal, frenado progresivo, transferencia de peso y tiempos por vuelta.' },
+];
+---
+
+<BaseLayout title="Disciplinas" description="Drift, Fórmula 1, Rally, Resistencia, Picadas y Track Day.">
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Disciplinas</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow magenta">Automovilismo</span>
+      <h1>Disciplinas</h1>
+      <p>Cada categoría exige una forma distinta de manejar y un setup completamente diferente del auto.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom: 24px;">
+      {activas.map((d) => (
+        <a href={`/disciplinas/${d.id}/`} class={`card accent-${d.acento}`}>
+          <span class={`badge badge-${d.acento}`}>Disponible · {d.sigla}</span>
+          <h3>{d.nombre}</h3>
+          <p>{d.resumen}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="section-head">
+      <h2>Próximamente</h2>
+    </div>
+    <div class="grid grid-3">
+      {proximas.map((p) => (
+        <div class="card card-disabled">
+          <span class="badge">{p.sigla} · Próximamente</span>
+          <h3>{p.nombre}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    max-width: 66ch;
+  }
+</style>

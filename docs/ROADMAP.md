@@ -1,0 +1,35 @@
+# Roadmap — Taller
+
+## Fase 1 — Base y MVP interactivo ✅ (en curso)
+- Estructura Astro + TypeScript mobile-first con estética street/drift (grafito oscuro + acentos neón).
+- **Motor de 4 tiempos**: esquema SVG + drag & drop (Pointer Events + tap-to-place) + quiz de 8 preguntas con fuentes.
+- Primeras fichas reales para validar la arquitectura extensible:
+  - Disciplina: **Drift** (setup + quiz).
+  - Guía: **Cómo hacer drift y qué necesita el auto**.
+  - Conceptos: **Óxido nitroso vs aire comprimido** y **Tipos de turbo**.
+- Repositorio en GitHub listo para deploy en Cloudflare Pages.
+
+## Fase 2 — Más sistemas mecánicos interactivos
+- **Turbo y sobrealimentación** (single, twin-scroll, bi-turbo, VGT/VTG, supercharger).
+- **Caja manual y embrague**.
+- **Diferencial** (abierto, LSD helicoidal/embragues, soldado/spool).
+- **Sistema de frenos** y **suspensión coilover**.
+
+## Fase 3 — Métricas y feedback
+- Eventos GA4 con banner de consentimiento (`modulo_abierto`, `pieza_colocada`, `quiz_respondida`, `quiz_completado`, `pais_tocado`, `sugerencia_enviada`).
+- Botón "¿Qué te gustaría ver?" conectado a Google Forms.
+- Compartir puntaje del quiz.
+
+## Fase 4 — Disciplinas y guías de manejo
+- Fichas de **Fórmula 1**, **Rally / WRC**, **WEC / Resistencia**, **Picadas / Drag** y **Track Day**.
+- Guías: **Cómo manejar manual**, **punta-tacón**, **transferencia de peso**, **cómo armar un motor paso a paso**.
+- Comparativas: **NA vs Turbo vs Supercharger**, **RWD vs FWD vs AWD**.
+
+## Fase 5 — Carreras y Mapa de marcas
+- **Carreras**: F1 vía API Jolpica durante el build (GitHub Action diaria); WEC y WRC desde JSON oficial actualizado a mano. Fechas en UTC mostradas en hora local.
+- **Mapa de marcas**: SVG con `d3-geo` y `world-atlas` + lista de países como alternativa accesible.
+
+## Qué mirar cada 2 semanas (cuando haya métricas)
+- Qué módulo se abre más y cuál se abandona.
+- Preguntas con menos aciertos (¿difíciles o mal redactadas?).
+- Sugerencias recibidas y usuarios que vuelven.

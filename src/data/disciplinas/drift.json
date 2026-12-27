@@ -1,0 +1,99 @@
+{
+  "id": "drift",
+  "nombre": "Drift",
+  "sigla": "DRFT",
+  "resumen": "Disciplina basada en controlar el auto en sobreviraje sostenido, priorizando ángulo, línea y fluidez en lugar de solo el menor tiempo.",
+  "acento": "magenta",
+  "estado": "activo",
+  "objetivo": "Mantener las ruedas traseras deslizando de forma controlada a lo largo de la curva, siguiendo la línea marcada por los jueces (clipping points) con el mayor ángulo y estilo posibles.",
+  "claves": [
+    "Línea: pasar cerca de los clipping points internos y externos sin salirse de la pista.",
+    "Ángulo: mantener el auto de costado con transiciones limpias y sin enderezarse ni hacer trompo.",
+    "Estilo y fluidez: compromiso con el acelerador, velocidad de entrada y proximidad en batallas en tándem."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Tracción trasera (RWD)",
+      "detalle": "Base clásica del drift: permite romper tracción atrás con el acelerador mientras las ruedas delanteras dirigen."
+    },
+    {
+      "componente": "Diferencial autoblocante (LSD) o soldado",
+      "detalle": "Hace que ambas ruedas traseras giren juntas al derrapar. Un diferencial abierto solo hace patinar la rueda interna."
+    },
+    {
+      "componente": "Mayor ángulo de dirección (angle kit)",
+      "detalle": "Modifica brazos y manguetas delanteras para poder contravirar más grados sin hacer trompo."
+    },
+    {
+      "componente": "Suspensión firme y ajustable (coilovers)",
+      "detalle": "Controla el rolido y la transferencia de peso, permitiendo regular altura, dureza y caída (camber)."
+    },
+    {
+      "componente": "Freno de mano hidráulico",
+      "detalle": "Bloquea brevemente las ruedas traseras de forma independiente para iniciar o ajustar el derrape en entrada."
+    },
+    {
+      "componente": "Refrigeración reforzada",
+      "detalle": "Al ir de costado entra menos aire frontal al radiador mientras el motor trabaja a altas RPM."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "drft-1",
+      "texto": "¿Qué se evalúa principalmente en una competencia de drift?",
+      "opciones": [
+        "Solo el tiempo por vuelta más rápido",
+        "Línea, ángulo y estilo/fluidez del derrape",
+        "El consumo de combustible",
+        "La velocidad máxima en línea recta"
+      ],
+      "correcta": 1,
+      "explicacion": "A diferencia de una carrera de velocidad tradicional, en drift los jueces puntúan qué tan bien seguís la línea, el ángulo sostenido y el estilo/proximidad.",
+      "dificultad": 1
+    },
+    {
+      "id": "drft-2",
+      "texto": "¿Por qué un diferencial abierto complica tanto hacer drift?",
+      "opciones": [
+        "Porque bloquea el volante",
+        "Porque envía la mayor parte del giro a la rueda con menos agarre, haciendo difícil sostener el deslizamiento",
+        "Porque solo sirve en tracción delantera",
+        "Porque reduce la presión del turbo"
+      ],
+      "correcta": 1,
+      "explicacion": "Con un diferencial abierto la rueda interna patina sola y cuesta mantener ambas ruedas traseras girando de forma predecible.",
+      "dificultad": 1
+    },
+    {
+      "id": "drft-3",
+      "texto": "En una batalla de drift en tándem, ¿qué hace el auto 'chase' (perseguidor)?",
+      "opciones": [
+        "Debe adelantar al líder en la recta",
+        "Debe imitar el ángulo, la línea y mantenerse lo más cerca posible del líder sin chocarlo",
+        "Debe frenar antes de cada curva",
+        "Corre en el sentido contrario"
+      ],
+      "correcta": 1,
+      "explicacion": "El perseguidor gana puntos demostrando control total: copiando la línea y el ángulo del líder a corta distancia.",
+      "dificultad": 2
+    },
+    {
+      "id": "drft-4",
+      "texto": "¿Para qué se instala un 'angle kit' en el tren delantero de un auto de drift?",
+      "opciones": [
+        "Para aumentar la presión de los frenos",
+        "Para lograr mayor ángulo de giro de las ruedas delanteras y salvar derrapes más profundos",
+        "Para hacer la suspensión más blanda en ruta",
+        "Para reducir el humo de las cubiertas"
+      ],
+      "correcta": 1,
+      "explicacion": "Aumentar el ángulo máximo de dirección te da más margen de contraviraje para sostener ángulos agresivos sin hacer trompo.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Drifting_(motorsport)",
+    "https://www.formulad.com/rules"
+  ],
+  "verificado": true
+}

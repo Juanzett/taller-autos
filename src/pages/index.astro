@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guias = await getCollection('guias');
+const conceptos = await getCollection('conceptos');
+---
+
+<BaseLayout title="Aprendé de autos jugando">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Street Garage · Mobile-first · 100% gratis</span>
+        <h1>
+          Aprendé de autos <span class="neon-text">armando</span> y probando.
+        </h1>
+        <p class="hero-lead">
+          Mecánica interactiva, drift, F1, rally, guías de manejo y comparativas técnicas claras.
+          Todo en español, sin registro y pensado primero para el celular.
+        </p>
+        <div class="hero-actions">
+          <a href="/taller/motor-4t/" class="btn btn-primary">Armar motor 4 tiempos</a>
+          <a href="/disciplinas/drift/" class="btn">Explorar Drift</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <span class="badge badge-cyan">Módulo interactivo</span>
+          <span class="mono-dim">8 piezas · 8 preguntas</span>
+        </div>
+        <img src="/svg/motor-4t.svg" alt="Corte esquemático de un motor de 4 tiempos" class="hero-svg" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow magenta">Los 4 pilares</span>
+          <h2>¿Por dónde empezás?</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <a href="/taller/motor-4t/" class="card">
+          <span class="badge badge-cyan">Interactivo</span>
+          <h3>Taller · Armá la pieza</h3>
+          <p>Arrastrá y soltá cada componente sobre el esquema. Empezá por el motor de 4 tiempos.</p>
+        </a>
+
+        <a href="/disciplinas/" class="card accent-magenta">
+          <span class="badge badge-magenta">Disciplinas</span>
+          <h3>Drift, F1, Rally y más</h3>
+          <p>Qué es cada disciplina, cómo se puntúa, qué necesita el auto y su quiz. Drift ya disponible.</p>
+        </a>
+
+        <a href="/guias/" class="card accent-magenta">
+          <span class="badge badge-magenta">{guias.length} guía activa</span>
+          <h3>Guías de manejo y armado</h3>
+          <p>Cómo hacer drift, transferencia de peso, manejo manual y armado de motor paso a paso.</p>
+        </a>
+
+        <a href="/conceptos/" class="card accent-amber">
+          <span class="badge badge-amber">{conceptos.length} comparativas</span>
+          <h3>Conceptos y "¿Por qué...?"</h3>
+          <p>Óxido nitroso vs aire comprimido, por qué existen distintos tipos de turbo y más.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow amber">Destacado de la semana</span>
+          <h2>Lecturas rápidas</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        {guias.map((g) => (
+          <a href={`/guias/${g.slug}/`} class="card accent-magenta">
+            <span class="badge badge-magenta">{g.data.categoria}</span>
+            <h3>{g.data.titulo}</h3>
+            <p>{g.data.resumen}</p>
+          </a>
+        ))}
+        {conceptos.map((c) => (
+          <a href={`/conceptos/${c.slug}/`} class={`card accent-${c.data.acento}`}>
+            <span class={`badge badge-${c.data.acento}`}>{c.data.etiqueta}</span>
+            <h3>{c.data.titulo}</h3>
+            <p>{c.data.resumen}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="roadmap-strip">
+        <div>
+          <span class="eyebrow">Próximas fases</span>
+          <h2>Lo que se viene</h2>
+          <p>Turbo y caja interactivos, diferencial LSD, F1/WEC/WRC con calendarios y mapa mundial de marcas.</p>
+        </div>
+        <div class="roadmap-pills">
+          <span class="badge badge-cyan">Turbo</span>
+          <span class="badge badge-cyan">Caja manual</span>
+          <span class="badge badge-magenta">Diferencial LSD</span>
+          <span class="badge badge-amber">Carreras F1</span>
+          <span class="badge badge-lime">Mapa de marcas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 36px 0 24px;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 820px) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .neon-text {
+    color: var(--cyan);
+    text-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    max-width: 52ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .hero-card {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(18, 22, 31, 0.96), rgba(11, 14, 21, 0.96));
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mono-dim {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  .hero-svg {
+    width: 100%;
+    max-height: 290px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .roadmap-strip {
+    padding: 22px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(23, 28, 40, 0.95), rgba(15, 19, 28, 0.95));
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .roadmap-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

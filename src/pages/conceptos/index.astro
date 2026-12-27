@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const conceptos = await getCollection('conceptos');
+---
+
+<BaseLayout title="Conceptos y comparativas" description="Diferencias clave entre tecnologías del automovilismo: óxido nitroso vs aire comprimido, tipos de turbo y más.">
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Conceptos</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow amber">¿Por qué...?</span>
+      <h1>Conceptos y comparativas</h1>
+      <p>Respuestas directas a las preguntas que todos se hacen sobre motores, turbos, combustibles y tracción.</p>
+    </div>
+
+    <div class="grid grid-2">
+      {conceptos.map((c) => (
+        <a href={`/conceptos/${c.slug}/`} class={`card accent-${c.data.acento}`}>
+          <span class={`badge badge-${c.data.acento}`}>{c.data.etiqueta}</span>
+          <h3>{c.data.titulo}</h3>
+          <p>{c.data.resumen}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    max-width: 66ch;
+  }
+</style>
