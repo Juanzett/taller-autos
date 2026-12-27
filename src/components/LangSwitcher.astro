@@ -1,0 +1,72 @@
+---
+---
+
+<div class="lang-switch" role="group" aria-label="Idioma / Language / 言語">
+  <button type="button" class="lang-btn" data-lang-btn="es">ES</button>
+  <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+  <button type="button" class="lang-btn" data-lang-btn="ja">日本語</button>
+</div>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: #0d111a;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .lang-btn:hover {
+    color: var(--text);
+  }
+
+  .lang-btn.is-active {
+    background: var(--cyan-soft);
+    color: var(--cyan);
+  }
+</style>
+
+<script>
+  import { getLang, setLang, UI_DICT, type Lang } from '../lib/i18n';
+
+  function applyTranslations(lang: Lang) {
+    const dict = UI_DICT[lang] || UI_DICT.es;
+    document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key && dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.langBtn === lang);
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.langBtn as Lang;
+      setLang(next);
+      applyTranslations(next);
+    });
+  });
+
+  window.addEventListener('tgl:lang', (e) => {
+    const lang = (e as CustomEvent<Lang>).detail;
+    applyTranslations(lang);
+  });
+
+  applyTranslations(getLang());
+</script>

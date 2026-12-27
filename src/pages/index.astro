@@ -16,18 +16,20 @@ const conceptos = await getCollection('conceptos');
           <span>7 DISCIPLINAS</span>
           <span>23 FECHAS F1</span>
         </div>
-        <span class="eyebrow">Street Garage · Mobile-first · 100% gratis</span>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Street Garage · Mobile-first · 100% gratis</span>
         <h1>
-          Aprendé de autos <span class="neon-text">armando</span> y probando.
+          <span data-i18n="hero.title.a">Aprendé de autos</span>{' '}
+          <span class="neon-text" data-i18n="hero.title.hl">armando</span>{' '}
+          <span data-i18n="hero.title.b">y probando.</span>
         </h1>
-        <p class="hero-lead">
-          Mecánica interactiva, drift, F1, rally, WEC, drag, guías de manejo y comparativas técnicas claras.
+        <p class="hero-lead" data-i18n="hero.lead">
+          Mecánica interactiva, drift, F1, rally, TC, WEC, drag, guías de manejo y comparativas técnicas claras.
           Todo en español, sin registro y pensado primero para el celular.
         </p>
         <div class="hero-actions">
-          <a href="/taller/" class="btn btn-primary">Entrar al Taller</a>
-          <a href="/disciplinas/drift/" class="btn">Explorar Drift</a>
-          <a href="/apoyar/" class="btn btn-donate">Donar</a>
+          <a href="/taller/" class="btn btn-primary" data-i18n="hero.cta.taller">Entrar al Taller</a>
+          <a href="/disciplinas/drift/" class="btn" data-i18n="hero.cta.drift">Explorar Drift</a>
+          <a href="/apoyar/" class="btn btn-donate" data-i18n="hero.cta.donar">Donar</a>
         </div>
       </div>
 
@@ -143,7 +145,19 @@ const conceptos = await getCollection('conceptos');
         <a href="/videos/" class="card accent-amber">
           <span class="badge badge-amber">Animaciones 3D y pista</span>
           <h3>Videos en movimiento</h3>
-          <p>Accesos directos a animaciones 3D de motores, turbos, diferencial, drift y pedaleras reales.</p>
+          <p>Simuladores animados de motores, turbo, diferencial y accesos directos a videos reales.</p>
+        </a>
+
+        <a href="/comunidad/" class="card accent-magenta">
+          <span class="badge badge-magenta">Q&A · ES / EN / 日本語</span>
+          <h3>Comunidad fierrera</h3>
+          <p>Preguntá, respondé y conectá con otros entusiastas en español, inglés o japonés.</p>
+        </a>
+
+        <a href="/ranking/" class="card">
+          <span class="badge badge-lime">Leaderboard</span>
+          <h3>Ranking de quizzes</h3>
+          <p>Mirá quién acertó más preguntas en cada idioma y sumá tu puntaje del taller.</p>
         </a>
       </div>
     </div>

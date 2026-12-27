@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import NavBottom from '../components/NavBottom.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import LangSwitcher from '../components/LangSwitcher.astro';
 import sitio from '../data/sitio.json';
 
 interface Props {
@@ -16,13 +17,13 @@ const {
 
 const activePath = Astro.url.pathname;
 const navLinks = [
-  { href: '/taller/', label: 'Taller', match: (p: string) => p.startsWith('/taller') },
-  { href: '/disciplinas/', label: 'Disciplinas', match: (p: string) => p.startsWith('/disciplinas') },
-  { href: '/guias/', label: 'Guías', match: (p: string) => p.startsWith('/guias') },
-  { href: '/conceptos/', label: 'Conceptos', match: (p: string) => p.startsWith('/conceptos') },
-  { href: '/carreras/', label: 'Carreras', match: (p: string) => p.startsWith('/carreras') },
-  { href: '/marcas/', label: 'Marcas', match: (p: string) => p.startsWith('/marcas') },
-  { href: '/contacto/', label: 'Contacto', match: (p: string) => p.startsWith('/contacto') },
+  { href: '/taller/', label: 'Taller', key: 'nav.taller', match: (p: string) => p.startsWith('/taller') },
+  { href: '/disciplinas/', label: 'Disciplinas', key: 'nav.disciplinas', match: (p: string) => p.startsWith('/disciplinas') },
+  { href: '/guias/', label: 'Guías', key: 'nav.guias', match: (p: string) => p.startsWith('/guias') },
+  { href: '/carreras/', label: 'Carreras', key: 'nav.carreras', match: (p: string) => p.startsWith('/carreras') },
+  { href: '/comunidad/', label: 'Comunidad', key: 'nav.comunidad', match: (p: string) => p.startsWith('/comunidad') },
+  { href: '/ranking/', label: 'Ranking', key: 'nav.ranking', match: (p: string) => p.startsWith('/ranking') },
+  { href: '/contacto/', label: 'Contacto', key: 'nav.contacto', match: (p: string) => p.startsWith('/contacto') },
 ];
 ---
 
@@ -56,12 +57,13 @@ const navLinks = [
         </a>
         <nav class="desktop-nav" aria-label="Navegación principal">
           {navLinks.map((link) => (
-            <a href={link.href} aria-current={link.match(activePath) ? 'page' : undefined}>
+            <a href={link.href} data-i18n={link.key} aria-current={link.match(activePath) ? 'page' : undefined}>
               {link.label}
             </a>
           ))}
-          <a href="/apoyar/" class="btn btn-sm btn-donate">Donar</a>
+          <a href="/apoyar/" class="btn btn-sm btn-donate" data-i18n="nav.donar">Donar</a>
         </nav>
+        <LangSwitcher />
       </div>
     </header>
 
@@ -75,6 +77,10 @@ const navLinks = [
         <div class="footer-inner" style="padding-top: 12px;">
           <span>{sitio.nombre} · Plataforma gratuita para aprender automovilismo en español.</span>
           <span style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a href="/comunidad/" style="color:var(--cyan);">Comunidad</a>
+            <a href="/ranking/" style="color:var(--lime);">Ranking</a>
+            <a href="/conceptos/">Conceptos</a>
+            <a href="/marcas/">Marcas</a>
             <a href="/videos/" style="color:var(--magenta);">Videos 3D</a>
             <a href="/calculadoras/">Calculadoras</a>
             <a href="/glosario/">Glosario</a>

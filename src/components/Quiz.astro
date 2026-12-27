@@ -45,6 +45,7 @@ const preguntasJson = JSON.stringify(preguntas);
     <div class="result-actions">
       <button type="button" class="btn btn-primary" data-quiz-retry>Volver a intentar</button>
       <button type="button" class="btn" data-quiz-share>Compartir puntaje</button>
+      <a href="/ranking/" class="btn">Ver ranking</a>
     </div>
   </div>
 </section>
@@ -264,6 +265,14 @@ const preguntasJson = JSON.stringify(preguntas);
             : pct >= 70
               ? 'Muy buen nivel. Repasá las que fallaste y estás listo para el siguiente tema.'
               : 'Buen primer intento. Probá repasar el esquema y volver a intentarlo.';
+        try {
+          const saved = JSON.parse(localStorage.getItem('tgl_quiz_scores') || '[]');
+          saved.push({ aciertos: score, total: preguntas.length, ts: Date.now() });
+          localStorage.setItem('tgl_quiz_scores', JSON.stringify(saved.slice(-50)));
+        } catch {
+          // ignore storage errors
+        }
+        trackEvent('quiz_completado', { aciertos: score, total: preguntas.length });
       }
     });
 

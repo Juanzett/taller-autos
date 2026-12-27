@@ -11,5 +11,11 @@
     "kofi": "",
     "paypal": ""
   },
-  "gaMeasurementId": ""
+  "gaMeasurementId": "",
+  "firebase": {
+    "apiKey": "",
+    "authDomain": "",
+    "projectId": "turbo-garage-lab",
+    "appId": ""
+  }
 }
