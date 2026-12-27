@@ -178,6 +178,8 @@ const preguntasJson = JSON.stringify(preguntas);
 <script>
   import type { PreguntaQuiz } from '../lib/tipos';
   import { trackEvent } from '../lib/analytics';
+  import { getLang, NICK_KEY } from '../lib/i18n';
+  import { saveScoreToCloud } from '../lib/firebase';
 
   const diffLabels: Record<number, string> = {
     1: 'Nivel 1 · Básico',
@@ -265,13 +267,22 @@ const preguntasJson = JSON.stringify(preguntas);
             : pct >= 70
               ? 'Muy buen nivel. Repasá las que fallaste y estás listo para el siguiente tema.'
               : 'Buen primer intento. Probá repasar el esquema y volver a intentarlo.';
+        const entry = {
+          piloto: localStorage.getItem(NICK_KEY) || 'Piloto',
+          lang: getLang(),
+          aciertos: score,
+          total: preguntas.length,
+          quiz: document.title.split('·')[0].trim(),
+          ts: Date.now(),
+        };
         try {
           const saved = JSON.parse(localStorage.getItem('tgl_quiz_scores') || '[]');
-          saved.push({ aciertos: score, total: preguntas.length, ts: Date.now() });
+          saved.push(entry);
           localStorage.setItem('tgl_quiz_scores', JSON.stringify(saved.slice(-50)));
         } catch {
           // ignore storage errors
         }
+        saveScoreToCloud(entry);
         trackEvent('quiz_completado', { aciertos: score, total: preguntas.length });
       }
     });

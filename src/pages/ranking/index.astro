@@ -163,6 +163,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <script>
   import { getLang, NICK_KEY, type Lang } from '../../lib/i18n';
+  import { loadScoresFromCloud } from '../../lib/firebase';
 
   interface ScoreRow {
     piloto: string;
@@ -193,6 +194,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rk-filter]'));
 
   let activeFilter = 'all';
+  let cloudRows: ScoreRow[] = [];
 
   const loadMyRow = (): ScoreRow | null => {
     try {
@@ -215,9 +217,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   const render = () => {
     if (!bodyEl) return;
-    const rows = [...seedRows];
+    const rows = cloudRows.length > 0 ? [...cloudRows] : [...seedRows];
     const me = loadMyRow();
-    if (me) rows.push(me);
+    if (me && cloudRows.length === 0) rows.push(me);
 
     const filtered = rows
       .filter((r) => activeFilter === 'all' || r.lang === activeFilter)
@@ -241,6 +243,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .join('');
   };
 
+  async function syncCloud() {
+    const scores = await loadScoresFromCloud();
+    if (!scores) return;
+    if (scores.length > 0) {
+      const grouped = new Map<string, ScoreRow>();
+      const myNick = localStorage.getItem(NICK_KEY) || '';
+      scores.forEach((s) => {
+        const key = `${s.piloto}|${s.lang}`;
+        const prev = grouped.get(key) || {
+          piloto: s.piloto,
+          lang: s.lang,
+          aciertos: 0,
+          total: 0,
+          quizzes: 0,
+          isMe: myNick !== '' && s.piloto === myNick,
+        };
+        prev.aciertos += s.aciertos;
+        prev.total += s.total;
+        prev.quizzes += 1;
+        grouped.set(key, prev);
+      });
+      cloudRows = Array.from(grouped.values());
+    }
+    if (pilotStatus) {
+      pilotStatus.textContent = 'Conectado en tiempo real a Firebase Firestore.';
+    }
+    render();
+  }
+
   if (pilotInput) pilotInput.value = localStorage.getItem(NICK_KEY) || '';
   if (pilotLang) pilotLang.value = getLang();
 
@@ -260,4 +291,5 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   });
 
   render();
+  syncCloud();
 </script>

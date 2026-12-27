@@ -197,6 +197,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <script>
   import { getLang, NICK_KEY, type Lang } from '../../lib/i18n';
+  import { loadPostsFromCloud, createPostInCloud, addReplyInCloud } from '../../lib/firebase';
 
   interface Reply {
     autor: string;
@@ -314,21 +315,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .join('');
 
     listEl.querySelectorAll<HTMLFormElement>('[data-reply-for]').forEach((rf) => {
-      rf.addEventListener('submit', (e) => {
+      rf.addEventListener('submit', async (e) => {
         e.preventDefault();
         const id = rf.dataset.replyFor!;
         const txt = String(new FormData(rf).get('texto') || '').trim();
         if (!txt) return;
         const target = posts.find((p) => p.id === id);
         if (!target) return;
-        target.replies.push({ autor: localStorage.getItem(NICK_KEY) || 'Piloto', texto: txt });
+        const reply = { autor: localStorage.getItem(NICK_KEY) || 'Piloto', texto: txt, ts: Date.now() };
+        target.replies.push(reply);
         savePosts(posts);
+        await addReplyInCloud(id, reply);
         render();
       });
     });
   };
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(form);
     const autor = String(d.get('autor') || 'Piloto').trim();
@@ -338,11 +341,28 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     const cuerpo = String(d.get('cuerpo') || '').trim();
     if (!titulo) return;
     localStorage.setItem(NICK_KEY, autor);
-    posts.unshift({ id: `p-${Date.now()}`, lang, tema, autor, titulo, cuerpo, replies: [] });
+    const cloudId = await createPostInCloud({ lang, tema, autor, titulo, cuerpo, ts: Date.now() });
+    posts.unshift({ id: cloudId || `p-${Date.now()}`, lang, tema, autor, titulo, cuerpo, replies: [] });
     savePosts(posts);
     form.reset();
     render();
   });
+
+  async function syncCommunity() {
+    const remote = await loadPostsFromCloud();
+    if (remote && remote.length > 0) {
+      posts = remote.map((r) => ({
+        id: r.id,
+        lang: r.lang,
+        tema: r.tema,
+        autor: r.autor,
+        titulo: r.titulo,
+        cuerpo: r.cuerpo,
+        replies: r.replies || [],
+      }));
+      render();
+    }
+  }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -358,4 +378,5 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   if (langSelect) langSelect.value = getLang();
 
   render();
+  syncCommunity();
 </script>
