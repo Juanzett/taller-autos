@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
+import worldAtlas from 'world-atlas/countries-110m.json';
+import marcasData from '../../data/marcas.json';
+
+interface Marca {
+  nombre: string;
+  fundacion: number;
+  nota: string;
+}
+
+interface PaisMarcas {
+  iso: string;
+  id: string;
+  pais: string;
+  dato: string;
+  marcas: Marca[];
+  fuente: string;
+}
+
+const paises: PaisMarcas[] = marcasData as PaisMarcas[];
+const byId = new Map(paises.map((p) => [p.id, p]));
+
+const width = 920;
+const height = 470;
+const topology = worldAtlas as unknown as Topology<{ countries: GeometryCollection }>;
+const countries = feature(topology, topology.objects.countries);
+
+const projection = geoNaturalEarth1().fitSize([width, height], countries);
+const pathGen = geoPath(projection);
+const paisesJson = JSON.stringify(paises);
+---
+
+<BaseLayout title="Mapa de marcas" description="Tocá un país y descubrí sus marcas de autos más icónicas, año de fundación e historia breve.">
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Mapa de marcas</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Cultura automotriz</span>
+      <h1>Mapa mundial de marcas</h1>
+      <p>Tocá un país resaltado en el mapa (o elegilo en la lista) para conocer sus marcas más reconocidas.</p>
+    </div>
+
+    <div class="map-wrap" data-marcas-root data-paises={paisesJson}>
+      <div class="map-stage">
+        <svg viewBox={`0 0 ${width} ${height}`} class="world-svg" role="img" aria-label="Mapa mundial interactivo de marcas de autos">
+          <g>
+            {countries.features.map((f) => {
+              const idStr = String(f.id ?? '').padStart(3, '0');
+              const info = byId.get(idStr);
+              const d = pathGen(f) || '';
+              if (!d) return null;
+              return (
+                <path
+                  d={d}
+                  class={info ? 'country is-active-country' : 'country'}
+                  data-country-id={info ? info.id : undefined}
+                  tabindex={info ? '0' : undefined}
+                  role={info ? 'button' : undefined}
+                  aria-label={info ? `Ver marcas de ${info.pais}` : undefined}
+                />
+              );
+            })}
+          </g>
+        </svg>
+      </div>
+
+      <div class="country-panel" data-country-panel aria-live="polite">
+        <span class="badge badge-cyan" data-cp-iso>{paises[0].iso}</span>
+        <h2 data-cp-name>{paises[0].pais}</h2>
+        <p data-cp-fact>{paises[0].dato}</p>
+        <div class="brands-list" data-cp-brands>
+          {paises[0].marcas.map((m) => (
+            <div class="brand-item">
+              <div class="brand-item-head">
+                <strong>{m.nombre}</strong>
+                <span class="mono-dim">{m.fundacion}</span>
+              </div>
+              <p>{m.nota}</p>
+            </div>
+          ))}
+        </div>
+        <a href={paises[0].fuente} target="_blank" rel="noopener noreferrer" class="source-link" data-cp-source>
+          Fuente →
+        </a>
+      </div>
+
+      <div class="country-buttons" aria-label="Lista de países como alternativa al mapa">
+        {paises.map((p, idx) => (
+          <button
+            type="button"
+            class={`btn btn-sm country-btn${idx === 0 ? ' is-selected' : ''}`}
+            data-country-btn={p.id}
+          >
+            {p.pais}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+    max-width: 66ch;
+  }
+
+  .map-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .map-stage {
+    padding: 12px;
+    border-radius: var(--radius);
+    background: #0d111a;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    box-shadow: 0 0 32px rgba(0, 240, 255, 0.06);
+  }
+
+  .world-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .country {
+    fill: #1b2232;
+    stroke: #0b0d12;
+    stroke-width: 0.7;
+    transition: fill 0.14s ease;
+  }
+
+  .is-active-country {
+    fill: rgba(0, 240, 255, 0.42);
+    stroke: rgba(0, 240, 255, 0.75);
+    cursor: pointer;
+  }
+
+  .is-active-country:hover,
+  .is-active-country:focus-visible {
+    fill: var(--cyan);
+    outline: none;
+  }
+
+  .is-active-country.is-selected {
+    fill: var(--magenta);
+    stroke: #ff8aa8;
+  }
+
+  .country-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .country-btn.is-selected {
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+    color: var(--cyan);
+  }
+
+  .country-panel {
+    padding: 20px;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(20, 25, 36, 0.98), rgba(13, 17, 25, 0.98));
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .brands-list {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+    margin-top: 6px;
+  }
+
+  @media (min-width: 640px) {
+    .brands-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .brand-item {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mono-dim {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--cyan);
+  }
+
+  .source-link {
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--cyan);
+    margin-top: 4px;
+  }
+
+  .source-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  interface Marca {
+    nombre: string;
+    fundacion: number;
+    nota: string;
+  }
+  interface PaisMarcas {
+    iso: string;
+    id: string;
+    pais: string;
+    dato: string;
+    marcas: Marca[];
+    fuente: string;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-marcas-root]').forEach((root) => {
+    const paises: PaisMarcas[] = JSON.parse(root.dataset.paises || '[]');
+    const byId = new Map(paises.map((p) => [p.id, p]));
+
+    const isoEl = root.querySelector<HTMLElement>('[data-cp-iso]')!;
+    const nameEl = root.querySelector<HTMLElement>('[data-cp-name]')!;
+    const factEl = root.querySelector<HTMLElement>('[data-cp-fact]')!;
+    const brandsEl = root.querySelector<HTMLElement>('[data-cp-brands]')!;
+    const sourceEl = root.querySelector<HTMLAnchorElement>('[data-cp-source]')!;
+
+    const paths = Array.from(root.querySelectorAll<SVGElement>('[data-country-id]'));
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-country-btn]'));
+
+    const selectCountry = (id: string) => {
+      const info = byId.get(id);
+      if (!info) return;
+
+      isoEl.textContent = info.iso;
+      nameEl.textContent = info.pais;
+      factEl.textContent = info.dato;
+      sourceEl.href = info.fuente;
+      brandsEl.innerHTML = info.marcas
+        .map(
+          (m) => `
+            <div class="brand-item">
+              <div class="brand-item-head">
+                <strong>${m.nombre}</strong>
+                <span class="mono-dim">${m.fundacion}</span>
+              </div>
+              <p>${m.nota}</p>
+            </div>
+          `,
+        )
+        .join('');
+
+      paths.forEach((p) => p.classList.toggle('is-selected', p.dataset.countryId === id));
+      btns.forEach((b) => b.classList.toggle('is-selected', b.dataset.countryBtn === id));
+    };
+
+    paths.forEach((p) => {
+      const id = p.dataset.countryId!;
+      p.addEventListener('click', () => selectCountry(id));
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectCountry(id);
+        }
+      });
+    });
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => selectCountry(b.dataset.countryBtn!));
+    });
+
+    if (paises[0]) selectCountry(paises[0].id);
+  });
+</script>

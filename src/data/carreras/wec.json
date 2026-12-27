@@ -1,0 +1,16 @@
+{
+  "categoria": "WEC",
+  "nombre": "Campeonato Mundial de Resistencia (FIA WEC)",
+  "actualizado": "2026-12-27",
+  "fuente": "https://www.fiawec.com/en/calendar/80",
+  "nota": "Calendario de referencia cargado manualmente desde el sitio oficial FIA WEC. Las fechas exactas pueden confirmarse o ajustarse cada temporada.",
+  "eventos": [
+    { "nombre": "1812 km de Qatar", "circuito": "Lusail International Circuit", "pais": "Qatar", "mes": "Marzo" },
+    { "nombre": "6 Horas de Imola", "circuito": "Autodromo Enzo e Dino Ferrari", "pais": "Italia", "mes": "Abril" },
+    { "nombre": "6 Horas de Spa-Francorchamps", "circuito": "Spa-Francorchamps", "pais": "Bélgica", "mes": "Mayo" },
+    { "nombre": "24 Horas de Le Mans", "circuito": "Circuit de la Sarthe", "pais": "Francia", "mes": "Junio" },
+    { "nombre": "6 Horas de São Paulo", "circuito": "Interlagos", "pais": "Brasil", "mes": "Julio" },
+    { "nombre": "6 Horas de Fuji", "circuito": "Fuji Speedway", "pais": "Japón", "mes": "Septiembre" },
+    { "nombre": "8 Horas de Bahréin", "circuito": "Bahrain International Circuit", "pais": "Bahréin", "mes": "Noviembre" }
+  ]
+}

@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import f1 from '../../data/carreras/f1.json';
+import wec from '../../data/carreras/wec.json';
+import wrc from '../../data/carreras/wrc.json';
+---
+
+<BaseLayout title="Carreras" description="Calendarios y resultados de Fórmula 1, WEC y WRC.">
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Carreras</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow amber">Calendarios y resultados</span>
+      <h1>Carreras</h1>
+      <p>Próximos eventos y referencias de F1, Resistencia (WEC) y Rally (WRC). Las fechas de F1 se muestran en tu hora local.</p>
+    </div>
+
+    <!-- F1 -->
+    <section class="race-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Fórmula 1 · Temporada {f1.temporada}</span>
+          <h2>Calendario F1</h2>
+        </div>
+        <span class="badge badge-cyan">Fuente: Jolpica</span>
+      </div>
+
+      {f1.ultimoResultado && (
+        <div class="card result-card">
+          <div class="result-head">
+            <span class="badge badge-lime">Último resultado · Ronda {f1.ultimoResultado.ronda}</span>
+            <span class="mono-dim">{f1.ultimoResultado.circuito}</span>
+          </div>
+          <h3>{f1.ultimoResultado.nombre}</h3>
+          <ol class="podium-list">
+            {f1.ultimoResultado.podio.map((item) => (
+              <li>
+                <span class="pos">P{item.posicion}</span>
+                <strong>{item.piloto}</strong>
+                <span class="team">{item.equipo}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {f1.carreras.length === 0 ? (
+        <div class="card">
+          <span class="badge badge-amber">Calendario a confirmar</span>
+          <p>Todavía no hay fechas cargadas para la temporada {f1.temporada}. Se actualiza automáticamente en el build diario.</p>
+        </div>
+      ) : (
+        <div class="grid grid-2">
+          {f1.carreras.map((r) => (
+            <div class="card race-card">
+              <div class="race-meta">
+                <span class="badge badge-cyan">Ronda {r.ronda}</span>
+                <span class="mono-dim" data-utc={r.fechaUtc}>{r.fechaUtc.slice(0, 10)}</span>
+              </div>
+              <h3>{r.nombre}</h3>
+              <p>{r.circuito} · {r.ciudad}, {r.pais}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- WEC -->
+    <section class="race-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow magenta">FIA WEC · Actualizado {wec.actualizado}</span>
+          <h2>{wec.nombre}</h2>
+        </div>
+      </div>
+      <p class="note-text">{wec.nota}</p>
+      <div class="grid grid-3">
+        {wec.eventos.map((e) => (
+          <div class="card">
+            <span class="badge badge-magenta">{e.mes}</span>
+            <h3>{e.nombre}</h3>
+            <p>{e.circuito} · {e.pais}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- WRC -->
+    <section class="race-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow amber">FIA WRC · Actualizado {wrc.actualizado}</span>
+          <h2>{wrc.nombre}</h2>
+        </div>
+      </div>
+      <p class="note-text">{wrc.nota}</p>
+      <div class="grid grid-3">
+        {wrc.eventos.map((e) => (
+          <div class="card">
+            <span class="badge badge-amber">{e.mes} · {e.superficie}</span>
+            <h3>{e.nombre}</h3>
+            <p>{e.pais}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="sources-box">
+      <h3>Fuentes</h3>
+      <ul>
+        <li><a href="https://api.jolpi.ca/ergast/f1/" target="_blank" rel="noopener noreferrer">Jolpica F1 API (uso gratuito no comercial)</a></li>
+        <li><a href={wec.fuente} target="_blank" rel="noopener noreferrer">{wec.fuente}</a></li>
+        <li><a href={wrc.fuente} target="_blank" rel="noopener noreferrer">{wrc.fuente}</a></li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    max-width: 68ch;
+  }
+
+  .race-block {
+    margin-bottom: 36px;
+  }
+
+  .note-text {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .result-card {
+    margin-bottom: 16px;
+    border-color: rgba(57, 255, 136, 0.35);
+  }
+
+  .result-head,
+  .race-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mono-dim {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .podium-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .podium-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+
+  .pos {
+    font-family: var(--font-mono);
+    color: var(--lime);
+    font-weight: 700;
+    min-width: 28px;
+  }
+
+  .team {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-utc]').forEach((el) => {
+    const raw = el.dataset.utc;
+    if (!raw) return;
+    const d = new Date(raw);
+    if (Number.isNaN(d.getTime())) return;
+    el.textContent = new Intl.DateTimeFormat('es-AR', {
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(d);
+  });
+</script>

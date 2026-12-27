@@ -27,6 +27,8 @@
   - **Cómo manejar un auto manual sin frustrarte**.
   - **Punta-tacón y rev-matching explicados fácil**.
   - **Cómo armar un motor paso a paso**.
+- **Carreras (`/carreras`)**: calendario y último resultado de **Fórmula 1** (vía Jolpica con GitHub Action diaria en el build) + referencias de **WEC** y **WRC**.
+- **Mapa de marcas (`/marcas`)**: mapa mundial SVG con `d3-geo` + `world-atlas` y lista de países como alternativa accesible.
 - **Conceptos y comparativas (`/conceptos`)**
   - **Óxido nitroso (N₂O) vs aire comprimido / inducción forzada**.
   - **Tipos de turbo** (single, twin-scroll, bi-turbo, VGT/VTG y supercharger).

@@ -1,0 +1,116 @@
+[
+  {
+    "iso": "JP",
+    "id": "392",
+    "pais": "Japón",
+    "dato": "Cuna de la cultura JDM, el touge y el drift moderno: desde kei cars livianos hasta motores turbo icónicos.",
+    "marcas": [
+      { "nombre": "Toyota", "fundacion": 1937, "nota": "Supra, AE86, GR Yaris y dominio en WEC y WRC." },
+      { "nombre": "Nissan", "fundacion": 1933, "nota": "Skyline GT-R, Silvia (S13/S14/S15) y familia Z." },
+      { "nombre": "Honda", "fundacion": 1948, "nota": "Referente en motores atmosféricos VTEC, Civic Type R y NSX." },
+      { "nombre": "Mazda", "fundacion": 1920, "nota": "Famosa por el motor rotativo Wankel (RX-7) y el roadster MX-5." },
+      { "nombre": "Subaru", "fundacion": 1953, "nota": "Motores bóxer y tracción integral simétrica (Impreza WRX STI)." },
+      { "nombre": "Mitsubishi", "fundacion": 1970, "nota": "Lancer Evolution, leyenda del rally y el street tuning." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_Japan"
+  },
+  {
+    "iso": "DE",
+    "id": "276",
+    "pais": "Alemania",
+    "dato": "Referente mundial de ingeniería automotriz, autobahns sin límite en tramos y circuitos míticos como Nürburgring.",
+    "marcas": [
+      { "nombre": "Porsche", "fundacion": 1931, "nota": "El 911 y su récord histórico de victorias en Le Mans." },
+      { "nombre": "BMW", "fundacion": 1916, "nota": "División M, tracción trasera equilibrada y 6 en línea." },
+      { "nombre": "Mercedes-Benz", "fundacion": 1926, "nota": "Pionera del automóvil moderno y potencia en F1." },
+      { "nombre": "Audi", "fundacion": 1909, "nota": "Revolucionó el rally con la tracción quattro." },
+      { "nombre": "Volkswagen", "fundacion": 1937, "nota": "Golf GTI y plataforma compartida de enorme alcance." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_Germany"
+  },
+  {
+    "iso": "IT",
+    "id": "380",
+    "pais": "Italia",
+    "dato": "El 'Motor Valley' de Emilia-Romaña concentra varias de las marcas deportivas y de competición más famosas del planeta.",
+    "marcas": [
+      { "nombre": "Ferrari", "fundacion": 1947, "nota": "Único equipo presente en todas las temporadas de F1." },
+      { "nombre": "Lamborghini", "fundacion": 1963, "nota": "Superdeportivos V10 y V12 de diseño radical." },
+      { "nombre": "Alfa Romeo", "fundacion": 1910, "nota": "Historia pura en F1 y turismos." },
+      { "nombre": "Lancia", "fundacion": 1906, "nota": "Marca más ganadora de la historia en el WRC (Delta Integrale, Stratos)." },
+      { "nombre": "Pagani", "fundacion": 1992, "nota": "Hiperdeportivos artesanales en fibra de carbono fundados por Horacio Pagani." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_Italy"
+  },
+  {
+    "iso": "US",
+    "id": "840",
+    "pais": "Estados Unidos",
+    "dato": "Tierra de muscle cars, motores V8, cultura drag/picadas, NASCAR y producción en masa.",
+    "marcas": [
+      { "nombre": "Ford", "fundacion": 1903, "nota": "Mustang, GT40 (Le Mans 1966) y línea de producción moderna." },
+      { "nombre": "Chevrolet", "fundacion": 1911, "nota": "Corvette, Camaro y el icónico bloque V8 Small Block." },
+      { "nombre": "Dodge", "fundacion": 1900, "nota": "Challenger, Charger y Viper de alto par." },
+      { "nombre": "Tesla", "fundacion": 2003, "nota": "Impulsora masiva de deportivos y sedanes eléctricos." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_the_United_States"
+  },
+  {
+    "iso": "GB",
+    "id": "826",
+    "pais": "Reino Unido",
+    "dato": "Sede del llamado 'Motorsport Valley': gran parte de los equipos de Fórmula 1 diseñan y construyen sus autos allí.",
+    "marcas": [
+      { "nombre": "McLaren", "fundacion": 1963, "nota": "Legendario equipo de F1 y creadora del McLaren F1." },
+      { "nombre": "Aston Martin", "fundacion": 1913, "nota": "Deportivos GT, F1 y victorias en Le Mans." },
+      { "nombre": "Lotus", "fundacion": 1948, "nota": "Filosofía 'simplificar y añadir ligereza' (Colin Chapman)." },
+      { "nombre": "Jaguar", "fundacion": 1922, "nota": "Clásicos D-Type, E-Type y herencia en resistencia." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_the_United_Kingdom"
+  },
+  {
+    "iso": "FR",
+    "id": "250",
+    "pais": "Francia",
+    "dato": "Cuna de las 24 Horas de Le Mans y referencia histórica en hot-hatches, innovación y rally.",
+    "marcas": [
+      { "nombre": "Renault", "fundacion": 1899, "nota": "Pionera del turbo en F1 y deportivos Alpine/RS." },
+      { "nombre": "Peugeot", "fundacion": 1882, "nota": "205 T16 en Grupo B, Le Mans y Dakar." },
+      { "nombre": "Citroën", "fundacion": 1919, "nota": "Dominio histórico en WRC y suspensión hidroneumática." },
+      { "nombre": "Bugatti", "fundacion": 1909, "nota": "Referente en ingeniería de hiperdeportivos y velocidad máxima." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_France"
+  },
+  {
+    "iso": "SE",
+    "id": "752",
+    "pais": "Suecia",
+    "dato": "Famosa por seguridad automotriz, ingeniería pensada para nieve extrema e hiperdeportivos récord.",
+    "marcas": [
+      { "nombre": "Volvo", "fundacion": 1927, "nota": "Inventora del cinturón de tres puntos y referentes en seguridad." },
+      { "nombre": "Koenigsegg", "fundacion": 1994, "nota": "Hiperdeportivos con récords de velocidad y tecnología propia." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_Sweden"
+  },
+  {
+    "iso": "KR",
+    "id": "410",
+    "pais": "Corea del Sur",
+    "dato": "Crecimiento vertiginoso en las últimas décadas, logrando presencia sólida en WRC, deportivos N y movilidad eléctrica.",
+    "marcas": [
+      { "nombre": "Hyundai", "fundacion": 1967, "nota": "División N de pista y campeonatos en el WRC." },
+      { "nombre": "Kia", "fundacion": 1944, "nota": "Fuerte evolución técnica (Stinger, EV6 GT)." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_South_Korea"
+  },
+  {
+    "iso": "ES",
+    "id": "724",
+    "pais": "España",
+    "dato": "Gran polo industrial europeo de fabricación de autos y sede de pilotos campeones del mundo.",
+    "marcas": [
+      { "nombre": "SEAT / Cupra", "fundacion": 1950, "nota": "Compactos deportivos y presencia en turismos y competición eléctrica." }
+    ],
+    "fuente": "https://en.wikipedia.org/wiki/Automotive_industry_in_Spain"
+  }
+]

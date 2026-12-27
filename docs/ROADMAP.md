@@ -26,9 +26,9 @@
 - Guías: **Cómo hacer drift**, **Cómo manejar manual**, **Punta-tacón y rev-matching**, **Cómo armar un motor paso a paso**.
 - Comparativas: **Óxido nitroso vs aire comprimido**, **Tipos de turbo**, **NA vs Turbo vs Supercharger**, **RWD vs FWD vs AWD**.
 
-## Fase 5 — Carreras y Mapa de marcas
-- **Carreras**: F1 vía API Jolpica durante el build (GitHub Action diaria); WEC y WRC desde JSON oficial actualizado a mano. Fechas en UTC mostradas en hora local.
-- **Mapa de marcas**: SVG con `d3-geo` y `world-atlas` + lista de países como alternativa accesible.
+## Fase 5 — Carreras y Mapa de marcas ✅
+- **Carreras (`/carreras`)**: F1 vía API Jolpica durante el build (con GitHub Action diaria `.github/workflows/update-f1.yml`), fechas en UTC mostradas en hora local, más WEC y WRC desde JSON.
+- **Mapa de marcas (`/marcas`)**: SVG con `d3-geo` + `world-atlas` (Natural Earth) y lista de países como alternativa accesible.
 
 ## Qué mirar cada 2 semanas (cuando haya métricas)
 - Qué módulo se abre más y cuál se abandona.

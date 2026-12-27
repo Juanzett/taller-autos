@@ -1,0 +1,16 @@
+{
+  "categoria": "WRC",
+  "nombre": "Campeonato Mundial de Rally (FIA WRC)",
+  "actualizado": "2026-12-27",
+  "fuente": "https://www.wrc.com/calendar",
+  "nota": "Fechas emblemáticas de referencia cargadas manualmente desde el calendario oficial WRC. Confirmá fechas exactas antes de cada rally.",
+  "eventos": [
+    { "nombre": "Rallye Monte-Carlo", "superficie": "Asfalto / Hielo", "pais": "Mónaco / Francia", "mes": "Enero" },
+    { "nombre": "Rally Sweden", "superficie": "Nieve / Hielo", "pais": "Suecia", "mes": "Febrero" },
+    { "nombre": "Safari Rally Kenya", "superficie": "Ripio / Barro", "pais": "Kenia", "mes": "Marzo" },
+    { "nombre": "Rally de Portugal", "superficie": "Ripio", "pais": "Portugal", "mes": "Mayo" },
+    { "nombre": "Acropolis Rally Greece", "superficie": "Ripio / Piedra", "pais": "Grecia", "mes": "Junio" },
+    { "nombre": "Rally Finland", "superficie": "Ripio rápido / Saltos", "pais": "Finlandia", "mes": "Agosto" },
+    { "nombre": "Rally Japan", "superficie": "Asfalto", "pais": "Japón", "mes": "Noviembre" }
+  ]
+}
