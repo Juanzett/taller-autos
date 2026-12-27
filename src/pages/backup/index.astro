@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Backup de datos" description="Descargá una copia de seguridad JSON del ranking y la comunidad.">
+  <div class="container section backup-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Backup</span>
+    </nav>
+
+    <div class="card backup-card">
+      <span class="badge badge-cyan">Utilidad · Exportación JSON</span>
+      <h1>Descargar backup de Firestore</h1>
+      <p>
+        Genera un archivo <code>.json</code> con todos los registros recientes de <strong>quiz_scores</strong> y
+        <strong>community_posts</strong> (últimos 30 días) para conservarlos antes de migrar o actualizar la plataforma.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-backup-btn>Descargar backup JSON</button>
+        <span class="mono-dim" data-backup-status>Listo para exportar.</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .backup-wrap {
+    max-width: 720px;
+  }
+
+  .backup-card {
+    gap: 14px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mono-dim {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+</style>
+
+<script>
+  import { loadScoresFromCloud, loadPostsFromCloud } from '../../lib/firebase';
+
+  const btn = document.querySelector<HTMLButtonElement>('[data-backup-btn]');
+  const statusEl = document.querySelector<HTMLElement>('[data-backup-status]');
+
+  btn?.addEventListener('click', async () => {
+    btn.disabled = true;
+    if (statusEl) statusEl.textContent = 'Exportando...';
+
+    const [scores, posts] = await Promise.all([
+      loadScoresFromCloud(),
+      loadPostsFromCloud(),
+    ]);
+
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      source: 'turbo-garage-lab',
+      quiz_scores: scores || JSON.parse(localStorage.getItem('tgl_quiz_scores') || '[]'),
+      community_posts: posts || JSON.parse(localStorage.getItem('tgl_community_posts') || '[]'),
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `turbo-garage-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    btn.disabled = false;
+    if (statusEl) {
+      statusEl.textContent = `Descargado (${payload.quiz_scores.length} puntajes, ${payload.community_posts.length} posts).`;
+    }
+  });
+</script>

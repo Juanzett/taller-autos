@@ -51,13 +51,19 @@ export interface RemoteScore {
   total: number;
   quiz: string;
   ts: number;
+  expiresAt?: Date;
 }
+
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 export async function saveScoreToCloud(score: RemoteScore): Promise<boolean> {
   const db = getDb();
   if (!db) return false;
   try {
-    await addDoc(collection(db, 'quiz_scores'), score);
+    await addDoc(collection(db, 'quiz_scores'), {
+      ...score,
+      expiresAt: new Date(Date.now() + THIRTY_DAYS_MS),
+    });
     return true;
   } catch {
     return false;
@@ -70,7 +76,10 @@ export async function loadScoresFromCloud(): Promise<RemoteScore[] | null> {
   try {
     const q = query(collection(db, 'quiz_scores'), orderBy('ts', 'desc'), limit(200));
     const snap = await getDocs(q);
-    return snap.docs.map((d) => d.data() as RemoteScore);
+    const cutoff = Date.now() - THIRTY_DAYS_MS;
+    return snap.docs
+      .map((d) => d.data() as RemoteScore)
+      .filter((s) => !s.ts || s.ts >= cutoff);
   } catch {
     return null;
   }
@@ -116,6 +125,7 @@ export async function createPostInCloud(
   try {
     const ref = await addDoc(collection(db, 'community_posts'), {
       ...post,
+      expiresAt: new Date(Date.now() + THIRTY_DAYS_MS),
       replies: [],
     });
     return ref.id;
