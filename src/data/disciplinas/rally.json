@@ -1,0 +1,95 @@
+{
+  "id": "rally",
+  "nombre": "Rally / WRC",
+  "sigla": "WRC",
+  "resumen": "Carreras contrarreloj sobre asfalto, ripio, barro y nieve donde el piloto confía en las notas del copiloto y en un auto capaz de absorber cualquier terreno.",
+  "acento": "amber",
+  "estado": "activo",
+  "objetivo": "Completar cada tramo cronometrado (especial) en el menor tiempo acumulado del rally, leyendo el terreno cambiante sin conocerlo de memoria.",
+  "claves": [
+    "Notas del copiloto: describen severidad de curvas (1 a 6), rasantes, cortes y peligros antes de verlos.",
+    "Tracción integral (AWD): permite acelerar fuerte sobre ripio, barro o nieve con agarre variable.",
+    "Versatilidad: el auto debe rendir en saltos, pozos, horquillas y frenadas sobre superficies sueltas."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Tracción integral (AWD)",
+      "detalle": "Reparte torque entre ambos ejes para mantener impulso y estabilidad en superficies de bajo agarre."
+    },
+    {
+      "componente": "Suspensión de recorrido largo",
+      "detalle": "Absorbe baches, piedras y aterrizajes de saltos sin perder contacto con el piso."
+    },
+    {
+      "componente": "Protecciones inferiores (cubre cárter)",
+      "detalle": "Placas de acero o kevlar que cuidan motor, tanque y diferenciales en tramos de tierra."
+    },
+    {
+      "componente": "Neumáticos específicos por superficie",
+      "detalle": "Asfalto liso/mojado, ripio reforzado o neumáticos con clavos para nieve y hielo."
+    },
+    {
+      "componente": "Relación de caja corta",
+      "detalle": "Prioriza aceleración inmediata al salir de curvas lentas por sobre la velocidad máxima."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "wrc-1",
+      "texto": "En el sistema numérico típico de notas de rally (1 a 6), ¿qué suele indicar una curva '1' frente a una '6'?",
+      "opciones": [
+        "1 es muy cerrada/lenta y 6 es muy rápida/abierta",
+        "1 es recta y 6 es una horquilla cerrada",
+        "Indica la cantidad de rivales cerca",
+        "Solo se usa para avisar el clima"
+      ],
+      "correcta": 0,
+      "explicacion": "La escala 1-6 (o equivalente en grados/marcha) ayuda al piloto a saber qué tan cerrada es la curva antes de verla.",
+      "dificultad": 1
+    },
+    {
+      "id": "wrc-2",
+      "texto": "¿Qué técnica clásica de rally usa un giro rápido al lado opuesto para desestabilizar la cola antes de entrar a una curva cerrada?",
+      "opciones": [
+        "Undercut",
+        "Scandinavian flick (látigo escandinavo)",
+        "Slipstream",
+        "Burnout"
+      ],
+      "correcta": 1,
+      "explicacion": "Al cargar el peso lateral hacia afuera y luego girar hacia la curva, el auto rota más rápido en superficies sueltas.",
+      "dificultad": 1
+    },
+    {
+      "id": "wrc-3",
+      "texto": "¿Por qué los autos de rally de tierra llevan suspensión con mucho más recorrido que un auto de circuito?",
+      "opciones": [
+        "Para hacer el auto más lento",
+        "Para absorber baches, pozos y saltos manteniendo las ruedas apoyadas el mayor tiempo posible",
+        "Para reducir la presión de las cubiertas",
+        "Para usar ruedas más chicas"
+      ],
+      "correcta": 1,
+      "explicacion": "Si la suspensión hace tope o despega, el auto pierde tracción y dirección al instante.",
+      "dificultad": 2
+    },
+    {
+      "id": "wrc-4",
+      "texto": "¿Qué significa la indicación 'don't cut' (no cortar) en las notas del copiloto?",
+      "opciones": [
+        "No frenar en esa curva",
+        "No morder el interior de la curva porque hay piedras, zanjas o peligros ocultos",
+        "No cambiar de marcha",
+        "Apagar los faros auxiliares"
+      ],
+      "correcta": 1,
+      "explicacion": "Cortar el vértice puede ahorrar décimas, pero cuando el copiloto canta 'don't cut' es porque adentro hay riesgo de pinchazo o rotura.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Rallying",
+    "https://en.wikipedia.org/wiki/World_Rally_Championship"
+  ],
+  "verificado": true
+}

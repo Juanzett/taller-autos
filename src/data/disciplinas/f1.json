@@ -1,0 +1,95 @@
+{
+  "id": "f1",
+  "nombre": "Fórmula 1",
+  "sigla": "F1",
+  "resumen": "La máxima categoría de monoplazas: aerodinámica extrema, efecto suelo, unidades de potencia híbridas y estrategia de neumáticos al milisegundo.",
+  "acento": "cyan",
+  "estado": "activo",
+  "objetivo": "Completar la distancia de carrera en el menor tiempo posible combinando velocidad pura en curva, gestión de neumáticos y energía eléctrica.",
+  "claves": [
+    "Aerodinámica y downforce: el auto se 'pega' al piso usando alerones y piso con efecto suelo para doblar más rápido.",
+    "Gestión de neumáticos: elegir cuándo entrar a boxes (undercut/overcut) y cuidar compuestos blandos, medios o duros.",
+    "Unidades de potencia híbridas: motor V6 1.6 turbo combinado con recuperación de energía (MGU-K)."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Alerones y carga aerodinámica",
+      "detalle": "Pistas trabadas (Mónaco) usan mucha carga; pistas rápidas (Monza) priorizan baja resistencia al avance (drag)."
+    },
+    {
+      "componente": "Altura de piso (ride height)",
+      "detalle": "Determina cuánta carga genera el efecto suelo sin que el auto rebote (porpoising) ni gaste de más la tabla."
+    },
+    {
+      "componente": "Neumáticos Pirelli (C1–C5)",
+      "detalle": "Cuanto más blando el compuesto, más agarre y velocidad en pocas vueltas, pero mayor degradación."
+    },
+    {
+      "componente": "Reparto de frenada (brake bias)",
+      "detalle": "El piloto lo ajusta curva a curva desde el volante para estabilizar la entrada o evitar bloqueos."
+    },
+    {
+      "componente": "Mapas de energía y diferencial",
+      "detalle": "Se ajustan en tiempo real desde el volante para optimizar tracción a la salida de curva y despliegue en recta."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "f1-1",
+      "texto": "¿Qué es el 'undercut' en una estrategia de Fórmula 1?",
+      "opciones": [
+        "Cortar una chicana para ganar tiempo",
+        "Entrar a boxes antes que el rival para aprovechar neumáticos nuevos y más rápidos en la vuelta siguiente",
+        "Bajar la presión del turbo en recta",
+        "Dejar pasar al compañero de equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Con gomas nuevas el piloto hace un parcial más rápido mientras el rival sigue con gomas gastadas, logrando salir por delante cuando el otro para.",
+      "dificultad": 1
+    },
+    {
+      "id": "f1-2",
+      "texto": "¿Qué busca el efecto suelo en un monoplaza moderno?",
+      "opciones": [
+        "Hacer el auto más alto para saltar pianos",
+        "Generar carga aerodinámica por debajo del auto acelerando el flujo de aire en canales Venturi",
+        "Reducir el ruido del escape",
+        "Enfriar únicamente los frenos traseros"
+      ],
+      "correcta": 1,
+      "explicacion": "Al acelerar el aire bajo el piso baja la presión y el auto es succionado hacia el asfalto con menos resistencia aerodinámica que un alerón enorme.",
+      "dificultad": 2
+    },
+    {
+      "id": "f1-3",
+      "texto": "¿Qué pasa si un piloto usa demasiada carga aerodinámica en una pista de rectas muy largas como Monza?",
+      "opciones": [
+        "Gana velocidad máxima en recta",
+        "Pierde velocidad punta por exceso de resistencia al avance (drag)",
+        "Los frenos dejan de funcionar",
+        "Aumenta la vida útil del motor"
+      ],
+      "correcta": 1,
+      "explicacion": "Más downforce significa más agarre en curva, pero también más resistencia al aire en recta; cada circuito busca el equilibrio ideal.",
+      "dificultad": 2
+    },
+    {
+      "id": "f1-4",
+      "texto": "¿Qué significa 'aire sucio' cuando un F1 persigue de cerca a otro?",
+      "opciones": [
+        "Humo de escape del rival",
+        "Estela turbulenta dejada por el auto de adelante que reduce la carga aerodinámica y dificulta seguirlo en curva",
+        "Polvo del costado de la pista",
+        "Falta de oxígeno en la cabina"
+      ],
+      "correcta": 1,
+      "explicacion": "La turbulencia perturba los alerones y el piso del perseguidor, haciéndole perder agarre y sobrecalentar neumáticos delanteros.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Formula_One",
+    "https://www.formula1.com/en/latest"
+  ],
+  "verificado": true
+}

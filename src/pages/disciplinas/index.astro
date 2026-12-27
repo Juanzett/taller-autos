@@ -1,13 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import drift from '../../data/disciplinas/drift.json';
+import f1 from '../../data/disciplinas/f1.json';
+import rally from '../../data/disciplinas/rally.json';
 import type { Disciplina } from '../../lib/tipos';
 
-const activas: Disciplina[] = [drift as Disciplina];
+const activas: Disciplina[] = [
+  drift as Disciplina,
+  f1 as Disciplina,
+  rally as Disciplina,
+];
 
 const proximas = [
-  { sigla: 'F1', nombre: 'Fórmula 1', desc: 'Aerodinámica, efecto suelo, estrategia de neumáticos y calendario oficial.' },
-  { sigla: 'WRC', nombre: 'Rally', desc: 'Tramos mixtos, notas del copiloto, tracción integral y suspensión de recorrido largo.' },
   { sigla: 'WEC', nombre: 'Resistencia', desc: 'Carreras de larga duración (Le Mans), gestión de tráfico, híbridos y fiabilidad.' },
   { sigla: 'DRAG', nombre: 'Picadas / Drag', desc: 'Tracción en lanzamiento, cajas secuenciales, slicks arrugados y N₂O / turbo.' },
   { sigla: 'TD', nombre: 'Track Day / Turismo', desc: 'Trazada ideal, frenado progresivo, transferencia de peso y tiempos por vuelta.' },

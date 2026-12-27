@@ -2,10 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Quiz from '../../components/Quiz.astro';
 import drift from '../../data/disciplinas/drift.json';
+import f1 from '../../data/disciplinas/f1.json';
+import rally from '../../data/disciplinas/rally.json';
 import type { Disciplina } from '../../lib/tipos';
 
 export function getStaticPaths() {
-  const disciplinas: Disciplina[] = [drift as Disciplina];
+  const disciplinas: Disciplina[] = [
+    drift as Disciplina,
+    f1 as Disciplina,
+    rally as Disciplina,
+  ];
   return disciplinas.map((d) => ({
     params: { id: d.id },
     props: { disciplina: d },
@@ -60,9 +66,11 @@ const { disciplina } = Astro.props;
       </div>
     </div>
 
-    <div class="block">
-      <a href="/guias/como-hacer-drift/" class="btn">Leer guía: Cómo hacer drift y qué necesita el auto →</a>
-    </div>
+    {disciplina.id === 'drift' && (
+      <div class="block">
+        <a href="/guias/como-hacer-drift/" class="btn">Leer guía: Cómo hacer drift y qué necesita el auto →</a>
+      </div>
+    )}
 
     <div class="block">
       <Quiz titulo={`Quiz · ${disciplina.nombre}`} preguntas={disciplina.preguntas} />
