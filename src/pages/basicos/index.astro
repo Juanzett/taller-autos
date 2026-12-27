@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Básicos de mantenimiento" description="Cambio de aceite, cambio de luces, rueda pinchada, pasar corriente y verificaciones básicas que todo conductor debería saber.">
+  <div class="container section basicos-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
+      <span>/</span>
+      <span data-i18n="nav.basicos">Básicos</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow" data-i18n="basicos.eyebrow">Mantenimiento esencial</span>
+      <h1 data-i18n="basicos.title">Básicos que todos deberían saber</h1>
+      <p data-i18n="basicos.lead">
+        Guías universales de mantenimiento y emergencia. Los torques, capacidades y ubicaciones exactas
+        cambian según el modelo: revisá siempre el manual de tu auto.
+      </p>
+    </div>
+
+    <!-- Simple starter car references by language/region -->
+    <div class="card ref-card">
+      <span class="badge badge-cyan" data-i18n="basicos.models.badge">Modelos sencillos de referencia</span>
+      <div class="grid grid-3" style="margin-top: 8px;">
+        <div>
+          <strong class="lang-tag">ES · Argentina / LATAM</strong>
+          <p>VW Gol · Fiat Palio · Renault Clio · Toyota Corolla (4 cil. accesibles).</p>
+        </div>
+        <div>
+          <strong class="lang-tag">EN · Global</strong>
+          <p>Honda Civic · Toyota Corolla · Mazda MX-5 (Miata).</p>
+        </div>
+        <div>
+          <strong class="lang-tag">日本語 · Japan</strong>
+          <p>Honda Fit · Toyota Corolla · Suzuki Swift.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guides-stack">
+      <article class="card">
+        <span class="badge badge-amber">1 · Cada 10.000 km o 1 año</span>
+        <h2 data-i18n="basicos.oil.title">Cómo hacer un cambio de aceite y filtro</h2>
+        <ol class="steps-list">
+          <li>Calentá el motor 2–3 minutos (tibio, no hirviendo) y apagalo sobre piso plano.</li>
+          <li>Asegurá el auto con <strong>caballetes</strong> (nunca trabajes solo sobre el gato).</li>
+          <li>Poné una batea bajo el cárter, aflojá el tapón de drenaje y dejá escurrir bien.</li>
+          <li>Retirá el filtro viejo, lubricá el o-ring del filtro nuevo con aceite limpio y enroscalo a mano (3/4 de vuelta tras apoyar).</li>
+          <li>Colocá el tapón con arandela nueva, sin pasarte de torque.</li>
+          <li>Cargá el aceite indicado por el manual (ej. 5W-30 / 10W-40), encendé 1 minuto, apagá, esperá 5 minutos y medí con la varilla.</li>
+        </ol>
+      </article>
+
+      <article class="card accent-cyan">
+        <span class="badge badge-cyan">2 · Iluminación y seguridad</span>
+        <h2 data-i18n="basicos.light.title">Cómo cambiar una lámpara o luz</h2>
+        <ol class="steps-list">
+          <li>Apagá las luces y desconectá el contacto (en autos modernos, verificá si lleva tapa de goma o traba plástica detrás de la óptica).</li>
+          <li>Retirá el conector eléctrico y liberá el clip metálico o giro de bayoneta.</li>
+          <li><strong>Clave en halógenas (H4/H7):</strong> nunca toques el vidrio con los dedos desnudos; la grasa de la piel genera puntos calientes y la quema rápido. Usá guantes o papel limpio.</li>
+          <li>Colocá la lámpara nueva respetando la muesca de posición, asegurá el clip, conectá y probá baja/alta/giro/freno antes de cerrar.</li>
+        </ol>
+      </article>
+
+      <article class="card accent-magenta">
+        <span class="badge badge-magenta">3 · Revisión mensual</span>
+        <h2 data-i18n="basicos.checks.title">Verificaciones básicas en 5 minutos</h2>
+        <ul class="steps-list">
+          <li><strong>Aceite (en frío y plano):</strong> entre las marcas <em>MIN</em> y <em>MAX</em> de la varilla.</li>
+          <li><strong>Refrigerante (SOLO en frío):</strong> nunca abras la tapa en caliente; mirá el nivel en el depósito expansor.</li>
+          <li><strong>Líquido de frenos:</strong> si baja rápido, suele indicar pastillas gastadas o pérdida; no ignores el testigo.</li>
+          <li><strong>Neumáticos:</strong> presión indicada en el marco de la puerta (incluido el auxilio) y dibujo mayor a 1,6 mm.</li>
+          <li><strong>Batería y luces:</strong> bornes limpios sin sulfato y prueba rápida de posición, bajas, giro, balizas y freno.</li>
+        </ul>
+      </article>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="badge badge-lime">4 · Emergencia</span>
+          <h2 data-i18n="basicos.tire.title">Cambiar una rueda pinchada</h2>
+          <ol class="steps-list">
+            <li>Estacioná en lugar seguro, balizas puestas, freno de mano y primera/P.</li>
+            <li><strong>Aflojá media vuelta las tuercas</strong> con la rueda todavía apoyada en el piso.</li>
+            <li>Ubicá el crique en el punto reforzado del zócalo, levantá hasta despegar la rueda.</li>
+            <li>Cambiá por el auxilio, ajustá tuercas <strong>en cruz</strong>, bajá el auto y terminá el apriete.</li>
+          </ol>
+        </article>
+
+        <article class="card accent-amber">
+          <span class="badge badge-amber">5 · Emergencia</span>
+          <h2 data-i18n="basicos.jump.title">Pasar corriente con cables (puente)</h2>
+          <ol class="steps-list">
+            <li>Autos apagados sin tocarse entre sí.</li>
+            <li><strong>1.° Rojo (+)</strong> en batería muerta → <strong>2.° Rojo (+)</strong> en batería donante.</li>
+            <li><strong>3.° Negro (−)</strong> en batería donante → <strong>4.° Negro (−)</strong> en <strong>chasis/metal</strong> limpio del auto muerto (lejos de la batería).</li>
+            <li>Encendé el donante 2 min, probá arrancar el otro y desconectá en <strong>orden inverso</strong>.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .basicos-wrap {
+    max-width: 960px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    max-width: 72ch;
+  }
+
+  .ref-card {
+    margin-bottom: 22px;
+    border-color: rgba(0, 240, 255, 0.3);
+  }
+
+  .lang-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .guides-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .steps-list {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #c8d1e0;
+  }
+
+  .steps-list strong {
+    color: var(--text);
+  }
+</style>

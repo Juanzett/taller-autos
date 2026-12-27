@@ -18,8 +18,8 @@ const {
 const activePath = Astro.url.pathname;
 const navLinks = [
   { href: '/taller/', label: 'Taller', key: 'nav.taller', match: (p: string) => p.startsWith('/taller') },
+  { href: '/basicos/', label: 'Básicos', key: 'nav.basicos', match: (p: string) => p.startsWith('/basicos') },
   { href: '/disciplinas/', label: 'Disciplinas', key: 'nav.disciplinas', match: (p: string) => p.startsWith('/disciplinas') },
-  { href: '/guias/', label: 'Guías', key: 'nav.guias', match: (p: string) => p.startsWith('/guias') },
   { href: '/carreras/', label: 'Carreras', key: 'nav.carreras', match: (p: string) => p.startsWith('/carreras') },
   { href: '/comunidad/', label: 'Comunidad', key: 'nav.comunidad', match: (p: string) => p.startsWith('/comunidad') },
   { href: '/ranking/', label: 'Ranking', key: 'nav.ranking', match: (p: string) => p.startsWith('/ranking') },
@@ -77,6 +77,8 @@ const navLinks = [
         <div class="footer-inner" style="padding-top: 12px;">
           <span>{sitio.nombre} · Plataforma gratuita para aprender automovilismo en español.</span>
           <span style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a href="/basicos/" style="color:var(--lime);">Básicos</a>
+            <a href="/guias/">Guías</a>
             <a href="/comunidad/" style="color:var(--cyan);">Comunidad</a>
             <a href="/ranking/" style="color:var(--lime);">Ranking</a>
             <a href="/conceptos/">Conceptos</a>

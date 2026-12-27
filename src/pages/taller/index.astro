@@ -9,6 +9,8 @@ import suspension from '../../data/sistemas/suspension.json';
 import inyeccion from '../../data/sistemas/inyeccion.json';
 import rotativo from '../../data/sistemas/rotativo.json';
 import hibridoF1 from '../../data/sistemas/hibrido-f1.json';
+import refrigeracion from '../../data/sistemas/refrigeracion.json';
+import aerodinamica from '../../data/sistemas/aerodinamica.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 const sistemas: SistemaMecanico[] = [
@@ -21,11 +23,13 @@ const sistemas: SistemaMecanico[] = [
   inyeccion as SistemaMecanico,
   rotativo as SistemaMecanico,
   hibridoF1 as SistemaMecanico,
+  refrigeracion as SistemaMecanico,
+  aerodinamica as SistemaMecanico,
 ];
 
 const proximos = [
-  { nombre: 'Aerodinámica / efecto suelo', desc: 'Alerón delantero, piso Venturi, difusor, DRS y carga vs drag.' },
-  { nombre: 'Sistema de refrigeración', desc: 'Radiador, termostato, bomba de agua, electroventilador e intercooler.' },
+  { nombre: 'Motor eléctrico / EV', desc: 'Inversor, motor síncrono, batería, regeneración y gestión térmica.' },
+  { nombre: 'Sistema de escape', desc: 'Múltiple, catalizador, resonador, silenciador y flujo de gases.' },
 ];
 ---
 
@@ -38,9 +42,9 @@ const proximos = [
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow">Sistemas interactivos</span>
-      <h1>Taller · Armá la pieza</h1>
-      <p>Elegí un sistema, ubicá cada componente sobre el esquema y probá tus conocimientos con el quiz.</p>
+      <span class="eyebrow" data-i18n="taller.eyebrow">Sistemas interactivos</span>
+      <h1 data-i18n="taller.title">Taller · Armá la pieza</h1>
+      <p data-i18n="taller.lead">Elegí un sistema, ubicá cada componente sobre el esquema y probá tus conocimientos con el quiz.</p>
     </div>
 
     <div class="grid grid-3" style="margin-bottom: 28px;">

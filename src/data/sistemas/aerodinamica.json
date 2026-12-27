@@ -1,0 +1,109 @@
+{
+  "id": "aerodinamica",
+  "nombre": "Aerodinámica y efecto suelo",
+  "subtitulo": "Sistema interactivo · Downforce vs drag",
+  "descripcion": "Aprendé cómo los alerones, el piso plano y el difusor generan carga aerodinámica (downforce) para doblar más rápido en curva.",
+  "svg": "/svg/aerodinamica.svg",
+  "piezas": [
+    {
+      "id": "splitter",
+      "nombre": "Splitter / alerón delantero",
+      "funcion": "Divide el aire al frente del auto creando alta presión arriba y baja abajo para empujar el tren delantero contra el asfalto.",
+      "pista": "Está en la trompa del auto, bien pegado al piso a la izquierda.",
+      "x": 14,
+      "y": 66
+    },
+    {
+      "id": "ponton",
+      "nombre": "Pontones / tomas de aire",
+      "funcion": "Dirigen el flujo de aire hacia los radiadores para refrigerar el motor y ordenan el aire lateral rumbo al alerón trasero.",
+      "pista": "Es la toma lateral azul en el medio del chasis.",
+      "x": 52,
+      "y": 60
+    },
+    {
+      "id": "piso-venturi",
+      "nombre": "Piso plano / canales Venturi",
+      "funcion": "Acelera el aire que pasa por debajo del auto generando una zona de baja presión que 'succiona' el auto al asfalto (efecto suelo).",
+      "pista": "Es la franja verde debajo del auto entre las ruedas.",
+      "x": 50.5,
+      "y": 70
+    },
+    {
+      "id": "difusor",
+      "nombre": "Difusor trasero",
+      "funcion": "Acompaña y expande el aire que sale de abajo del auto para recuperar presión suavemente, aumentando la succión del piso plano con poco drag.",
+      "pista": "Es la rampa naranja en la parte baja trasera.",
+      "x": 86,
+      "y": 64
+    },
+    {
+      "id": "aleron-trasero",
+      "nombre": "Alerón trasero",
+      "funcion": "Actúa como un ala de avión invertida: empuja el eje trasero hacia abajo para dar tracción y estabilidad en curva rápida.",
+      "pista": "Es el ala inclinada rosa arriba en la cola del auto.",
+      "x": 86,
+      "y": 38
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "aer-1",
+      "texto": "¿Qué ventaja tiene generar downforce con el piso (efecto suelo) frente a un alerón enorme?",
+      "opciones": [
+        "No requiere que el auto se mueva",
+        "Genera mucha carga aerodinámica en curva con menos resistencia al avance (drag) en recta",
+        "Aumenta la temperatura de los frenos",
+        "Funciona solo en reversa"
+      ],
+      "correcta": 1,
+      "explicacion": "El efecto suelo es mucho más eficiente aerodinámicamente: más agarre en curva sin castigar tanto la velocidad punta.",
+      "dificultad": 1
+    },
+    {
+      "id": "aer-2",
+      "texto": "¿Qué es el 'drag' en aerodinámica?",
+      "opciones": [
+        "La fuerza que empuja el auto hacia abajo",
+        "La resistencia del aire al avance del auto, que limita su velocidad máxima en recta",
+        "Un tipo de neumático",
+        "El ángulo de dirección"
+      ],
+      "correcta": 1,
+      "explicacion": "Todo elemento aerodinámico busca equilibrar downforce (agarre en curva) y drag (freno en recta).",
+      "dificultad": 1
+    },
+    {
+      "id": "aer-3",
+      "texto": "¿Qué función cumple el difusor trasero?",
+      "opciones": [
+        "Calentar el escape",
+        "Expandir suavemente el aire que sale del piso para mejorar la succión debajo del auto sin generar excesiva turbulencia",
+        "Frenar las ruedas traseras",
+        "Bajar la altura de la suspensión"
+      ],
+      "correcta": 1,
+      "explicacion": "Un difusor bien diseñado acelera el flujo bajo el piso y lo desacelera ordenadamente al salir.",
+      "dificultad": 2
+    },
+    {
+      "id": "aer-4",
+      "texto": "¿Qué hace un ala con DRS abierto en Fórmula 1?",
+      "opciones": [
+        "Aumenta el downforce al doble",
+        "Reduce el ángulo del plano superior del alerón trasero para bajar el drag y ganar velocidad punta en recta",
+        "Apaga el motor eléctrico",
+        "Activa los frenos traseros"
+      ],
+      "correcta": 1,
+      "explicacion": "Al abrir el flap se pierde carga trasera y también resistencia al aire, facilitando el adelantamiento en zonas habilitadas.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Downforce",
+    "https://en.wikipedia.org/wiki/Ground_effect_(cars)",
+    "https://en.wikipedia.org/wiki/Diffuser_(automotive)"
+  ],
+  "verificado": true
+}

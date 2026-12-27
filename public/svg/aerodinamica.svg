@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none" role="img" aria-label="Esquema simplificado de aerodinámica y efecto suelo en un auto de carreras">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,240,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="320" rx="16" fill="#0d111a"/>
+  <rect width="420" height="320" rx="16" fill="url(#grid)"/>
+
+  <!-- Airflow arrows over car -->
+  <path d="M22 150 Q92 98 190 92 Q284 86 356 112" stroke="#00f0ff" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/>
+  <path d="M22 192 L120 226 L310 226 L396 196" stroke="#39ff88" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/>
+
+  <!-- Road line -->
+  <line x1="20" y1="246" x2="400" y2="246" stroke="#3c4d6b" stroke-width="3"/>
+
+  <!-- Simplified Race Car Silhouette -->
+  <path d="M62 216 L96 194 L162 184 L212 146 L278 146 L316 184 L360 194 L366 218 L62 218 Z"
+        fill="#171c28" stroke="#7c93bd" stroke-width="2.2"/>
+
+  <!-- Wheels -->
+  <circle cx="116" cy="218" r="26" fill="#0d111a" stroke="#9aa4b8" stroke-width="3"/>
+  <circle cx="116" cy="218" r="10" fill="#1f2636"/>
+  <circle cx="308" cy="218" r="26" fill="#0d111a" stroke="#9aa4b8" stroke-width="3"/>
+  <circle cx="308" cy="218" r="10" fill="#1f2636"/>
+
+  <!-- Front Splitter / Wing -->
+  <path d="M36 216 L84 216 L84 206 L52 206 Z" fill="rgba(0,240,255,0.35)" stroke="#00f0ff" stroke-width="2"/>
+
+  <!-- Flat Floor / Venturi tunnel -->
+  <rect x="144" y="216" width="136" height="12" rx="3" fill="rgba(57,255,136,0.28)" stroke="#39ff88" stroke-width="2"/>
+
+  <!-- Rear Diffuser -->
+  <path d="M336 218 L378 218 L392 192 L354 198 Z" fill="rgba(255,140,26,0.3)" stroke="#ff8c1a" stroke-width="2"/>
+
+  <!-- Rear Wing -->
+  <rect x="342" y="132" width="12" height="58" fill="#232d42" stroke="#ff2e63" stroke-width="1.8"/>
+  <path d="M324 126 L388 112 L392 124 L328 136 Z" fill="rgba(255,46,99,0.35)" stroke="#ff2e63" stroke-width="2"/>
+
+  <!-- Sidepod / Radiator inlet -->
+  <rect x="192" y="180" width="54" height="24" rx="5" fill="#132231" stroke="#00f0ff" stroke-width="1.8"/>
+
+  <text x="210" y="286" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="10">Downforce pega el auto al piso sin sumar peso real</text>
+</svg>

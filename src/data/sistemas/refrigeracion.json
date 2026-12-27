@@ -1,0 +1,116 @@
+{
+  "id": "refrigeracion",
+  "nombre": "Sistema de refrigeración",
+  "subtitulo": "Sistema interactivo · Temperatura y fiabilidad",
+  "descripcion": "Entendé cómo circula el refrigerante para evitar recalentamientos y mantener el motor trabajando siempre en su ventana térmica ideal.",
+  "svg": "/svg/refrigeracion.svg",
+  "piezas": [
+    {
+      "id": "radiador",
+      "nombre": "Radiador",
+      "funcion": "Intercambiador de calor ubicado al frente del auto. El aire que entra al avanzar atraviesa sus aletas y enfría el refrigerante caliente.",
+      "pista": "Es el bloque vertical azul con líneas ubicado a la izquierda.",
+      "x": 15,
+      "y": 47
+    },
+    {
+      "id": "electroventilador",
+      "nombre": "Electroventilador",
+      "funcion": "Fuerza el paso de aire a través del radiador cuando el auto está detenido en tráfico o andando despacio.",
+      "pista": "Es el ventilador circular verde justo detrás del radiador.",
+      "x": 27.5,
+      "y": 47
+    },
+    {
+      "id": "termostato",
+      "nombre": "Termostato",
+      "funcion": "Válvula térmica que permanece cerrada en frío para que el motor caliente rápido y se abre cerca de ~85–95 °C para enviar refrigerante al radiador.",
+      "pista": "Es el módulo rosa en la manguera superior caliente.",
+      "x": 43,
+      "y": 33
+    },
+    {
+      "id": "bomba-agua",
+      "nombre": "Bomba de agua",
+      "funcion": "Impulsa continuamente el refrigerante por las galerías internas del bloque, la tapa de cilindros y el radiador.",
+      "pista": "Es el círculo azul en la manguera inferior fría antes del motor.",
+      "x": 50.5,
+      "y": 64
+    },
+    {
+      "id": "deposito",
+      "nombre": "Depósito expansor",
+      "funcion": "Absorbe el cambio de volumen del refrigerante al calentarse y enfriarse, además de permitir controlar el nivel fácilmente en frío.",
+      "pista": "Es el tanque verde con línea de nivel arriba a la derecha.",
+      "x": 76.5,
+      "y": 15.5
+    },
+    {
+      "id": "manguera-caliente",
+      "nombre": "Manguera superior (caliente)",
+      "funcion": "Lleva el refrigerante caliente desde la parte alta del motor hacia el radiador para que disipe calor.",
+      "pista": "Es la línea horizontal rosa en la parte superior del circuito.",
+      "x": 30,
+      "y": 33
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "ref-1",
+      "texto": "¿Para qué sirve el termostato en un motor?",
+      "opciones": [
+        "Para enfriar el aire acondicionado",
+        "Para ayudar a que el motor alcance su temperatura de trabajo rápido y regular el paso de refrigerante al radiador",
+        "Para medir la velocidad del auto",
+        "Para filtrar el aceite"
+      ],
+      "correcta": 1,
+      "explicacion": "Si se saca el termostato, el motor tarda mucho en calentar o trabaja frío, aumentando desgaste y consumo.",
+      "dificultad": 1
+    },
+    {
+      "id": "ref-2",
+      "texto": "¿Por qué NUNCA se debe abrir la tapa del radiador o depósito con el motor caliente?",
+      "opciones": [
+        "Porque se ensucia el parabrisas",
+        "Porque el circuito está presurizado y el refrigerante muy caliente puede hervir y salir disparado causando quemaduras graves",
+        "Porque se descarga la batería",
+        "Porque se desconfigura la ECU"
+      ],
+      "correcta": 1,
+      "explicacion": "La presión eleva el punto de ebullición del líquido; al abrir de golpe baja la presión y el vapor hirviendo sale con fuerza.",
+      "dificultad": 1
+    },
+    {
+      "id": "ref-3",
+      "texto": "¿Por qué se usa agua destilada + refrigerante (anticongelante) en lugar de agua de la canilla?",
+      "opciones": [
+        "Solo por el color",
+        "El refrigerante eleva el punto de ebullición, evita congelamiento y protege contra corrosión y sarro en aluminio/bloque",
+        "Porque el agua de canilla no conduce calor",
+        "Para mejorar el sonido del motor"
+      ],
+      "correcta": 1,
+      "explicacion": "Los minerales del agua común forman sarro y corroen bombas, radiadores y juntas internas.",
+      "dificultad": 2
+    },
+    {
+      "id": "ref-4",
+      "texto": "Si un auto recalienta solo en tráfico lento pero en ruta baja a temperatura normal, ¿qué conviene revisar primero?",
+      "opciones": [
+        "La presión de los neumáticos",
+        "El electroventilador, su fusible/relé o el bulbo de temperatura",
+        "La alineación trasera",
+        "Las pastillas de freno"
+      ],
+      "correcta": 1,
+      "explicacion": "En ruta el propio aire de marcha enfría el radiador; parado dependés del electroventilador.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Internal_combustion_engine_cooling",
+    "https://en.wikipedia.org/wiki/Thermostat#Automotive"
+  ],
+  "verificado": true
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" fill="none" role="img" aria-label="Esquema simplificado del sistema de refrigeración del motor">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,240,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="360" rx="16" fill="#0d111a"/>
+  <rect width="420" height="360" rx="16" fill="url(#grid)"/>
+
+  <!-- Radiator (left) -->
+  <rect x="36" y="72" width="54" height="196" rx="8" fill="#132231" stroke="#00f0ff" stroke-width="2.6"/>
+  <line x1="48" y1="88" x2="48" y2="252" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+  <line x1="63" y1="88" x2="63" y2="252" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+  <line x1="78" y1="88" x2="78" y2="252" stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65"/>
+
+  <!-- Cooling Fan (next to radiator) -->
+  <g transform="translate(116,170)">
+    <circle cx="0" cy="0" r="34" fill="#171c28" stroke="#39ff88" stroke-width="2.2"/>
+    <line x1="-22" y1="0" x2="22" y2="0" stroke="#39ff88" stroke-width="4" stroke-linecap="round"/>
+    <line x1="0" y1="-22" x2="0" y2="22" stroke="#39ff88" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="6" fill="#39ff88"/>
+  </g>
+
+  <!-- Engine Block (right center) -->
+  <rect x="234" y="102" width="136" height="136" rx="14" fill="#1b2333" stroke="#ff8c1a" stroke-width="2.6"/>
+  <text x="302" y="168" text-anchor="middle" fill="#ff8c1a" font-family="monospace" font-size="13" font-weight="700">MOTOR</text>
+  <text x="302" y="186" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="9">BLOQUE / TAPA</text>
+
+  <!-- Top hot hose (Engine -> Thermostat -> Radiator) -->
+  <path d="M234 118 L90 118" stroke="#ff2e63" stroke-width="10" stroke-opacity="0.24" stroke-linecap="round"/>
+  <path d="M234 118 L90 118" stroke="#ff2e63" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Bottom cold hose (Radiator -> Water pump -> Engine) -->
+  <path d="M90 232 L234 232" stroke="#00f0ff" stroke-width="10" stroke-opacity="0.24" stroke-linecap="round"/>
+  <path d="M90 232 L234 232" stroke="#00f0ff" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Thermostat (top center) -->
+  <rect x="158" y="96" width="46" height="44" rx="8" fill="#291722" stroke="#ff2e63" stroke-width="2.2"/>
+  <text x="181" y="122" text-anchor="middle" fill="#ff2e63" font-family="monospace" font-size="8" font-weight="700">TERMO</text>
+
+  <!-- Water Pump (bottom right near block) -->
+  <circle cx="212" cy="232" r="24" fill="#132231" stroke="#00f0ff" stroke-width="2.4"/>
+  <text x="212" y="236" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="8" font-weight="700">BOMBA</text>
+
+  <!-- Expansion Tank (top right) -->
+  <rect x="284" y="34" width="74" height="44" rx="8" fill="rgba(57,255,136,0.16)" stroke="#39ff88" stroke-width="2.2"/>
+  <line x1="290" y1="60" x2="352" y2="60" stroke="#39ff88" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M284 56 L181 56 L181 96" stroke="#39ff88" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <text x="210" y="324" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="10">Mantiene el motor en su temperatura óptima (~90 °C)</text>
+</svg>
