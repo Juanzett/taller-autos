@@ -1,0 +1,29 @@
+name: Actualizar calendario F1
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-f1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch F1 data from Jolpica
+        run: node scripts/fetch-f1.mjs
+      - name: Commit updated JSON if changed
+        run: |
+          if [ -n "$(git status --porcelain src/data/carreras/f1.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/carreras/f1.json
+            git commit -m "chore(data): update F1 calendar snapshot"
+            git push
+          fi
