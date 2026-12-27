@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://taller-autos.juan-nunez00.workers.dev',
+  site: 'https://turbo-garage-lab.web.app',
   output: 'static',
   build: {
     format: 'directory',
