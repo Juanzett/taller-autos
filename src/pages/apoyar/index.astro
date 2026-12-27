@@ -52,9 +52,10 @@ const activas = plataformas.filter((p) => Boolean(p.url));
       <div class="grid grid-2">
         {activas.map((p) => (
           <a href={p.url} target="_blank" rel="noopener noreferrer" class="card accent-amber">
-            <span class="badge badge-amber">Disponible</span>
+            <span class="badge badge-amber">Activo · Monto libre</span>
             <h3>{p.nombre}</h3>
             <p>{p.desc}</p>
+            <span class="btn btn-donate btn-sm" style="width: fit-content; margin-top: 6px;">Ir a {p.nombre} →</span>
           </a>
         ))}
       </div>

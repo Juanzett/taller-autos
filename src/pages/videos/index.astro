@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import videos from '../../data/videos.json';
+---
+
+<BaseLayout title="Videos y animaciones 3D" description="Colección curada de videos y maquetas 3D para ver en movimiento cómo funciona cada sistema y técnica.">
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Videos</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow magenta">En movimiento</span>
+      <h1>Videos y animaciones 3D</h1>
+      <p>
+        Accesos directos curados a animaciones 3D y pruebas en autos reales para complementar cada módulo del taller.
+        Cada tarjeta abre resultados filtrados en YouTube sin llenar la web de embeds pesados.
+      </p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom: 28px;">
+      {videos.map((v) => (
+        <a href={v.url} target="_blank" rel="noopener noreferrer" class={`card accent-${v.acento} video-card`}>
+          <div class="video-meta">
+            <span class={`badge badge-${v.acento}`}>{v.categoria}</span>
+            <span class="play-pill" aria-hidden="true">▶ Ver en YouTube</span>
+          </div>
+          <h3>{v.titulo}</h3>
+          <p>{v.desc}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="card">
+      <span class="badge badge-cyan">Comunidad</span>
+      <h3>¿Tenés un video propio o uno buenísimo para recomendar?</h3>
+      <p>Mandanos el link por ticket y lo evaluamos para sumarlo a esta sección.</p>
+      <a href="/contacto/" class="btn btn-primary btn-sm" style="width: fit-content;">Sugerir un video</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    max-width: 68ch;
+  }
+
+  .video-card {
+    gap: 10px;
+  }
+
+  .video-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .play-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+  }
+</style>

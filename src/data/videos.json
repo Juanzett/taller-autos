@@ -1,0 +1,58 @@
+[
+  {
+    "categoria": "Mecánica y 3D",
+    "acento": "cyan",
+    "titulo": "Motor de 4 tiempos por dentro (animación 3D)",
+    "desc": "Visualizá admisión, compresión, combustión y escape sincronizados con el árbol de levas.",
+    "url": "https://www.youtube.com/results?search_query=four+stroke+engine+3d+animation+explained"
+  },
+  {
+    "categoria": "Mecánica y 3D",
+    "acento": "cyan",
+    "titulo": "Cómo funciona un motor rotativo Wankel (3D)",
+    "desc": "Mirá cómo gira el rotor triangular y cómo trabajan los apex seals sin pistones.",
+    "url": "https://www.youtube.com/results?search_query=rotary+wankel+engine+3d+animation+explained"
+  },
+  {
+    "categoria": "Sobrealimentación",
+    "acento": "amber",
+    "titulo": "Cómo funciona un turbo, wastegate e intercooler",
+    "desc": "Animaciones 3D y explicaciones de single, twin-scroll, bi-turbo y geometría variable.",
+    "url": "https://www.youtube.com/results?search_query=how+turbocharger+works+twin+scroll+vgt+animation"
+  },
+  {
+    "categoria": "Sobrealimentación",
+    "acento": "amber",
+    "titulo": "Óxido nitroso (N₂O) vs aire comprimido / turbo",
+    "desc": "Explicaciones prácticas de por qué el N₂O aporta más oxígeno y enfría la admisión.",
+    "url": "https://www.youtube.com/results?search_query=how+nitrous+oxide+works+in+a+car+engine+explained"
+  },
+  {
+    "categoria": "Transmisión",
+    "acento": "lime",
+    "titulo": "Diferencial abierto vs LSD vs soldado en acción",
+    "desc": "Comparativas reales y maquetas que muestran cómo se reparte el giro en curva.",
+    "url": "https://www.youtube.com/results?search_query=how+a+differential+works+open+vs+lsd+animation"
+  },
+  {
+    "categoria": "Transmisión",
+    "acento": "lime",
+    "titulo": "Caja de cambios manual y sincronizadores (3D)",
+    "desc": "Por qué no rascan las marchas y cómo actúan los collarines sincronizadores.",
+    "url": "https://www.youtube.com/results?search_query=manual+transmission+synchromesh+3d+animation"
+  },
+  {
+    "categoria": "Drift y manejo",
+    "acento": "magenta",
+    "titulo": "Cómo iniciar y sostener un drift (en pista)",
+    "desc": "Clutch kick, transferencia de peso, ángulo de dirección y control con acelerador.",
+    "url": "https://www.youtube.com/results?search_query=how+to+drift+clutch+kick+weight+transfer+tutorial"
+  },
+  {
+    "categoria": "Drift y manejo",
+    "acento": "magenta",
+    "titulo": "Punta-tacón y rev-matching en cámara de pedales",
+    "desc": "Tomás reales de pedalera para ver la coordinación de freno, embrague y acelerador.",
+    "url": "https://www.youtube.com/results?search_query=heel+and+toe+downshift+pedal+cam+tutorial"
+  }
+]
