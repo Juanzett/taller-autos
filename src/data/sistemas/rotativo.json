@@ -1,0 +1,119 @@
+{
+  "id": "rotativo",
+  "nombre": "Motor rotativo Wankel",
+  "subtitulo": "Sistema interactivo · Ciclo rotativo",
+  "descripcion": "El motor icónico de Mazda (RX-7 / RX-8): liviano, compacto y capaz de girar a altísimas RPM sin pistones ni bielas.",
+  "svg": "/svg/rotativo.svg",
+  "piezas": [
+    {
+      "id": "carcasa",
+      "nombre": "Carcasa / estator epitrocoidal",
+      "funcion": "Tiene forma de '8' suave. Define las cámaras que cambian de volumen mientras gira el rotor para hacer admisión, compresión, combustión y escape.",
+      "pista": "Es la pared externa azul con forma ovalada alargada.",
+      "x": 50,
+      "y": 14
+    },
+    {
+      "id": "rotor",
+      "nombre": "Rotor triangular",
+      "funcion": "Reemplaza al pistón. Tiene tres caras y tres vértices: mientras gira, realiza los 4 tiempos simultáneamente en distintas zonas de la carcasa.",
+      "pista": "Es la pieza triangular naranja del centro.",
+      "x": 50,
+      "y": 38
+    },
+    {
+      "id": "apex-seals",
+      "nombre": "Apex seals (sellos de vértice)",
+      "funcion": "Van en las tres puntas del rotor y sellan cada cámara contra la pared del estator (equivalente a los aros de un pistón). Su desgaste es el punto crítico del rotativo.",
+      "pista": "Son los tres puntos verdes en las esquinas del rotor.",
+      "x": 64,
+      "y": 69
+    },
+    {
+      "id": "eje-excentrico",
+      "nombre": "Eje excéntrico",
+      "funcion": "Cumple el papel del cigüeñal. Por cada vuelta del rotor, el eje excéntrico da tres vueltas completas.",
+      "pista": "Es el eje circular central dentro del rotor.",
+      "x": 50,
+      "y": 53
+    },
+    {
+      "id": "lumbrera-admision",
+      "nombre": "Lumbrera de admisión",
+      "funcion": "Abertura fija por donde entra la mezcla fresca sin necesidad de válvulas ni árbol de levas.",
+      "pista": "Es el conducto azul 'ADM' a la derecha.",
+      "x": 85.5,
+      "y": 40
+    },
+    {
+      "id": "lumbrera-escape",
+      "nombre": "Lumbrera de escape",
+      "funcion": "Salida fija por donde se expulsan los gases quemados. Al no haber válvulas, el escape sale muy caliente y con sonido característico.",
+      "pista": "Es el conducto naranja 'ESC' abajo a la derecha.",
+      "x": 85.5,
+      "y": 61
+    },
+    {
+      "id": "bujias-rotativo",
+      "nombre": "Bujías (leading y trailing)",
+      "funcion": "La cámara es alargada, por eso suelen usar dos bujías por rotor encendiendo en momentos ligeramente distintos para quemar mejor la mezcla.",
+      "pista": "Son los dos módulos rosas del lado izquierdo.",
+      "x": 15,
+      "y": 42
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "rot-1",
+      "texto": "¿Qué ventaja principal ofrece un motor rotativo Wankel frente a uno de pistones equivalente?",
+      "opciones": [
+        "Menor consumo de nafta siempre",
+        "Tamaño y peso muy reducidos, pocas piezas móviles y giro muy suave a altas RPM",
+        "No usa aceite nunca",
+        "No genera calor"
+      ],
+      "correcta": 1,
+      "explicacion": "La alta relación potencia/peso y su centro de gravedad bajo lo hicieron legendario en deportivos como el Mazda RX-7.",
+      "dificultad": 1
+    },
+    {
+      "id": "rot-2",
+      "texto": "¿Por qué los motores rotativos suelen consumir algo de aceite por diseño?",
+      "opciones": [
+        "Porque siempre tienen pérdidas externas",
+        "Porque inyectan pequeñas cantidades de aceite en la cámara para lubricar los apex seals",
+        "Porque no tienen cárter",
+        "Porque el aceite se mezcla con el refrigerante"
+      ],
+      "correcta": 1,
+      "explicacion": "Los sellos barren la pared del estator en cada giro y necesitan lubricación constante.",
+      "dificultad": 2
+    },
+    {
+      "id": "rot-3",
+      "texto": "¿Cuántas vueltas da el eje excéntrico por cada vuelta completa del rotor?",
+      "opciones": ["1 vuelta", "2 vueltas", "3 vueltas", "Media vuelta"],
+      "correcta": 2,
+      "explicacion": "El rotor gira a un tercio de la velocidad del eje de salida, generando tres combustiones por cada revolución del rotor.",
+      "dificultad": 2
+    },
+    {
+      "id": "rot-4",
+      "texto": "¿Qué desventaja histórica dificulta que el Wankel cumpla normas ambientales modernas?",
+      "opciones": [
+        "Es demasiado silencioso",
+        "La cámara alargada y el consumo de aceite dificultan bajar emisiones y consumo de combustible",
+        "No puede funcionar con nafta",
+        "Solo gira a 2.000 RPM"
+      ],
+      "correcta": 1,
+      "explicacion": "Su gran superficie respecto al volumen favorece pérdidas térmicas y combustión menos eficiente que un motor Otto moderno.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Wankel_engine",
+    "https://en.wikipedia.org/wiki/Mazda_Wankel_engine"
+  ],
+  "verificado": true
+}

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import glosario from '../../data/glosario.json';
+---
+
+<BaseLayout title="Glosario" description="Buscador rápido de términos de mecánica, drift, F1, rally y electrónica.">
+  <div class="container section glossary-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <span>Glosario</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Diccionario rápido</span>
+      <h1>Glosario automotriz</h1>
+      <p>Filtrá cualquier término de mecánica, drift, F1, rally o electrónica en segundos.</p>
+    </div>
+
+    <input
+      type="search"
+      class="glossary-search"
+      placeholder="Buscar término (ej. apex, turbo lag, LSD, camber...)"
+      data-glossary-search
+      aria-label="Buscar en el glosario"
+    />
+
+    <div class="grid grid-2" data-glossary-list>
+      {glosario.map((item) => (
+        <article class="card" data-glossary-item={`${item.termino} ${item.cat} ${item.def}`.toLowerCase()}>
+          <span class="badge badge-cyan">{item.cat}</span>
+          <h3>{item.termino}</h3>
+          <p>{item.def}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .glossary-wrap {
+    max-width: 960px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .glossary-search {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 240, 255, 0.38);
+    background: #0d111a;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .glossary-search:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+  }
+
+  [data-glossary-item][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-glossary-search]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-glossary-item]'));
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    items.forEach((el) => {
+      const hay = el.dataset.glossaryItem || '';
+      el.hidden = q.length > 0 && !hay.includes(q);
+    });
+  });
+</script>

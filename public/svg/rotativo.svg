@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" fill="none" role="img" aria-label="Esquema simplificado de un motor rotativo Wankel">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,240,255,0.06)" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="360" rx="16" fill="#0d111a"/>
+  <rect width="420" height="360" rx="16" fill="url(#grid)"/>
+
+  <!-- Epitrochoid rotor housing (estator) -->
+  <path d="M118 82 Q210 38 302 82 Q364 180 302 278 Q210 322 118 278 Q56 180 118 82 Z"
+        fill="#131a28" stroke="#00f0ff" stroke-width="3"/>
+
+  <!-- Intake port (right side) -->
+  <rect x="330" y="132" width="60" height="26" rx="4" fill="#132231" stroke="#00f0ff" stroke-width="2"/>
+  <text x="360" y="149" text-anchor="middle" fill="#00f0ff" font-family="monospace" font-size="9">ADM</text>
+
+  <!-- Exhaust port (right lower) -->
+  <rect x="326" y="206" width="64" height="26" rx="4" fill="#2b1716" stroke="#ff5e1a" stroke-width="2"/>
+  <text x="358" y="223" text-anchor="middle" fill="#ff5e1a" font-family="monospace" font-size="9">ESC</text>
+
+  <!-- Spark plugs (left side) -->
+  <rect x="34" y="142" width="54" height="16" rx="3" fill="#291722" stroke="#ff2e63" stroke-width="2"/>
+  <rect x="34" y="198" width="54" height="16" rx="3" fill="#291722" stroke="#ff2e63" stroke-width="2"/>
+
+  <!-- Triangular rotor (rotor) -->
+  <path d="M210 92 Q296 164 268 248 Q210 272 152 248 Q124 164 210 92 Z"
+        fill="#1e2738" stroke="#ff8c1a" stroke-width="2.8"/>
+
+  <!-- Apex seals (3 tips) -->
+  <circle cx="210" cy="92" r="7" fill="#39ff88"/>
+  <circle cx="268" cy="248" r="7" fill="#39ff88"/>
+  <circle cx="152" cy="248" r="7" fill="#39ff88"/>
+
+  <!-- Eccentric shaft (eje excéntrico) -->
+  <circle cx="210" cy="192" r="28" fill="#101622" stroke="#9aa4b8" stroke-width="2.2"/>
+  <circle cx="210" cy="192" r="10" fill="#00f0ff" fill-opacity="0.4" stroke="#00f0ff" stroke-width="2"/>
+
+  <text x="210" y="336" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="10">Sin pistones ni válvulas: cada giro completa 3 ciclos</text>
+</svg>

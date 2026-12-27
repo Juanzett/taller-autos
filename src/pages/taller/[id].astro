@@ -9,6 +9,8 @@ import cajaManual from '../../data/sistemas/caja-manual.json';
 import frenos from '../../data/sistemas/frenos.json';
 import suspension from '../../data/sistemas/suspension.json';
 import inyeccion from '../../data/sistemas/inyeccion.json';
+import rotativo from '../../data/sistemas/rotativo.json';
+import hibridoF1 from '../../data/sistemas/hibrido-f1.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 export function getStaticPaths() {
@@ -20,6 +22,8 @@ export function getStaticPaths() {
     frenos as SistemaMecanico,
     suspension as SistemaMecanico,
     inyeccion as SistemaMecanico,
+    rotativo as SistemaMecanico,
+    hibridoF1 as SistemaMecanico,
   ];
   return sistemas.map((sistema) => ({
     params: { id: sistema.id },

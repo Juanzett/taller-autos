@@ -1,0 +1,95 @@
+{
+  "id": "hibrido-f1",
+  "nombre": "Sistema híbrido F1",
+  "subtitulo": "Sistema interactivo · Unidad de potencia",
+  "descripcion": "Entendé cómo un Fórmula 1 moderno recupera energía en frenada y la devuelve como potencia eléctrica instantánea en recta.",
+  "svg": "/svg/hibrido-f1.svg",
+  "piezas": [
+    {
+      "id": "ice",
+      "nombre": "ICE (motor térmico V6)",
+      "funcion": "Motor de combustión interna V6 de 1.6 litros con altísima eficiencia térmica (más del 50 %) que forma el corazón de la unidad de potencia.",
+      "pista": "Es el bloque naranja 'ICE V6' a la izquierda.",
+      "x": 25,
+      "y": 33
+    },
+    {
+      "id": "tc",
+      "nombre": "TC (turbocompresor)",
+      "funcion": "Comprime aire usando los gases de escape del V6 para extraer mucha potencia de una cilindrada pequeña.",
+      "pista": "Es el círculo rosa 'TURBO' arriba en el medio.",
+      "x": 55,
+      "y": 25
+    },
+    {
+      "id": "mguk",
+      "nombre": "MGU-K (energía cinética)",
+      "funcion": "Conectado al cigüeñal: actúa como generador al frenar (recupera energía) y como motor eléctrico al acelerar (entrega empuje extra).",
+      "pista": "Es el módulo azul 'MGU-K' en el centro.",
+      "x": 58,
+      "y": 51
+    },
+    {
+      "id": "ce",
+      "nombre": "CE (electrónica de control)",
+      "funcion": "Administra el flujo eléctrico de alta tensión entre el MGU-K y la batería según los mapas del piloto y equipo.",
+      "pista": "Es el bloque gris 'CE' a la derecha del MGU-K.",
+      "x": 84.5,
+      "y": 51
+    },
+    {
+      "id": "es",
+      "nombre": "ES (batería)",
+      "funcion": "Almacena la energía eléctrica recuperada para desplegarla en aceleraciones, adelantamientos y gestión de ritmo.",
+      "pista": "Es el bloque verde 'ES · BATERÍA' abajo.",
+      "x": 59,
+      "y": 75.5
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "hyb-1",
+      "texto": "¿Qué hace el MGU-K cuando el piloto frena fuerte antes de una curva?",
+      "opciones": [
+        "Consume combustible extra",
+        "Funciona como generador eléctrico, recuperando energía cinética y cargando la batería (ES)",
+        "Apaga el turbo",
+        "Abre el DRS"
+      ],
+      "correcta": 1,
+      "explicacion": "La energía que antes se perdía solo como calor en los frenos se transforma en electricidad para usar después en la recta.",
+      "dificultad": 1
+    },
+    {
+      "id": "hyb-2",
+      "texto": "¿Por qué las unidades de potencia F1 son mucho más eficientes que un motor de calle común?",
+      "opciones": [
+        "Porque usan ruedas más anchas",
+        "Porque superan el 50 % de eficiencia térmica combinando combustión de mezcla pobre/avanzada y recuperación eléctrica",
+        "Porque no necesitan refrigeración",
+        "Porque giran a 1.000 RPM"
+      ],
+      "correcta": 1,
+      "explicacion": "Un motor naftero de calle suele rondar el 30–38 % de eficiencia térmica; la F1 logró llevarla por encima del 50 %.",
+      "dificultad": 2
+    },
+    {
+      "id": "hyb-3",
+      "texto": "¿Qué significa 'clipping' o falta de despliegue eléctrico al final de una recta?",
+      "opciones": [
+        "Cuando el piloto se queda sin batería disponible para el motor eléctrico y pierde velocidad punta al final de la recta",
+        "Cuando se rompe el alerón delantero",
+        "Cuando se bloquean los frenos",
+        "Cuando se activa el limitador de boxes"
+      ],
+      "correcta": 0,
+      "explicacion": "Si la batería se descarga antes de la frenada, el auto sigue empujando solo con el motor térmico y la velocidad deja de subir tan rápido.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Formula_One_engines",
+    "https://www.formula1.com/en/latest"
+  ],
+  "verificado": true
+}
