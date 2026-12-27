@@ -4,6 +4,9 @@ import Quiz from '../../components/Quiz.astro';
 import drift from '../../data/disciplinas/drift.json';
 import f1 from '../../data/disciplinas/f1.json';
 import rally from '../../data/disciplinas/rally.json';
+import wec from '../../data/disciplinas/wec.json';
+import drag from '../../data/disciplinas/drag.json';
+import trackDay from '../../data/disciplinas/track-day.json';
 import type { Disciplina } from '../../lib/tipos';
 
 export function getStaticPaths() {
@@ -11,6 +14,9 @@ export function getStaticPaths() {
     drift as Disciplina,
     f1 as Disciplina,
     rally as Disciplina,
+    wec as Disciplina,
+    drag as Disciplina,
+    trackDay as Disciplina,
   ];
   return disciplinas.map((d) => ({
     params: { id: d.id },

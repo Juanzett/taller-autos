@@ -3,18 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import drift from '../../data/disciplinas/drift.json';
 import f1 from '../../data/disciplinas/f1.json';
 import rally from '../../data/disciplinas/rally.json';
+import wec from '../../data/disciplinas/wec.json';
+import drag from '../../data/disciplinas/drag.json';
+import trackDay from '../../data/disciplinas/track-day.json';
 import type { Disciplina } from '../../lib/tipos';
 
 const activas: Disciplina[] = [
   drift as Disciplina,
   f1 as Disciplina,
   rally as Disciplina,
-];
-
-const proximas = [
-  { sigla: 'WEC', nombre: 'Resistencia', desc: 'Carreras de larga duración (Le Mans), gestión de tráfico, híbridos y fiabilidad.' },
-  { sigla: 'DRAG', nombre: 'Picadas / Drag', desc: 'Tracción en lanzamiento, cajas secuenciales, slicks arrugados y N₂O / turbo.' },
-  { sigla: 'TD', nombre: 'Track Day / Turismo', desc: 'Trazada ideal, frenado progresivo, transferencia de peso y tiempos por vuelta.' },
+  wec as Disciplina,
+  drag as Disciplina,
+  trackDay as Disciplina,
 ];
 ---
 
@@ -32,26 +32,13 @@ const proximas = [
       <p>Cada categoría exige una forma distinta de manejar y un setup completamente diferente del auto.</p>
     </div>
 
-    <div class="grid grid-2" style="margin-bottom: 24px;">
+    <div class="grid grid-3">
       {activas.map((d) => (
         <a href={`/disciplinas/${d.id}/`} class={`card accent-${d.acento}`}>
-          <span class={`badge badge-${d.acento}`}>Disponible · {d.sigla}</span>
+          <span class={`badge badge-${d.acento}`}>{d.sigla} · {d.preguntas.length} preguntas</span>
           <h3>{d.nombre}</h3>
           <p>{d.resumen}</p>
         </a>
-      ))}
-    </div>
-
-    <div class="section-head">
-      <h2>Próximamente</h2>
-    </div>
-    <div class="grid grid-3">
-      {proximas.map((p) => (
-        <div class="card card-disabled">
-          <span class="badge">{p.sigla} · Próximamente</span>
-          <h3>{p.nombre}</h3>
-          <p>{p.desc}</p>
-        </div>
       ))}
     </div>
   </div>

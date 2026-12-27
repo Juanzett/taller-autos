@@ -20,14 +20,18 @@
   - **Diferencial** (`/taller/diferencial`): 6 piezas (piñón, corona, satélites, planetarios, caja, palieres) + 6 preguntas.
   - **Caja manual y embrague** (`/taller/caja-manual`): 6 piezas (embrague, eje primario, engranajes, sincronizador, horquilla/selectora, eje secundario) + 6 preguntas.
   - **Sistema de frenos** (`/taller/frenos`): 6 piezas (servofreno, bomba, latiguillos, pinza, pastillas, disco ventilado) + 6 preguntas.
-- **Disciplinas (`/disciplinas`)**
-  - **Drift**: qué es, cómo se puntúa, setup esencial del auto y quiz de 4 preguntas.
-  - Estructura lista para sumar **F1, Rally/WRC, WEC y Picadas/Drag**.
-- **Guías de manejo (`/guias`)**
-  - **Cómo hacer drift y qué necesita el auto** (técnicas de iniciación, transferencia de peso, LSD, ángulo de dirección, freno de mano).
+- **Disciplinas (`/disciplinas`)** — 6 categorías activas con setup del auto y quizzes:
+  - **Drift**, **Fórmula 1**, **Rally / WRC**, **Resistencia / WEC**, **Picadas / Drag** y **Track Day / Turismo**.
+- **Guías de manejo y armado (`/guias`)**
+  - **Cómo hacer drift y qué necesita el auto**.
+  - **Cómo manejar un auto manual sin frustrarte**.
+  - **Punta-tacón y rev-matching explicados fácil**.
+  - **Cómo armar un motor paso a paso**.
 - **Conceptos y comparativas (`/conceptos`)**
   - **Óxido nitroso (N₂O) vs aire comprimido / inducción forzada**.
   - **Tipos de turbo** (single, twin-scroll, bi-turbo, VGT/VTG y supercharger).
+  - **Atmosférico (NA) vs Turbo vs Supercharger**.
+  - **RWD vs FWD vs AWD**.
 
 ---
 

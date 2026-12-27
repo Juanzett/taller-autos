@@ -1,0 +1,86 @@
+{
+  "id": "drag",
+  "nombre": "Picadas / Drag",
+  "sigla": "DRAG",
+  "resumen": "Aceleración pura en línea recta (1/4 de milla o 1/8 de milla): reacción en el semáforo, tracción brutal en la salida y entrega máxima de potencia.",
+  "acento": "magenta",
+  "estado": "activo",
+  "objetivo": "Cruzar la línea de meta en el menor tiempo posible (ET = elapsed time) reaccionando justo cuando se enciende el semáforo ('árbol de Navidad').",
+  "claves": [
+    "Tiempo de reacción (RT): salir apenas se prende el verde sin adelantarse (red light = descalificado).",
+    "60 pies (60 ft): el tramo inicial define gran parte del tiempo final; toda mejora en tracción paga doble.",
+    "Burnout previo: calienta los neumáticos slicks para maximizar el agarre al largar."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Neumáticos slicks / drag radials",
+      "detalle": "Pared lateral alta y baja presión que se deforma al largar ('wrinkle wall') para absorber el golpe de par."
+    },
+    {
+      "componente": "Diferencial bloqueado / spool",
+      "detalle": "Asegura que ambas ruedas motrices empujen exactamente igual para salir recto y sin pérdidas."
+    },
+    {
+      "componente": "Suspensión trasera y transferencia",
+      "detalle": "Permite transferir peso hacia atrás al acelerar para clavar las ruedas motrices (wheelie bars en categorías extremas)."
+    },
+    {
+      "componente": "Sobrealimentación o N₂O",
+      "detalle": "Turbos grandes, superchargers o kits de óxido nitroso para ráfagas cortas de altísima potencia."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "drg-1",
+      "texto": "¿Qué mide exactamente el tiempo de '60 pies' (60 ft) en una picada?",
+      "opciones": [
+        "La velocidad máxima final",
+        "Qué tan rápido sale el auto desde la línea de largada en los primeros ~18 metros",
+        "El tiempo de reacción del piloto",
+        "El largo de la pista de frenado"
+      ],
+      "correcta": 1,
+      "explicacion": "El 60 ft es el mejor indicador de tracción y eficacia en la salida; bajar una décima ahí suele bajar casi dos décimas en el cuarto de milla.",
+      "dificultad": 1
+    },
+    {
+      "id": "drg-2",
+      "texto": "¿Para qué se hace el 'burnout' antes de alinear en la salida?",
+      "opciones": [
+        "Solo para hacer humo y show",
+        "Para limpiar y calentar los neumáticos slicks hasta su temperatura óptima de agarre",
+        "Para enfriar el motor",
+        "Para bajar la presión de aceite"
+      ],
+      "correcta": 1,
+      "explicacion": "Los compuestos de drag rinden mucho más calientes; además se quita suciedad de la banda de rodadura.",
+      "dificultad": 1
+    },
+    {
+      "id": "drg-3",
+      "texto": "¿Qué significa 'red light' (luz roja) en el árbol de Navidad?",
+      "opciones": [
+        "Que ganaste la carrera",
+        "Que saliste antes de que se habilite la verde (falsa largada)",
+        "Que el rival se quedó sin combustible",
+        "Que se cortó el cronómetro"
+      ],
+      "correcta": 1,
+      "explicacion": "Adelantarse al semáforo implica descalificación automática en la eliminatoria.",
+      "dificultad": 1
+    },
+    {
+      "id": "drg-4",
+      "texto": "¿Cuál es la distancia clásica de un 'cuarto de milla' en drag racing?",
+      "opciones": ["201 metros", "402 metros", "1.000 metros", "1.609 metros"],
+      "correcta": 1,
+      "explicacion": "1/4 de milla equivale a 402,3 metros (y 1/8 de milla son ~201 metros).",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Drag_racing",
+    "https://www.nhra.com/nhra-101"
+  ],
+  "verificado": true
+}

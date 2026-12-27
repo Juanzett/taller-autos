@@ -21,10 +21,10 @@
 - Botón "¿Qué te gustaría ver?" conectado a Google Forms.
 - Compartir puntaje del quiz.
 
-## Fase 4 — Disciplinas y guías de manejo
-- Fichas de **Fórmula 1**, **Rally / WRC**, **WEC / Resistencia**, **Picadas / Drag** y **Track Day**.
-- Guías: **Cómo manejar manual**, **punta-tacón**, **transferencia de peso**, **cómo armar un motor paso a paso**.
-- Comparativas: **NA vs Turbo vs Supercharger**, **RWD vs FWD vs AWD**.
+## Fase 4 — Disciplinas y guías de manejo ✅
+- 6 disciplinas completas con setup y quiz: **Drift**, **Fórmula 1**, **Rally / WRC**, **WEC / Resistencia**, **Picadas / Drag** y **Track Day**.
+- Guías: **Cómo hacer drift**, **Cómo manejar manual**, **Punta-tacón y rev-matching**, **Cómo armar un motor paso a paso**.
+- Comparativas: **Óxido nitroso vs aire comprimido**, **Tipos de turbo**, **NA vs Turbo vs Supercharger**, **RWD vs FWD vs AWD**.
 
 ## Fase 5 — Carreras y Mapa de marcas
 - **Carreras**: F1 vía API Jolpica durante el build (GitHub Action diaria); WEC y WRC desde JSON oficial actualizado a mano. Fechas en UTC mostradas en hora local.

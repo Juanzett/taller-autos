@@ -1,0 +1,91 @@
+{
+  "id": "track-day",
+  "nombre": "Track Day / Turismo",
+  "sigla": "TD",
+  "resumen": "La puerta de entrada al circuito cerrado: trazada ideal, puntos de frenada, suavidad en los pedales y cómo bajar tiempos sin arriesgar el auto.",
+  "acento": "cyan",
+  "estado": "activo",
+  "objetivo": "Mejorar la técnica propia vuelta a vuelta usando toda la pista de forma limpia, predecible y segura.",
+  "claves": [
+    "Trazada: abierto → vértice (apex) → abierto para llevar la mayor velocidad posible sin saturar los neumáticos.",
+    "Mirada larga: mirá siempre hacia donde querés ir (el próximo punto de referencia), no justo adelante del capot.",
+    "Suavidad: los movimientos bruscos de volante o pedales desbalancean el auto y hacen perder tiempo."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Líquido de frenos fresco (DOT 4+)",
+      "detalle": "Primera mejora real para evitar el brake fade en tandas de varias vueltas seguidas."
+    },
+    {
+      "componente": "Pastillas con mayor rango térmico",
+      "detalle": "Aguantan frenadas repetidas desde alta velocidad sin cristalizarse."
+    },
+    {
+      "componente": "Presión de neumáticos controlada",
+      "detalle": "En pista la presión sube varios PSI por el calor; conviene medir y ajustar en caliente."
+    },
+    {
+      "componente": "Geometría (camber negativo moderado)",
+      "detalle": "Ayuda a que el neumático exterior apoye mejor en curva y se gaste de forma más pareja."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "td-1",
+      "texto": "¿Qué es el 'apex' (vértice) de una curva?",
+      "opciones": [
+        "La línea de salida de boxes",
+        "El punto interno más cercano donde el auto toca el interior de la curva en la trazada ideal",
+        "La velocidad máxima de la recta",
+        "La presión mínima de las ruedas"
+      ],
+      "correcta": 1,
+      "explicacion": "Tocar bien el apex permite abrir el radio de la curva y acelerar antes hacia la salida.",
+      "dificultad": 1
+    },
+    {
+      "id": "td-2",
+      "texto": "¿Por qué en un track day conviene ajustar la presión de los neumáticos después de algunas vueltas?",
+      "opciones": [
+        "Porque se desinflan solos",
+        "Porque el calor generado en pista sube la presión interna por encima del valor en frío",
+        "Para gastar más rápido los bordes",
+        "Porque el reglamento obliga a bajarlas a la mitad"
+      ],
+      "correcta": 1,
+      "explicacion": "Con el neumático caliente el aire se expande; si queda demasiado inflado disminuye el área de contacto y el agarre.",
+      "dificultad": 1
+    },
+    {
+      "id": "td-3",
+      "texto": "¿Qué es el 'trail braking' (frenado progresivo hasta el vértice)?",
+      "opciones": [
+        "Frenar a fondo con el volante totalmente doblado",
+        "Ir soltando gradualmente el freno mientras empezás a girar hacia la curva para mantener peso adelante y ayudar a rotar el auto",
+        "Usar el freno de mano en cada curva",
+        "No frenar nunca"
+      ],
+      "correcta": 1,
+      "explicacion": "Soltar el freno de forma progresiva mantiene carga en el eje delantero, mejorando la entrada al vértice sin bloquear ruedas.",
+      "dificultad": 2
+    },
+    {
+      "id": "td-4",
+      "texto": "¿Cuál es la primera mejora mecánica más recomendable antes de un track day con un auto de calle?",
+      "opciones": [
+        "Un turbo gigante",
+        "Líquido de frenos DOT 4/racing fresco y pastillas acordes a temperatura de pista",
+        "Un alerón gigante atrás",
+        "Sacar el filtro de aire"
+      ],
+      "correcta": 1,
+      "explicacion": "La seguridad y consistencia de frenado es el límite número uno cuando un auto de calle rueda varias vueltas fuertes.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Racing_line",
+    "https://en.wikipedia.org/wiki/Trail_braking"
+  ],
+  "verificado": true
+}

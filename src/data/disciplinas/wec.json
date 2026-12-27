@@ -1,0 +1,91 @@
+{
+  "id": "wec",
+  "nombre": "Resistencia / WEC",
+  "sigla": "WEC",
+  "resumen": "Carreras de larga duración (6, 12 y 24 horas como Le Mans) donde la velocidad pura se combina con fiabilidad, gestión de tráfico y trabajo en equipo.",
+  "acento": "lime",
+  "estado": "activo",
+  "objetivo": "Recorrer la mayor distancia posible al cumplirse el tiempo límite de la carrera (por ejemplo 24 horas), compartiendo el auto entre varios pilotos y cuidando la mecánica.",
+  "claves": [
+    "Fiabilidad y consistencia: un solo problema grave en boxes puede costar decenas de vueltas.",
+    "Gestión de tráfico multicategoría: prototipos Hypercar conviven en pista con autos GT (LMGT3) mucho más lentos.",
+    "Estrategia de stints y noche: cambios de piloto, doble stint de neumáticos y visibilidad reducida."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Iluminación de largo alcance",
+      "detalle": "Faros LED de alta potencia para correr a más de 300 km/h en tramos oscuros como la recta de Hunaudières."
+    },
+    {
+      "componente": "Frenos y refrigeración de larga vida",
+      "detalle": "Discos y pastillas diseñados para durar horas y poder cambiarse rápido en boxes si hace falta."
+    },
+    {
+      "componente": "Ergonomía multi-piloto",
+      "detalle": "Asiento moldeable (inserto personal), pedalera ajustable y ventilación interna para stints largos."
+    },
+    {
+      "componente": "Balance aerodinámico estable",
+      "detalle": "Prioriza que el auto sea predecible y fácil de llevar al límite durante horas, incluso con neumáticos gastados."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "wec-1",
+      "texto": "¿Cómo se determina al ganador en una carrera de 24 horas como Le Mans?",
+      "opciones": [
+        "El que hace la vuelta más rápida",
+        "El auto que recorre la mayor distancia (más vueltas) al cumplirse las 24 horas",
+        "El que para menos veces en boxes",
+        "El que consume más combustible"
+      ],
+      "correcta": 1,
+      "explicacion": "En resistencia el reloj marca el final de la carrera y gana quien haya completado más vueltas y distancia total.",
+      "dificultad": 1
+    },
+    {
+      "id": "wec-2",
+      "texto": "¿Qué significa correr en 'multicategoría' dentro del WEC?",
+      "opciones": [
+        "Que corren motos y autos juntos",
+        "Que varias clases de autos con distinta velocidad (como Hypercar y LMGT3) comparten la pista al mismo tiempo",
+        "Que cada piloto cambia de equipo cada hora",
+        "Que se corre en dos circuitos a la vez"
+      ],
+      "correcta": 1,
+      "explicacion": "Los prototipos deben adelantar constantemente a los GT más lentos sin perder ritmo ni causar incidentes.",
+      "dificultad": 1
+    },
+    {
+      "id": "wec-3",
+      "texto": "¿Qué es un 'doble stint' de neumáticos en resistencia?",
+      "opciones": [
+        "Llevar el doble de ruedas puestas",
+        "Mantener el mismo juego de neumáticos durante dos turnos de combustible seguidos para ahorrar tiempo en boxes",
+        "Cambiar dos veces las gomas en una misma vuelta",
+        "Correr sin neumáticos de lluvia"
+      ],
+      "correcta": 1,
+      "explicacion": "Si la pista y el ritmo lo permiten, no cambiar gomas en una parada ahorra decenas de segundos valiosos.",
+      "dificultad": 2
+    },
+    {
+      "id": "wec-4",
+      "texto": "¿Por qué en las 24 Horas de Le Mans los equipos preparan piezas de carrocería de recambio rápido (como trompas y alerones)?",
+      "opciones": [
+        "Solo para cambiar de color",
+        "Para reparar daños leves en pocos minutos y volver a pista sin abandonar",
+        "Porque las reglas obligan a cambiar la trompa cada 6 horas",
+        "Para bajar el peso en la noche"
+      ],
+      "correcta": 1,
+      "explicacion": "Los anclajes rápidos permiten reemplazar un frontal dañado en segundos y seguir sumando vueltas.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/FIA_World_Endurance_Championship",
+    "https://en.wikipedia.org/wiki/24_Hours_of_Le_Mans"
+  ],
+  "verificado": true
+}
