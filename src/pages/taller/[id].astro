@@ -5,6 +5,8 @@ import Quiz from '../../components/Quiz.astro';
 import motor4t from '../../data/sistemas/motor-4t.json';
 import turbo from '../../data/sistemas/turbo.json';
 import diferencial from '../../data/sistemas/diferencial.json';
+import cajaManual from '../../data/sistemas/caja-manual.json';
+import frenos from '../../data/sistemas/frenos.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 export function getStaticPaths() {
@@ -12,6 +14,8 @@ export function getStaticPaths() {
     motor4t as SistemaMecanico,
     turbo as SistemaMecanico,
     diferencial as SistemaMecanico,
+    cajaManual as SistemaMecanico,
+    frenos as SistemaMecanico,
   ];
   return sistemas.map((sistema) => ({
     params: { id: sistema.id },

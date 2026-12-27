@@ -1,0 +1,143 @@
+{
+  "id": "frenos",
+  "nombre": "Sistema de frenos",
+  "subtitulo": "Sistema interactivo · Seguridad y pista",
+  "descripcion": "Desde el pedal hasta el disco: conocé cómo la presión hidráulica se transforma en potencia de frenado y por qué importa disipar calor.",
+  "svg": "/svg/frenos.svg",
+  "piezas": [
+    {
+      "id": "servofreno",
+      "nombre": "Servofreno (booster)",
+      "funcion": "Multiplica la fuerza que hacés con el pie sobre el pedal aprovechando el vacío del motor (o bomba de vacío) para que frenar sea cómodo.",
+      "pista": "Es el tambor ovalado azul ubicado detrás de la bomba de freno.",
+      "x": 22.5,
+      "y": 31
+    },
+    {
+      "id": "bomba",
+      "nombre": "Bomba de freno (cilindro maestro)",
+      "funcion": "Convierte la fuerza mecánica del pedal en presión hidráulica dentro del líquido de frenos y la distribuye a las ruedas.",
+      "pista": "Es el cilindro naranja con depósito de líquido arriba, al lado del servofreno.",
+      "x": 36,
+      "y": 31
+    },
+    {
+      "id": "latiguillo",
+      "nombre": "Líneas y latiguillos",
+      "funcion": "Conducen el líquido de frenos a alta presión hasta cada pinza. Los latiguillos mallados en acero se dilatan menos y dan un tacto más firme.",
+      "pista": "Es la cañería verde que une la bomba con la pinza de freno.",
+      "x": 56,
+      "y": 39
+    },
+    {
+      "id": "pinza",
+      "nombre": "Pinza (caliper)",
+      "funcion": "Aloja uno o varios pistones hidráulicos que, al recibir presión, empujan las pastillas contra el disco.",
+      "pista": "Es el cuerpo rosa que abraza el costado izquierdo del disco.",
+      "x": 55,
+      "y": 54
+    },
+    {
+      "id": "pastillas",
+      "nombre": "Pastillas de freno",
+      "funcion": "Material de fricción que aprieta el disco para detener su giro. Existen compuestos de calle, sport y competición según temperatura de trabajo.",
+      "pista": "Es la pieza rectangular naranja alojada dentro de la pinza.",
+      "x": 60,
+      "y": 60
+    },
+    {
+      "id": "disco",
+      "nombre": "Disco ventilado",
+      "funcion": "Gira solidario a la rueda y absorbe el calor generado por la fricción. Los canales internos aceleran su enfriamiento para evitar pérdida de frenado.",
+      "pista": "Es el rotor circular grande del lado derecho.",
+      "x": 77,
+      "y": 63
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "frn-1",
+      "texto": "¿Qué principio físico permite que la fuerza de tu pie en el pedal genere tanta fuerza en las pinzas?",
+      "opciones": [
+        "El principio de Pascal (presión hidráulica en un líquido incompresible)",
+        "La fuerza centrífuga",
+        "La combustión del líquido",
+        "El magnetismo de los discos"
+      ],
+      "correcta": 0,
+      "explicacion": "La presión aplicada en la bomba se transmite igual por el fluido y se multiplica según el área de los pistones en las pinzas.",
+      "dificultad": 1
+    },
+    {
+      "id": "frn-2",
+      "texto": "¿Qué es el 'brake fade' (fatiga de frenos) en pista o bajadas largas?",
+      "opciones": [
+        "Cuando las pastillas se enfrían demasiado",
+        "La pérdida de eficacia de frenado por exceso de temperatura en pastillas o por ebullición del líquido de frenos",
+        "Cuando se apaga la luz de freno",
+        "Un pinchazo en la rueda delantera"
+      ],
+      "correcta": 1,
+      "explicacion": "El exceso de calor puede cristalizar las pastillas o hervir el líquido formando burbujas de gas comprimibles, dejando el pedal esponjoso.",
+      "dificultad": 1
+    },
+    {
+      "id": "frn-3",
+      "texto": "¿Por qué los frenos delanteros suelen ser más grandes que los traseros?",
+      "opciones": [
+        "Solo por estética",
+        "Porque al frenar el peso se transfiere hacia adelante, dando más agarre y carga al tren delantero",
+        "Porque las ruedas delanteras giran al revés",
+        "Porque atrás no hay fricción"
+      ],
+      "correcta": 1,
+      "explicacion": "Durante una frenada fuerte, la transferencia de peso hace que entre el 65 % y 80 % del trabajo de frenado recaiga en el eje delantero.",
+      "dificultad": 2
+    },
+    {
+      "id": "frn-4",
+      "texto": "¿Qué significa que un líquido de frenos sea DOT 4 en vez de DOT 3?",
+      "opciones": [
+        "Que dura 4 años sin cambiar nunca",
+        "Que tiene un punto de ebullición más alto (soporta mejor el calor), aunque sigue siendo higroscópico",
+        "Que sirve también como aceite de motor",
+        "Que es apto solo para frenos a tambor"
+      ],
+      "correcta": 1,
+      "explicacion": "Un punto de ebullición mayor retrasa la aparición de burbujas bajo uso exigente. Como absorbe humedad, debe reemplazarse periódicamente.",
+      "dificultad": 2
+    },
+    {
+      "id": "frn-5",
+      "texto": "¿Qué mejora real aportan los latiguillos (flexibles) mallados en acero frente a los de goma viejos?",
+      "opciones": [
+        "Frenan el doble de metros por sí solos",
+        "Se expanden menos bajo presión, dando un tacto de pedal más firme y consistente",
+        "Enfrían el disco directamente",
+        "Reemplazan al ABS"
+      ],
+      "correcta": 1,
+      "explicacion": "Al no hincharse con la presión hidráulica, la fuerza del pie se transfiere de forma más directa a las pinzas.",
+      "dificultad": 3
+    },
+    {
+      "id": "frn-6",
+      "texto": "¿Cuál es la principal desventaja de usar pastillas de competición muy agresivas en uso diario en ciudad?",
+      "opciones": [
+        "No entran en la pinza",
+        "Necesitan alta temperatura para rendir bien: en frío frenan menos, chirrían y suelen generar mucho polvo",
+        "Se derriten a 30 °C",
+        "Anulan el servofreno"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada compuesto tiene su ventana térmica; una pastilla de pista está diseñada para trabajar caliente y pierde mordida en frenadas frías de calle.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Disc_brake",
+    "https://en.wikipedia.org/wiki/Hydraulic_brake",
+    "https://en.wikipedia.org/wiki/Brake_fade"
+  ],
+  "verificado": true
+}

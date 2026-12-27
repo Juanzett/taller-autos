@@ -1,0 +1,143 @@
+{
+  "id": "caja-manual",
+  "nombre": "Caja manual y embrague",
+  "subtitulo": "Sistema interactivo · Transmisión",
+  "descripcion": "Entendé cómo el motor se acopla a la caja, cómo se seleccionan los cambios y para qué existen los sincronizadores.",
+  "svg": "/svg/caja-manual.svg",
+  "piezas": [
+    {
+      "id": "embrague",
+      "nombre": "Embrague",
+      "funcion": "Acopla y desacopla progresivamente el giro del motor hacia la caja para poder salir desde cero y pasar cambios sin golpear los engranajes.",
+      "pista": "Está en el extremo izquierdo, justo entre el motor y la entrada de la caja.",
+      "x": 11,
+      "y": 50
+    },
+    {
+      "id": "eje-primario",
+      "nombre": "Eje primario",
+      "funcion": "Recibe la potencia directamente desde el disco de embrague y la introduce al interior de la caja de cambios.",
+      "pista": "Es el eje horizontal azul que entra por la izquierda.",
+      "x": 31,
+      "y": 50
+    },
+    {
+      "id": "engranajes",
+      "nombre": "Engranajes (marchas)",
+      "funcion": "Distintos pares de ruedas dentadas que cambian la relación de giro: marchas cortas multiplican torque; marchas largas reducen RPM en ruta.",
+      "pista": "Son los pares de ruedas dentadas verticales montadas sobre los ejes.",
+      "x": 38,
+      "y": 72
+    },
+    {
+      "id": "sincronizador",
+      "nombre": "Sincronizador",
+      "funcion": "Iguala la velocidad de giro del eje y del engranaje elegido mediante un cono de fricción antes de acoplarlos, evitando que los cambios 'rasquen'.",
+      "pista": "Es el collarín naranja ubicado entre los engranajes del eje principal.",
+      "x": 61.5,
+      "y": 50
+    },
+    {
+      "id": "selectora",
+      "nombre": "Horquilla y selectora",
+      "funcion": "Mueve físicamente el collarín sincronizador hacia adelante o atrás cuando vos movés la palanca de cambios.",
+      "pista": "Es la varilla rosa con pomo arriba que baja directo al sincronizador.",
+      "x": 61.5,
+      "y": 24
+    },
+    {
+      "id": "eje-secundario",
+      "nombre": "Eje secundario (salida)",
+      "funcion": "Recoge el giro ya reducido o multiplicado por la marcha seleccionada y lo envía al cardán (o al diferencial).",
+      "pista": "Es el eje horizontal verde que sale por la derecha hacia el cardán.",
+      "x": 85,
+      "y": 50
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "cjm-1",
+      "texto": "¿Qué hace el embrague cuando pisás el pedal?",
+      "opciones": [
+        "Frena las ruedas delanteras",
+        "Desacopla el motor de la caja de cambios para poder cambiar de marcha o detenerse sin apagar el motor",
+        "Apaga la inyección de combustible",
+        "Bloquea el diferencial trasero"
+      ],
+      "correcta": 1,
+      "explicacion": "Al pisar el embrague se libera la presión sobre el disco, interrumpiendo el flujo de potencia entre motor y caja.",
+      "dificultad": 1
+    },
+    {
+      "id": "cjm-2",
+      "texto": "¿Por qué la 1.ª marcha tiene más fuerza que la 5.ª?",
+      "opciones": [
+        "Porque inyecta el doble de nafta",
+        "Porque usa una relación de desmultiplicación mayor: el motor da más vueltas por cada giro de rueda",
+        "Porque desconecta el escape",
+        "Porque pesa menos"
+      ],
+      "correcta": 1,
+      "explicacion": "Al girar el motor más veces por cada vuelta de la rueda, se multiplica el torque disponible para vencer la inercia al arrancar.",
+      "dificultad": 1
+    },
+    {
+      "id": "cjm-3",
+      "texto": "¿Qué función cumple el sincronizador en una caja manual moderna?",
+      "opciones": [
+        "Enfriar el aceite",
+        "Igualar las velocidades entre el eje y el engranaje antes de acoplar la marcha",
+        "Subir automáticamente el embrague",
+        "Aumentar la presión del turbo"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin sincronizador (como en cajas de dientes rectos o camiones viejos) habría que hacer doble embrague para no hacer rascar los cambios.",
+      "dificultad": 2
+    },
+    {
+      "id": "cjm-4",
+      "texto": "¿Por qué se recomienda no descansar el pie sobre el pedal de embrague mientras manejás?",
+      "opciones": [
+        "Porque gasta las cubiertas",
+        "Porque puede mantener el collarín y el disco parcialmente apoyados, generando desgaste prematuro y patinamiento",
+        "Porque desconecta el ABS",
+        "Porque hace vibrar el volante"
+      ],
+      "correcta": 1,
+      "explicacion": "Incluso una ligera presión reduce el apriete del diafragma y desgasta tanto el rulemán de empuje como el disco.",
+      "dificultad": 2
+    },
+    {
+      "id": "cjm-5",
+      "texto": "¿Qué ventaja tiene el 'rev-matching' (igualar RPM) al bajar de marcha?",
+      "opciones": [
+        "Reduce el tirón al soltar el embrague, protege la transmisión y evita bloquear momentáneamente las ruedas motrices",
+        "Aumenta la velocidad máxima",
+        "Sirve solo en autos automáticos",
+        "Baja la temperatura de los frenos"
+      ],
+      "correcta": 0,
+      "explicacion": "Al darle un toque de acelerador antes de soltar el embrague en un rebaje, el motor gira a las RPM que pide la marcha menor y el acople es suave.",
+      "dificultad": 3
+    },
+    {
+      "id": "cjm-6",
+      "texto": "¿En qué se diferencia una caja secuencial de competición (dog-box) de una caja manual sincronizada de calle?",
+      "opciones": [
+        "Usa acoplamiento por garras (dogs) sin sincronizadores para cambios ultra rápidos, aunque es más brusca y ruidosa",
+        "No tiene engranajes",
+        "Solo tiene 2 marchas",
+        "Funciona únicamente con aire comprimido"
+      ],
+      "correcta": 0,
+      "explicacion": "Las dog-box sacrifican confort para cambiar en milisegundos bajo carga, típico en rally, drift pro y circuito.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Manual_transmission",
+    "https://en.wikipedia.org/wiki/Synchromesh",
+    "https://en.wikipedia.org/wiki/Clutch"
+  ],
+  "verificado": true
+}

@@ -3,17 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import motor4t from '../../data/sistemas/motor-4t.json';
 import turbo from '../../data/sistemas/turbo.json';
 import diferencial from '../../data/sistemas/diferencial.json';
+import cajaManual from '../../data/sistemas/caja-manual.json';
+import frenos from '../../data/sistemas/frenos.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 const sistemas: SistemaMecanico[] = [
   motor4t as SistemaMecanico,
   turbo as SistemaMecanico,
   diferencial as SistemaMecanico,
+  cajaManual as SistemaMecanico,
+  frenos as SistemaMecanico,
 ];
 
 const proximos = [
-  { nombre: 'Caja manual y embrague', desc: 'Ejes primario y secundario, sincronizadores, relaciones y embrague.' },
-  { nombre: 'Sistema de frenos', desc: 'Bomba, servofreno, pinza, disco ventilado, pastillas y reparto de frenada.' },
+  { nombre: 'Suspensión coilover', desc: 'Espiral, amortiguador, copela, camber, caster y convergencia.' },
+  { nombre: 'Inyección electrónica', desc: 'Sensores MAF/MAP, sonda lambda, riel, inyectores y ECU.' },
 ];
 ---
 

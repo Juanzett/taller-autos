@@ -9,11 +9,12 @@
   - Conceptos: **Óxido nitroso vs aire comprimido** y **Tipos de turbo**.
 - Repositorio en GitHub publicado en Cloudflare Workers (`https://taller-autos.juan-nunez00.workers.dev`).
 
-## Fase 2 — Más sistemas mecánicos interactivos ✅ (en curso)
+## Fase 2 — Más sistemas mecánicos interactivos ✅
 - Hub `/taller/` con los sistemas disponibles y próximos.
 - **Sistema turbo** (7 piezas + intercooler, wastegate, BOV + quiz de 6 preguntas).
 - **Diferencial** (6 piezas: piñón, corona, satélites, planetarios, caja, palieres + quiz abierto/LSD/Torsen/soldado).
-- Pendiente sumar: **Caja manual y embrague** y **Sistema de frenos**.
+- **Caja manual y embrague** (6 piezas + quiz de sincronizadores, rev-matching y dog-box).
+- **Sistema de frenos** (6 piezas + quiz de hidráulica, brake fade, DOT 4 y latiguillos).
 
 ## Fase 3 — Métricas y feedback
 - Eventos GA4 con banner de consentimiento (`modulo_abierto`, `pieza_colocada`, `quiz_respondida`, `quiz_completado`, `pais_tocado`, `sugerencia_enviada`).

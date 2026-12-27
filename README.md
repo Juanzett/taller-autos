@@ -8,7 +8,7 @@
 ![Astro](https://img.shields.io/badge/Astro-5-FF5D01?style=flat-square&logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Deploy](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)
-![Status](https://img.shields.io/badge/Estado-Fase%202-00F0FF?style=flat-square)
+![Status](https://img.shields.io/badge/Estado-Fase%202%20completa-39FF88?style=flat-square)
 
 ---
 
@@ -18,6 +18,8 @@
   - **Motor de 4 tiempos** (`/taller/motor-4t`): 8 piezas + 8 preguntas.
   - **Sistema turbo** (`/taller/turbo`): 7 piezas (compresor, CHRA, turbina, múltiple, BOV, wastegate, intercooler) + 6 preguntas.
   - **Diferencial** (`/taller/diferencial`): 6 piezas (piñón, corona, satélites, planetarios, caja, palieres) + 6 preguntas.
+  - **Caja manual y embrague** (`/taller/caja-manual`): 6 piezas (embrague, eje primario, engranajes, sincronizador, horquilla/selectora, eje secundario) + 6 preguntas.
+  - **Sistema de frenos** (`/taller/frenos`): 6 piezas (servofreno, bomba, latiguillos, pinza, pastillas, disco ventilado) + 6 preguntas.
 - **Disciplinas (`/disciplinas`)**
   - **Drift**: qué es, cómo se puntúa, setup esencial del auto y quiz de 4 preguntas.
   - Estructura lista para sumar **F1, Rally/WRC, WEC y Picadas/Drag**.
