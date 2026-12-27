@@ -7,7 +7,7 @@
   - Disciplina: **Drift** (setup + quiz).
   - Guía: **Cómo hacer drift y qué necesita el auto**.
   - Conceptos: **Óxido nitroso vs aire comprimido** y **Tipos de turbo**.
-- Repositorio en GitHub publicado en Cloudflare Workers (`https://taller-autos.juan-nunez00.workers.dev`).
+- Repositorio en GitHub publicado en Firebase Hosting (`https://turbo-garage-lab.web.app`).
 
 ## Fase 2 — Más sistemas mecánicos interactivos ✅
 - Hub `/taller/` con los sistemas disponibles y próximos.

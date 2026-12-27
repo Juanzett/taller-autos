@@ -2,12 +2,12 @@
 
 > Web app gratuita, en español y *mobile-first* con estética street / drift para aprender mecánica, disciplinas del automovilismo, técnicas de manejo y conceptos clave **armando piezas y respondiendo quizzes**.
 
-🔗 **Demo en vivo:** [https://taller-autos.juan-nunez00.workers.dev](https://taller-autos.juan-nunez00.workers.dev)
+🔗 **Demo en vivo:** [https://turbo-garage-lab.web.app](https://turbo-garage-lab.web.app)
 
 ![Live](https://img.shields.io/badge/Demo-Online-39FF88?style=flat-square)
 ![Astro](https://img.shields.io/badge/Astro-5-FF5D01?style=flat-square&logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Deploy](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)
+![Deploy](https://img.shields.io/badge/Deploy-Firebase%20Hosting-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Status](https://img.shields.io/badge/Estado-Fase%202%20completa-39FF88?style=flat-square)
 
 ---
