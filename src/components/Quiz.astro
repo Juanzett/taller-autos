@@ -207,38 +207,57 @@ const preguntasJson = JSON.stringify(preguntas);
 
     let index = 0;
     let score = 0;
+    let shuffledOrder: PreguntaQuiz[] = [];
+
+    const shuffle = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const initRun = () => {
+      index = 0;
+      score = 0;
+      shuffledOrder = shuffle(preguntas);
+    };
 
     const renderQuestion = () => {
-      const q = preguntas[index];
-      progressEl.textContent = `${index + 1} / ${preguntas.length}`;
+      const q = shuffledOrder[index];
+      const mapped = q.opciones.map((texto, idx) => ({ texto, isCorrect: idx === q.correcta }));
+      const randomizedOptions = shuffle(mapped);
+      const correctPos = randomizedOptions.findIndex((o) => o.isCorrect);
+
+      progressEl.textContent = `${index + 1} / ${shuffledOrder.length}`;
       diffEl.textContent = diffLabels[q.dificultad] || 'Nivel 1';
       scoreEl.textContent = `Aciertos: ${score}`;
       questionEl.textContent = q.texto;
       explanationEl.hidden = true;
       explanationEl.textContent = '';
       nextBtn.hidden = true;
-      nextBtn.textContent = index === preguntas.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
+      nextBtn.textContent = index === shuffledOrder.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
 
       optionsEl.innerHTML = '';
-      q.opciones.forEach((opcion, optIdx) => {
+      randomizedOptions.forEach((opt, optIdx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'quiz-option';
-        btn.textContent = opcion;
-        btn.addEventListener('click', () => handleAnswer(optIdx, btn));
+        btn.textContent = opt.texto;
+        btn.addEventListener('click', () => handleAnswer(optIdx, correctPos, q, btn));
         optionsEl.appendChild(btn);
       });
     };
 
-    const handleAnswer = (chosen: number, clickedBtn: HTMLButtonElement) => {
-      const q = preguntas[index];
+    const handleAnswer = (chosen: number, correctPos: number, q: PreguntaQuiz, clickedBtn: HTMLButtonElement) => {
       const allBtns = Array.from(optionsEl.querySelectorAll<HTMLButtonElement>('.quiz-option'));
       allBtns.forEach((b, i) => {
         b.disabled = true;
-        if (i === q.correcta) b.classList.add('is-correct');
+        if (i === correctPos) b.classList.add('is-correct');
       });
 
-      if (chosen === q.correcta) {
+      if (chosen === correctPos) {
         score += 1;
         scoreEl.textContent = `Aciertos: ${score}`;
         explanationEl.textContent = `✓ ¡Bien! ${q.explicacion}`;
@@ -246,21 +265,21 @@ const preguntasJson = JSON.stringify(preguntas);
         clickedBtn.classList.add('is-wrong');
         explanationEl.textContent = `✗ ${q.explicacion}`;
       }
-      trackEvent('quiz_respondida', { pregunta: q.id, acierto: chosen === q.correcta });
+      trackEvent('quiz_respondida', { pregunta: q.id, acierto: chosen === correctPos });
 
       explanationEl.hidden = false;
       nextBtn.hidden = false;
     };
 
     nextBtn.addEventListener('click', () => {
-      if (index < preguntas.length - 1) {
+      if (index < shuffledOrder.length - 1) {
         index += 1;
         renderQuestion();
       } else {
         bodyEl.hidden = true;
         resultEl.hidden = false;
-        const pct = Math.round((score / preguntas.length) * 100);
-        resultTitleEl.textContent = `${score} de ${preguntas.length} correctas (${pct}%)`;
+        const pct = Math.round((score / shuffledOrder.length) * 100);
+        resultTitleEl.textContent = `${score} de ${shuffledOrder.length} correctas (${pct}%)`;
         resultTextEl.textContent =
           pct === 100
             ? 'Perfecto. Ya dominás este módulo.'
@@ -271,7 +290,7 @@ const preguntasJson = JSON.stringify(preguntas);
           piloto: localStorage.getItem(NICK_KEY) || 'Piloto',
           lang: getLang(),
           aciertos: score,
-          total: preguntas.length,
+          total: shuffledOrder.length,
           quiz: document.title.split('·')[0].trim(),
           ts: Date.now(),
         };
@@ -283,13 +302,12 @@ const preguntasJson = JSON.stringify(preguntas);
           // ignore storage errors
         }
         saveScoreToCloud(entry);
-        trackEvent('quiz_completado', { aciertos: score, total: preguntas.length });
+        trackEvent('quiz_completado', { aciertos: score, total: shuffledOrder.length });
       }
     });
 
     retryBtn.addEventListener('click', () => {
-      index = 0;
-      score = 0;
+      initRun();
       resultEl.hidden = true;
       bodyEl.hidden = false;
       renderQuestion();
@@ -317,6 +335,7 @@ const preguntasJson = JSON.stringify(preguntas);
       }
     });
 
+    initRun();
     renderQuestion();
   });
 </script>

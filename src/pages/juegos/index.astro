@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import preguntas from '../../data/desafio-diario.json';
+
+const bankJson = JSON.stringify(preguntas);
+---
+
+<BaseLayout title="Juegos y desafío diario" description="Pregunta diaria aleatoria cada 24 hs (suma al ranking) y semáforo de largada F1/Drag.">
+  <div class="container section games-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
+      <span>/</span>
+      <span>Juegos</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow magenta">Juegos · Suma al Ranking</span>
+      <h1>Sector de Juegos</h1>
+      <p>Poné a prueba tus conocimientos técnicos con el Desafío Diario (1 vez cada 24 hs) y medí tus reflejos en el semáforo de largada.</p>
+    </div>
+
+    <!-- 1. Daily 24h Challenge -->
+    <section class="card daily-card" data-daily-root data-bank={bankJson}>
+      <div class="daily-head">
+        <span class="badge badge-amber">Desafío diario · +5 pts al Ranking</span>
+        <span class="mono-dim" data-daily-timer>Disponible ahora</span>
+      </div>
+      <h2 data-daily-topic>Cargando pregunta del día...</h2>
+      <p class="daily-q" data-daily-question></p>
+      <div class="daily-options" data-daily-options></div>
+      <div class="daily-feedback" data-daily-feedback hidden aria-live="polite"></div>
+      <div class="daily-foot">
+        <a href="/ranking/" class="btn btn-sm">Ver Ranking</a>
+      </div>
+    </section>
+
+    <!-- 2. F1 / Drag Reaction Lights -->
+    <section class="card react-card" data-react-root>
+      <div class="daily-head">
+        <span class="badge badge-cyan">Reflejos · F1 / Drag</span>
+        <span class="mono-dim" data-react-best>Mejor: -- ms</span>
+      </div>
+      <h2>Semáforo de largada</h2>
+      <p>Tocá <strong>Iniciar</strong> y esperá a que se apaguen las 5 luces rojas. Apenas se apaguen, tocá el botón (o la barra espaciadora).</p>
+
+      <div class="lights-row" aria-label="Luces de largada">
+        <span class="light" data-light></span>
+        <span class="light" data-light></span>
+        <span class="light" data-light></span>
+        <span class="light" data-light></span>
+        <span class="light" data-light></span>
+      </div>
+
+      <div class="react-readout" data-react-out>Listo para largar</div>
+      <div class="react-actions">
+        <button type="button" class="btn btn-primary react-btn" data-react-btn>Iniciar largada</button>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .games-wrap {
+    max-width: 880px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .daily-card,
+  .react-card {
+    margin-bottom: 22px;
+    gap: 14px;
+  }
+
+  .daily-card {
+    border-color: rgba(255, 140, 26, 0.38);
+  }
+
+  .react-card {
+    border-color: rgba(0, 240, 255, 0.35);
+  }
+
+  .daily-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mono-dim {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--cyan);
+  }
+
+  .daily-q {
+    color: var(--text);
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .daily-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .daily-options :global(.daily-opt) {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .daily-options :global(.daily-opt:hover:not(:disabled)) {
+    border-color: var(--amber);
+    background: var(--surface-hover);
+  }
+
+  .daily-options :global(.daily-opt.is-correct) {
+    border-color: var(--lime);
+    background: var(--lime-soft);
+    color: var(--lime);
+  }
+
+  .daily-options :global(.daily-opt.is-wrong) {
+    border-color: var(--magenta);
+    background: var(--magenta-soft);
+    color: #ff8aa8;
+  }
+
+  .daily-feedback {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    font-size: 0.92rem;
+    color: #dce6f5;
+  }
+
+  .daily-feedback[hidden] {
+    display: none;
+  }
+
+  .lights-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #090d14;
+    border: 1px solid var(--border);
+  }
+
+  .light {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1a202c;
+    border: 2px solid #2d3748;
+    transition: background 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  .light.is-on {
+    background: #ff2e63;
+    border-color: #ff6b91;
+    box-shadow: 0 0 22px rgba(255, 46, 99, 0.85);
+  }
+
+  .react-readout {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .react-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .react-btn {
+    min-width: 220px;
+    min-height: 52px;
+  }
+</style>
+
+<script>
+  import { getLang, NICK_KEY } from '../../lib/i18n';
+  import { saveScoreToCloud } from '../../lib/firebase';
+
+  interface DailyQ {
+    tema: string;
+    texto: string;
+    opciones: string[];
+    correcta: number;
+    explicacion: string;
+  }
+
+  const DAILY_KEY = 'tgl_daily_state';
+  const TWENTY_FOUR_H = 24 * 60 * 60 * 1000;
+
+  const root = document.querySelector<HTMLElement>('[data-daily-root]');
+  if (root) {
+    const bank: DailyQ[] = JSON.parse(root.dataset.bank || '[]');
+    const topicEl = root.querySelector<HTMLElement>('[data-daily-topic]')!;
+    const qEl = root.querySelector<HTMLElement>('[data-daily-question]')!;
+    const optsEl = root.querySelector<HTMLElement>('[data-daily-options]')!;
+    const fbEl = root.querySelector<HTMLElement>('[data-daily-feedback]')!;
+    const timerEl = root.querySelector<HTMLElement>('[data-daily-timer]')!;
+
+    const shuffle = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const seedNum = todayKey.split('').reduce((acc, ch) => acc + ch.charCodeAt(0) * 17, 0);
+    const q = bank[seedNum % bank.length];
+
+    topicEl.textContent = `Pregunta del día · ${q.tema}`;
+    qEl.textContent = q.texto;
+
+    const saved = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(DAILY_KEY) || 'null') as { ts: number; acierto: boolean } | null;
+      } catch {
+        return null;
+      }
+    })();
+
+    const locked = saved && Date.now() - saved.ts < TWENTY_FOUR_H;
+
+    const startCountdown = (fromTs: number) => {
+      const update = () => {
+        const rem = Math.max(0, TWENTY_FOUR_H - (Date.now() - fromTs));
+        const h = Math.floor(rem / 3600000);
+        const m = Math.floor((rem % 3600000) / 60000);
+        timerEl.textContent = rem > 0 ? `Próxima en ${h}h ${m}m` : '¡Disponible ahora!';
+      };
+      update();
+      window.setInterval(update, 30000);
+    };
+
+    if (locked && saved) {
+      startCountdown(saved.ts);
+      fbEl.hidden = false;
+      fbEl.textContent = saved.acierto
+        ? `✓ ¡Ya acertaste el desafío de hoy (+5 pts sumados al Ranking)! ${q.explicacion}`
+        : `Ya jugaste el desafío de hoy. Volvé mañana para intentar de nuevo. ${q.explicacion}`;
+    } else {
+      const mapped = shuffle(q.opciones.map((texto, idx) => ({ texto, ok: idx === q.correcta })));
+      mapped.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'daily-opt';
+        btn.textContent = opt.texto;
+        btn.addEventListener('click', () => {
+          const all = Array.from(optsEl.querySelectorAll<HTMLButtonElement>('.daily-opt'));
+          all.forEach((b, i) => {
+            b.disabled = true;
+            if (mapped[i].ok) b.classList.add('is-correct');
+          });
+          if (!opt.ok) btn.classList.add('is-wrong');
+
+          const now = Date.now();
+          localStorage.setItem(DAILY_KEY, JSON.stringify({ ts: now, acierto: opt.ok }));
+          startCountdown(now);
+
+          fbEl.hidden = false;
+          fbEl.textContent = opt.ok
+            ? `✓ ¡Excelente! +5 pts al Ranking. ${q.explicacion}`
+            : `✗ ${q.explicacion}`;
+
+          if (opt.ok) {
+            const entry = {
+              piloto: localStorage.getItem(NICK_KEY) || 'Piloto',
+              lang: getLang(),
+              aciertos: 5,
+              total: 5,
+              quiz: `Desafío diario (${todayKey})`,
+              ts: now,
+            };
+            try {
+              const arr = JSON.parse(localStorage.getItem('tgl_quiz_scores') || '[]');
+              arr.push(entry);
+              localStorage.setItem('tgl_quiz_scores', JSON.stringify(arr.slice(-50)));
+            } catch {
+              // ignore
+            }
+            saveScoreToCloud(entry);
+          }
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+  }
+
+  // F1 / Drag reaction lights game
+  const BEST_KEY = 'tgl_react_best_ms';
+  const lights = Array.from(document.querySelectorAll<HTMLElement>('[data-light]'));
+  const reactOut = document.querySelector<HTMLElement>('[data-react-out]');
+  const reactBest = document.querySelector<HTMLElement>('[data-react-best]');
+  const reactBtn = document.querySelector<HTMLButtonElement>('[data-react-btn]');
+
+  let state: 'idle' | 'counting' | 'go' = 'idle';
+  let timers: number[] = [];
+  let goTime = 0;
+
+  const showBest = () => {
+    const b = localStorage.getItem(BEST_KEY);
+    if (reactBest) reactBest.textContent = b ? `Mejor: ${b} ms` : 'Mejor: -- ms';
+  };
+  showBest();
+
+  const clearTimers = () => {
+    timers.forEach((t) => window.clearTimeout(t));
+    timers = [];
+  };
+
+  const resetLights = () => lights.forEach((l) => l.classList.remove('is-on'));
+
+  const handleAction = () => {
+    if (!reactBtn || !reactOut) return;
+
+    if (state === 'idle') {
+      state = 'counting';
+      resetLights();
+      reactOut.textContent = 'Esperá las luces...';
+      reactBtn.textContent = '¡Tocá cuando se apaguen!';
+      lights.forEach((l, idx) => {
+        timers.push(window.setTimeout(() => l.classList.add('is-on'), (idx + 1) * 550));
+      });
+      const wait = 5 * 550 + 800 + Math.random() * 2200;
+      timers.push(
+        window.setTimeout(() => {
+          resetLights();
+          state = 'go';
+          goTime = performance.now();
+          reactOut.textContent = '¡¡¡YA!!!';
+        }, wait),
+      );
+    } else if (state === 'counting') {
+      clearTimers();
+      resetLights();
+      state = 'idle';
+      reactOut.textContent = '¡FALSA LARGADA (Jump Start)!';
+      reactBtn.textContent = 'Reintentar';
+    } else if (state === 'go') {
+      const ms = Math.round(performance.now() - goTime);
+      state = 'idle';
+      reactOut.textContent = `${ms} ms`;
+      reactBtn.textContent = 'Intentar de nuevo';
+      const prev = Number(localStorage.getItem(BEST_KEY) || '0');
+      if (!prev || ms < prev) {
+        localStorage.setItem(BEST_KEY, String(ms));
+        showBest();
+      }
+    }
+  };
+
+  reactBtn?.addEventListener('click', handleAction);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      handleAction();
+    }
+  });
+</script>

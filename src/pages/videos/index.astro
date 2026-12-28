@@ -151,6 +151,62 @@ import videos from '../../data/videos.json';
           <button type="button" class="btn btn-sm" data-df-btn="hielo">Abierto en hielo</button>
         </div>
       </section>
+
+      <!-- 5. Aerodinámica y efecto suelo -->
+      <section class="card sim-card">
+        <div class="sim-head">
+          <span class="badge badge-cyan">Aerodinámica · Downforce</span>
+          <span class="phase-pill" data-aero-out>180 km/h · 240 kg</span>
+        </div>
+        <h3>Efecto suelo y downforce (v²)</h3>
+        <svg viewBox="0 0 260 190" class="sim-svg" aria-label="Simulador de aerodinámica y efecto suelo">
+          <rect width="260" height="190" rx="12" fill="#090d14"/>
+          <path d="M18 112 Q90 66 196 66 L246 84" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="6 5" fill="none" data-aero-flow/>
+          <line x1="16" y1="154" x2="244" y2="154" stroke="#3c4d6b" stroke-width="3"/>
+          <path d="M46 134 L84 114 L152 104 L212 114 L222 138 L46 138 Z" fill="#171c28" stroke="#7c93bd" stroke-width="2"/>
+          <circle cx="84" cy="138" r="16" fill="#0d111a" stroke="#9aa4b8" stroke-width="2.5"/>
+          <circle cx="192" cy="138" r="16" fill="#0d111a" stroke="#9aa4b8" stroke-width="2.5"/>
+          <path d="M196 86 L236 78 L238 86 L198 94 Z" fill="rgba(255,46,99,0.45)" stroke="#ff2e63" stroke-width="1.8"/>
+          <line x1="130" y1="62" x2="130" y2="100" stroke="#39ff88" stroke-width="5" stroke-linecap="round" data-aero-arrow/>
+          <polygon points="122,94 138,94 130,108" fill="#39ff88" data-aero-head/>
+          <text x="130" y="176" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="9">Al duplicar velocidad el downforce se cuadruplica</text>
+        </svg>
+        <div class="sim-controls">
+          <label class="speed-label" style="width:100%;">
+            Velocidad (km/h)
+            <input type="range" min="60" max="320" step="10" value="180" data-aero-slider />
+          </label>
+        </div>
+      </section>
+
+      <!-- 6. Sistema de refrigeración -->
+      <section class="card sim-card">
+        <div class="sim-head">
+          <span class="badge badge-amber">Refrigeración · Termostato</span>
+          <span class="phase-pill amber" data-ref-status>90 °C · ABIERTO</span>
+        </div>
+        <h3>Control térmico del motor</h3>
+        <svg viewBox="0 0 260 190" class="sim-svg" aria-label="Simulador de temperatura y electroventilador">
+          <rect width="260" height="190" rx="12" fill="#090d14"/>
+          <rect x="28" y="42" width="36" height="106" rx="6" fill="#132231" stroke="#00f0ff" stroke-width="2.2"/>
+          <g data-ref-fan transform="translate(96,95)">
+            <circle cx="0" cy="0" r="26" fill="#171c28" stroke="#39ff88" stroke-width="2"/>
+            <line x1="-18" y1="0" x2="18" y2="0" stroke="#39ff88" stroke-width="4" stroke-linecap="round"/>
+            <line x1="0" y1="-18" x2="0" y2="18" stroke="#39ff88" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <rect x="158" y="54" width="76" height="82" rx="10" fill="#1b2333" stroke="#ff8c1a" stroke-width="2.4" data-ref-block/>
+          <text x="196" y="99" text-anchor="middle" fill="#ff8c1a" font-family="monospace" font-size="11" font-weight="700" data-ref-temp>90°C</text>
+          <line x1="64" y1="68" x2="158" y2="68" stroke="#ff2e63" stroke-width="5" stroke-linecap="round" data-ref-hose/>
+          <line x1="64" y1="122" x2="158" y2="122" stroke="#00f0ff" stroke-width="5" stroke-linecap="round"/>
+          <text x="130" y="172" text-anchor="middle" fill="#9aa4b8" font-family="monospace" font-size="9">A &gt;92 °C se activa el electroventilador</text>
+        </svg>
+        <div class="sim-controls">
+          <label class="speed-label" style="width:100%;">
+            Temperatura motor (°C)
+            <input type="range" min="40" max="115" step="1" value="90" data-ref-slider />
+          </label>
+        </div>
+      </section>
     </div>
 
     <div class="section-head">
@@ -286,6 +342,19 @@ import videos from '../../data/videos.json';
   const tbBoost = document.querySelector<HTMLElement>('[data-tb-boost]');
   let angleTb = 0;
 
+  const aeroSlider = document.querySelector<HTMLInputElement>('[data-aero-slider]');
+  const aeroOut = document.querySelector<HTMLElement>('[data-aero-out]');
+  const aeroFlow = document.querySelector<SVGPathElement>('[data-aero-flow]');
+  const aeroArrow = document.querySelector<SVGLineElement>('[data-aero-arrow]');
+  let aeroOffset = 0;
+
+  const refSlider = document.querySelector<HTMLInputElement>('[data-ref-slider]');
+  const refStatus = document.querySelector<HTMLElement>('[data-ref-status]');
+  const refTemp = document.querySelector<SVGTextElement>('[data-ref-temp]');
+  const refFan = document.querySelector<SVGGElement>('[data-ref-fan]');
+  const refHose = document.querySelector<SVGLineElement>('[data-ref-hose]');
+  let fanAngle = 0;
+
   const dfModeEl = document.querySelector<HTMLElement>('[data-df-mode]');
   const dfL = document.querySelector<HTMLElement>('[data-df-lrpm]');
   const dfR = document.querySelector<HTMLElement>('[data-df-rrpm]');
@@ -373,6 +442,24 @@ import videos from '../../data/videos.json';
       const bar = (tbSp * 0.65).toFixed(2);
       tbBoost.textContent = `${bar} bar`;
     }
+
+    const kmh = parseFloat(aeroSlider?.value || '180');
+    const downforceKg = Math.round(((kmh / 180) ** 2) * 240);
+    aeroOffset = (aeroOffset - kmh * 0.025) % 22;
+    aeroFlow?.setAttribute('stroke-dashoffset', String(aeroOffset));
+    if (aeroOut) aeroOut.textContent = `${kmh} km/h · ${downforceKg} kg`;
+    aeroArrow?.setAttribute('stroke-width', String(Math.min(10, 2 + downforceKg / 95)));
+
+    const temp = parseFloat(refSlider?.value || '90');
+    if (refTemp) refTemp.textContent = `${temp}°C`;
+    const isFan = temp >= 92;
+    const isOpen = temp >= 84;
+    if (refStatus) {
+      refStatus.textContent = `${temp} °C · ${isFan ? 'ELECTRO ON' : isOpen ? 'TERMO ABIERTO' : 'EN CALENTAMIENTO'}`;
+    }
+    refHose?.setAttribute('stroke', isOpen ? (temp > 102 ? '#ff2e63' : '#ff8c1a') : '#4f658c');
+    if (isFan) fanAngle = (fanAngle + 10) % 360;
+    refFan?.setAttribute('transform', `translate(96,95) rotate(${fanAngle})`);
 
     requestAnimationFrame(tick);
   }

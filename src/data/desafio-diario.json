@@ -1,0 +1,144 @@
+[
+  {
+    "tema": "Motor 4T",
+    "texto": "Si un motor de 4 tiempos gira a 6.000 RPM, ¿cuántas veces abre la válvula de admisión de un mismo cilindro por minuto?",
+    "opciones": ["6.000 veces", "3.000 veces", "1.500 veces", "12.000 veces"],
+    "correcta": 1,
+    "explicacion": "Cada cilindro completa un ciclo cada 2 vueltas del cigüeñal, por lo que sus válvulas abren a la mitad de RPM (3.000 veces/min)."
+  },
+  {
+    "tema": "Turbo",
+    "texto": "¿Qué fenómeno ocurre si cerrás la mariposa de golpe en un auto turbo sin válvula de alivio (BOV)?",
+    "opciones": ["Aumento de octanaje", "Compressor surge (el aire rebota contra el compresor)", "Se enfría el intercooler", "Se bloquea el diferencial"],
+    "correcta": 1,
+    "explicacion": "La presión atrapada entre el turbo y la mariposa cerrada frena de golpe la rueda compresora generando el típico aleteo."
+  },
+  {
+    "tema": "Óxido nitroso",
+    "texto": "¿Qué porcentaje aproximado de oxígeno (por masa) libera el N₂O al descomponerse dentro del cilindro?",
+    "opciones": ["12 %", "21 %", "33 %", "80 %"],
+    "correcta": 2,
+    "explicacion": "El aire ambiente tiene ~21 % de oxígeno; el N₂O aporta ~33 % en masa y además enfría la admisión al evaporarse."
+  },
+  {
+    "tema": "Diferencial",
+    "texto": "En drift, ¿qué diferencia principal tiene un LSD de 2 vías (2-way) respecto a uno de 1 vía (1-way)?",
+    "opciones": [
+      "Solo bloquea al acelerar",
+      "Bloquea tanto al acelerar como al desacelerar (freno motor)",
+      "Funciona únicamente en autos FWD",
+      "No requiere aceite"
+    ],
+    "correcta": 1,
+    "explicacion": "Un 2-way mantiene estabilidad al soltar el acelerador y en transiciones de drift."
+  },
+  {
+    "tema": "Aerodinámica",
+    "texto": "Al duplicar la velocidad de un auto de carreras (de 100 a 200 km/h), ¿cuánto se multiplica aproximadamente el downforce?",
+    "opciones": ["Se duplica (2×)", "Se triplica (3×)", "Se cuadruplica (4×)", "No cambia"],
+    "correcta": 2,
+    "explicacion": "Tanto el downforce como el drag crecen con el cuadrado de la velocidad (v²)."
+  },
+  {
+    "tema": "Frenos",
+    "texto": "¿Qué ocurre cuando el líquido de frenos absorbe humedad con el tiempo?",
+    "opciones": [
+      "Aumenta su punto de ebullición",
+      "Baja su punto de ebullición y facilita el vapor lock / pedal esponjoso en frenadas fuertes",
+      "Se vuelve más liviano y frena mejor",
+      "No afecta en nada"
+    ],
+    "correcta": 1,
+    "explicacion": "Los líquidos DOT 3/4/5.1 son higroscópicos: el agua absorbida hierve antes y genera burbujas comprimibles."
+  },
+  {
+    "tema": "Wankel",
+    "texto": "¿Cuántas revoluciones da el eje excéntrico de un motor rotativo Wankel por cada vuelta completa del rotor?",
+    "opciones": ["1 vuelta", "2 vueltas", "3 vueltas", "4 vueltas"],
+    "correcta": 2,
+    "explicacion": "Por la relación geométrica de sus engranajes, el eje de salida gira 3 veces más rápido que el rotor."
+  },
+  {
+    "tema": "Inyección EFI",
+    "texto": "En nafta estándar, ¿qué valor de Lambda corresponde a la mezcla estequiométrica (14.7:1)?",
+    "opciones": ["Lambda 0.85", "Lambda 1.00", "Lambda 1.25", "Lambda 14.7"],
+    "correcta": 1,
+    "explicacion": "Lambda 1.00 es exactamente la mezcla estequiométrica; menor a 1.0 es rica y mayor a 1.0 es pobre."
+  },
+  {
+    "tema": "F1",
+    "texto": "¿Cuál es la principal desventaja de intentar un 'overcut' si tus neumáticos están muy degradados?",
+    "opciones": [
+      "Que el rival con neumáticos nuevos te descuenta tiempo cada vuelta en pista libre",
+      "Que te obligan a poner neumáticos de lluvia",
+      "Que se apaga el MGU-K",
+      "Que no podés usar DRS"
+    ],
+    "correcta": 0,
+    "explicacion": "El overcut solo funciona cuando el piloto en pista logra rodar más rápido que el rival que ya paró."
+  },
+  {
+    "tema": "Turismo Carretera",
+    "texto": "¿En qué año nació el Turismo Carretera (TC) en Argentina?",
+    "opciones": ["1925", "1937", "1950", "1968"],
+    "correcta": 1,
+    "explicacion": "El TC inició en 1937 y es la categoría de automovilismo más antigua del mundo aún en actividad."
+  },
+  {
+    "tema": "Stock Car Brasil",
+    "texto": "¿Qué elemento táctico entrega potencia extra limitada por activaciones durante una carrera de Stock Car Brasil?",
+    "opciones": ["DRS móvil", "Push-to-Pass", "E-Brake hidráulico", "Árbol de Navidad"],
+    "correcta": 1,
+    "explicacion": "Los pilotos eligen estratégicamente cuándo activar el botón Push-to-Pass para atacar o defender."
+  },
+  {
+    "tema": "Suspensión",
+    "texto": "En un auto de tracción trasera, si endurecés mucho la barra estabilizadora TRASERA respecto a la delantera, ¿qué tendencia aparece?",
+    "opciones": ["Más subviraje (va de trompa)", "Más sobreviraje (rota más fácil de cola)", "Más velocidad punta", "Menor desgaste de frenos"],
+    "correcta": 1,
+    "explicacion": "Más rigidez lateral atrás reduce el agarre relativo del eje trasero, ayudando a que la cola rote."
+  },
+  {
+    "tema": "Refrigeración",
+    "texto": "Un motor que se mantiene demasiado FRÍO en ruta porque el termostato quedó trabado abierto, ¿qué consecuencia trae?",
+    "opciones": [
+      "Mejora el consumo",
+      "Aumenta el consumo y el desgaste interno porque trabaja fuera de su holgura y temperatura óptimas",
+      "Doble potencia",
+      "No produce ningún cambio"
+    ],
+    "correcta": 1,
+    "explicacion": "La ECU enriquece la mezcla en frío y las tolerancias mecánicas no alcanzan su estado de diseño."
+  },
+  {
+    "tema": "Drag / Picadas",
+    "texto": "¿Por qué los slicks de drag llevan baja presión y pared lateral alta?",
+    "opciones": [
+      "Para ahorrar combustible en ruta",
+      "Para deformarse ('wrinkle wall') y absorber el golpe brutal de par en el lanzamiento maximizando tracción",
+      "Para doblar más rápido en curvas",
+      "Solo para entrar en los guardabarros"
+    ],
+    "correcta": 1,
+    "explicacion": "Esa deformación actúa como un resorte de goma que agranda la huella de contacto al salir."
+  },
+  {
+    "tema": "Mantenimiento básico",
+    "texto": "Al pasar corriente con cables entre dos autos, ¿dónde se conecta la ÚLTIMA pinza (negativa del auto descargado)?",
+    "opciones": [
+      "En el borne positivo (+) descargado",
+      "En una pieza metálica limpia del chasis/bloque lejos de la batería",
+      "En el plástico del paragolpes",
+      "En el depósito de refrigerante"
+    ],
+    "correcta": 1,
+    "explicacion": "Así se evita producir una chispa cerca de la batería, que puede liberar gases inflamables."
+  },
+  {
+    "tema": "Rally / WRC",
+    "texto": "¿Qué superficie se asocia históricamente al Rally Finland (el rally de los saltos y medias altísimas)?",
+    "opciones": ["Asfalto mojado", "Ripio muy rápido con rasantes y saltos", "Nieve profunda", "Arena del desierto"],
+    "correcta": 1,
+    "explicacion": "Finlandia es famoso por sus pistas anchas de tierra compacta, saltos ciegos y velocidades altísimas."
+  }
+]

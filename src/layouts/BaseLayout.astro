@@ -90,6 +90,7 @@ const navGroups: NavGroup[] = [
     match: (p) => p.startsWith('/comunidad') || p.startsWith('/ranking'),
     items: [
       { href: '/comunidad/', label: 'Q&A Comunidad', key: 'dd.com.qa' },
+      { href: '/juegos/', label: 'Juegos y desafío diario' },
       { href: '/ranking/', label: 'Ranking del Taller', key: 'dd.com.rank' },
       { href: '/guias/', label: 'Guías de manejo', key: 'dd.com.guias' },
       { href: '/conceptos/', label: 'Conceptos y comparativas', key: 'dd.com.conceptos' },
@@ -172,6 +173,7 @@ const navGroups: NavGroup[] = [
           <span style="display:flex; flex-wrap:wrap; gap:14px;">
             <a href="/basicos/" style="color:var(--lime);" data-i18n="nav.basicos">Básicos</a>
             <a href="/guias/" data-i18n="nav.guias">Guías</a>
+            <a href="/juegos/" style="color:var(--amber);">Juegos</a>
             <a href="/comunidad/" style="color:var(--cyan);" data-i18n="nav.comunidad">Comunidad</a>
             <a href="/ranking/" style="color:var(--lime);" data-i18n="nav.ranking">Ranking</a>
             <a href="/conceptos/" data-i18n="nav.conceptos">Conceptos</a>
