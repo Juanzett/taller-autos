@@ -37,15 +37,15 @@ const paisesJson = JSON.stringify(paises);
 <BaseLayout title="Mapa de marcas" description="Tocá un país y descubrí sus marcas de autos más icónicas, año de fundación e historia breve.">
   <div class="container section">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a>
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
       <span>/</span>
-      <span>Mapa de marcas</span>
+      <span data-i18n="nav.marcas">Mapa de marcas</span>
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow">Cultura automotriz</span>
-      <h1>Mapa mundial de marcas</h1>
-      <p>Tocá un país resaltado en el mapa (o elegilo en la lista) para conocer sus marcas más reconocidas.</p>
+      <span class="eyebrow" data-i18n="marcas.eyebrow">Cultura automotriz</span>
+      <h1 data-i18n="marcas.title">Mapa mundial de marcas</h1>
+      <p data-i18n="marcas.lead">Tocá un país resaltado en el mapa (o elegilo en la lista) para conocer sus marcas más reconocidas.</p>
     </div>
 
     <div class="map-wrap" data-marcas-root data-paises={paisesJson}>

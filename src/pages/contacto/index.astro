@@ -26,7 +26,7 @@ const endpoint = sitio.contacto.formEndpoint;
     <form class="ticket-form card" data-ticket-form data-email={email} data-endpoint={endpoint}>
       <div class="form-grid">
         <label class="field">
-          <span>Motivo del ticket</span>
+          <span data-i18n="contacto.reason">Motivo del ticket</span>
           <select name="categoria" required>
             <option value="Sumar mi evento / encuentro">Sumar mi evento / encuentro</option>
             <option value="Aparecer en la página (auto / creador / taller)">Aparecer en la página (auto / creador / taller)</option>
@@ -37,30 +37,30 @@ const endpoint = sitio.contacto.formEndpoint;
         </label>
 
         <label class="field">
-          <span>Tu nombre o proyecto</span>
+          <span data-i18n="contacto.name">Tu nombre o proyecto</span>
           <input type="text" name="nombre" placeholder="Ej. Club Drift Sur / Juan" required />
         </label>
       </div>
 
       <div class="form-grid">
         <label class="field">
-          <span>Tu correo (para responderte)</span>
+          <span data-i18n="contacto.email">Tu correo (para responderte)</span>
           <input type="email" name="correo" placeholder="tu@email.com" required />
         </label>
 
         <label class="field">
-          <span>Link de referencia (opcional)</span>
+          <span data-i18n="contacto.link">Link de referencia (opcional)</span>
           <input type="url" name="link" placeholder="https://instagram.com/..." />
         </label>
       </div>
 
       <label class="field">
-        <span>Contanos los detalles</span>
+        <span data-i18n="contacto.msg">Contanos los detalles</span>
         <textarea name="mensaje" rows="5" placeholder="Fecha, ciudad, disciplina, qué te gustaría que aparezca o qué podemos mejorar..." required></textarea>
       </label>
 
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary" data-ticket-submit>Enviar ticket</button>
+        <button type="submit" class="btn btn-primary" data-ticket-submit data-i18n="contacto.send">Enviar ticket</button>
         <span class="mono-dim">Envío directo a {email}</span>
       </div>
     </form>

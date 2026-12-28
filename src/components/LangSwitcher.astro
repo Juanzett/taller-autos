@@ -52,6 +52,10 @@
       const key = el.dataset.i18n;
       if (key && dict[key]) el.textContent = dict[key];
     });
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (key && dict[key]) el.placeholder = dict[key];
+    });
     document.querySelectorAll<HTMLSelectElement>('[data-lang-select]').forEach((sel) => {
       if (sel.value !== lang) sel.value = lang;
     });

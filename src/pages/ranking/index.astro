@@ -19,11 +19,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="card pilot-card">
       <div class="pilot-row">
         <label class="field">
-          <span>Tu apodo / piloto</span>
+          <span data-i18n="ranking.pilot">Tu apodo / piloto</span>
           <input type="text" placeholder="Ej. Juan_S13" data-pilot-input maxlength="24" />
         </label>
         <label class="field">
-          <span>Idioma</span>
+          <span data-i18n="ranking.lang">Idioma</span>
           <select data-pilot-lang>
             <option value="es">Español (ES)</option>
             <option value="pt">Português (PT)</option>
@@ -31,13 +31,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <option value="ja">日本語 (JA)</option>
           </select>
         </label>
-        <button type="button" class="btn btn-primary" data-pilot-save>Guardar</button>
+        <button type="button" class="btn btn-primary" data-pilot-save data-i18n="ranking.save">Guardar</button>
       </div>
       <span class="mono-dim" data-pilot-status>Tus resultados se guardan en este navegador. Sincronización global vía Firestore lista para activar.</span>
     </div>
 
     <div class="filter-row" role="tablist" aria-label="Filtrar ranking por idioma">
-      <button type="button" class="btn btn-sm btn-primary" data-rk-filter="all">Todos</button>
+      <button type="button" class="btn btn-sm btn-primary" data-rk-filter="all" data-i18n="ranking.all">Todos</button>
       <button type="button" class="btn btn-sm" data-rk-filter="es">ES</button>
       <button type="button" class="btn btn-sm" data-rk-filter="pt">PT</button>
       <button type="button" class="btn btn-sm" data-rk-filter="en">EN</button>
@@ -49,11 +49,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <thead>
           <tr>
             <th>#</th>
-            <th>Piloto</th>
-            <th>Idioma</th>
-            <th>Aciertos</th>
-            <th>Quizzes</th>
-            <th>Precisión</th>
+            <th data-i18n="ranking.col.pilot">Piloto</th>
+            <th data-i18n="ranking.col.lang">Idioma</th>
+            <th data-i18n="ranking.col.hits">Aciertos</th>
+            <th data-i18n="ranking.col.quizzes">Quizzes</th>
+            <th data-i18n="ranking.col.acc">Precisión</th>
           </tr>
         </thead>
         <tbody data-rank-body></tbody>

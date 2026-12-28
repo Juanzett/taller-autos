@@ -25,14 +25,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
 
     <form class="card post-form" data-cm-form>
-      <h3>Nueva pregunta</h3>
+      <h3 data-i18n="comunidad.new">Nueva pregunta</h3>
       <div class="form-grid">
         <label class="field">
-          <span>Apodo</span>
+          <span data-i18n="comunidad.author">Apodo</span>
           <input type="text" name="autor" placeholder="Ej. Nico_E36" required maxlength="24" />
         </label>
         <label class="field">
-          <span>Idioma</span>
+          <span data-i18n="ranking.lang">Idioma</span>
           <select name="lang" required>
             <option value="es">Español (ES)</option>
             <option value="pt">Português (PT)</option>
@@ -41,7 +41,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </select>
         </label>
         <label class="field">
-          <span>Tema</span>
+          <span data-i18n="comunidad.topic">Tema</span>
           <select name="tema" required>
             <option value="Mecánica">Mecánica</option>
             <option value="Drift">Drift</option>
@@ -52,15 +52,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </label>
       </div>
       <label class="field">
-        <span>Tu pregunta</span>
+        <span data-i18n="comunidad.q">Tu pregunta</span>
         <input type="text" name="titulo" placeholder="Ej. ¿Qué aceite recomiendan para un auto turbo que hace track day?" required maxlength="120" />
       </label>
       <label class="field">
-        <span>Detalles (opcional)</span>
+        <span data-i18n="comunidad.details">Detalles (opcional)</span>
         <textarea name="cuerpo" rows="2" placeholder="Modelo, año, uso, síntomas..."></textarea>
       </label>
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary btn-sm">Publicar pregunta</button>
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n="comunidad.submit">Publicar pregunta</button>
         <span class="mono-dim">Se guarda en este navegador (Firestore global listo para conectar).</span>
       </div>
     </form>

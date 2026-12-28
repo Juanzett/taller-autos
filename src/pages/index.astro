@@ -35,8 +35,8 @@ const conceptos = await getCollection('conceptos');
 
       <div class="hero-card">
         <div class="hero-card-head">
-          <span class="badge badge-cyan">Módulo interactivo</span>
-          <span class="mono-dim">8 piezas · 8 preguntas</span>
+          <span class="badge badge-cyan" data-i18n="hero.card.badge">Módulo interactivo</span>
+          <span class="mono-dim" data-i18n="hero.card.meta">8 piezas · 8 preguntas</span>
         </div>
         <img src="/svg/motor-4t.svg" alt="Corte esquemático de un motor de 4 tiempos" class="hero-svg" />
       </div>
@@ -47,34 +47,34 @@ const conceptos = await getCollection('conceptos');
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow magenta">Los 4 pilares</span>
-          <h2>¿Por dónde empezás?</h2>
+          <span class="eyebrow magenta" data-i18n="home.pillars.eyebrow">Los 4 pilares</span>
+          <h2 data-i18n="home.pillars.title">¿Por dónde empezás?</h2>
         </div>
       </div>
 
       <div class="grid grid-2">
         <a href="/taller/" class="card">
-          <span class="badge badge-cyan">11 sistemas interactivos</span>
-          <h3>Taller · Armá la pieza</h3>
-          <p>Motor 4T, rotativo, híbrido F1, refrigeración, aerodinámica, turbo, diferencial, caja, frenos, coilover e inyección.</p>
+          <span class="badge badge-cyan" data-i18n="home.p1.badge">11 sistemas interactivos</span>
+          <h3 data-i18n="home.p1.title">Taller · Armá la pieza</h3>
+          <p data-i18n="home.p1.desc">Motor 4T, rotativo, híbrido F1, refrigeración, aerodinámica, turbo, diferencial, caja, frenos, coilover e inyección.</p>
         </a>
 
         <a href="/disciplinas/" class="card accent-magenta">
-          <span class="badge badge-magenta">8 disciplinas activas</span>
-          <h3>Drift, F1, TC, Stock Car, Rally y más</h3>
-          <p>Qué es cada disciplina, setup esencial del auto y quiz con explicación.</p>
+          <span class="badge badge-magenta" data-i18n="home.p2.badge">8 disciplinas activas</span>
+          <h3 data-i18n="home.p2.title">Drift, F1, TC, Stock Car, Rally y más</h3>
+          <p data-i18n="home.p2.desc">Qué es cada disciplina, setup esencial del auto y quiz con explicación.</p>
         </a>
 
         <a href="/guias/" class="card accent-magenta">
-          <span class="badge badge-magenta">{guias.length} guías activas</span>
-          <h3>Guías de manejo y armado</h3>
-          <p>Drift, manejo manual, punta-tacón/rev-matching y cómo armar un motor paso a paso.</p>
+          <span class="badge badge-magenta" data-i18n="home.p3.badge">{guias.length} guías activas</span>
+          <h3 data-i18n="home.p3.title">Guías de manejo y armado</h3>
+          <p data-i18n="home.p3.desc">Drift, manejo manual, punta-tacón/rev-matching y cómo armar un motor paso a paso.</p>
         </a>
 
         <a href="/conceptos/" class="card accent-amber">
-          <span class="badge badge-amber">{conceptos.length} comparativas</span>
-          <h3>Conceptos y "¿Por qué...?"</h3>
-          <p>Óxido nitroso vs aire comprimido, por qué existen distintos tipos de turbo y más.</p>
+          <span class="badge badge-amber" data-i18n="home.p4.badge">{conceptos.length} comparativas</span>
+          <h3 data-i18n="home.p4.title">Conceptos y "¿Por qué...?"</h3>
+          <p data-i18n="home.p4.desc">Óxido nitroso vs aire comprimido, por qué existen distintos tipos de turbo y más.</p>
         </a>
       </div>
     </div>
@@ -84,8 +84,8 @@ const conceptos = await getCollection('conceptos');
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow amber">Destacado de la semana</span>
-          <h2>Lecturas rápidas</h2>
+          <span class="eyebrow amber" data-i18n="home.reads.eyebrow">Destacado de la semana</span>
+          <h2 data-i18n="home.reads.title">Lecturas rápidas</h2>
         </div>
       </div>
 
@@ -112,58 +112,58 @@ const conceptos = await getCollection('conceptos');
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Explorar más</span>
-          <h2>Carreras y cultura global</h2>
+          <span class="eyebrow" data-i18n="home.explore.eyebrow">Explorar más</span>
+          <h2 data-i18n="home.explore.title">Carreras, herramientas y comunidad</h2>
         </div>
       </div>
 
       <div class="grid grid-2">
         <a href="/carreras/" class="card accent-amber">
-          <span class="badge badge-amber">F1 en vivo · WEC · WRC</span>
-          <h3>Carreras y calendarios</h3>
-          <p>Próximas fechas y último resultado de Fórmula 1 en tu hora local, más referencias de WEC y WRC.</p>
+          <span class="badge badge-amber" data-i18n="home.ex.carr.badge">F1 en vivo · ACTC · SCB</span>
+          <h3 data-i18n="home.ex.carr.title">Carreras y calendarios</h3>
+          <p data-i18n="home.ex.carr.desc">Próximas fechas y resultados de F1, WEC, WRC, ACTC (TC), TN, TC2000 y Stock Car Brasil.</p>
         </a>
 
         <a href="/marcas/" class="card">
-          <span class="badge badge-cyan">Mapa interactivo</span>
-          <h3>Mapa mundial de marcas</h3>
-          <p>Tocá cada país para descubrir sus marcas históricas, año de fundación e historia breve.</p>
+          <span class="badge badge-cyan" data-i18n="home.ex.marcas.badge">Mapa interactivo</span>
+          <h3 data-i18n="home.ex.marcas.title">Mapa mundial de marcas</h3>
+          <p data-i18n="home.ex.marcas.desc">Tocá cada país para descubrir sus marcas históricas, año de fundación e historia breve.</p>
         </a>
 
         <a href="/calculadoras/" class="card">
-          <span class="badge badge-lime">Herramientas</span>
-          <h3>Calculadoras del taller</h3>
-          <p>Conversor PSI ↔ bar, HP ↔ CV ↔ kW, relación potencia/peso y velocidad teórica por marcha.</p>
+          <span class="badge badge-lime" data-i18n="home.ex.calc.badge">Herramientas</span>
+          <h3 data-i18n="home.ex.calc.title">Calculadoras del taller</h3>
+          <p data-i18n="home.ex.calc.desc">Conversor PSI ↔ bar, HP ↔ CV ↔ kW, relación potencia/peso y velocidad teórica por marcha.</p>
         </a>
 
         <a href="/glosario/" class="card accent-magenta">
-          <span class="badge badge-magenta">Buscador rápido</span>
-          <h3>Glosario automotriz</h3>
-          <p>Filtrá términos de mecánica, drift, F1, rally y electrónica en segundos desde el celular.</p>
+          <span class="badge badge-magenta" data-i18n="home.ex.glos.badge">Buscador rápido</span>
+          <h3 data-i18n="home.ex.glos.title">Glosario automotriz</h3>
+          <p data-i18n="home.ex.glos.desc">Filtrá términos de mecánica, drift, F1, rally y electrónica en segundos desde el celular.</p>
         </a>
 
         <a href="/videos/" class="card accent-amber">
-          <span class="badge badge-amber">Animaciones 3D y pista</span>
-          <h3>Videos en movimiento</h3>
-          <p>Simuladores animados de motores, turbo, diferencial y accesos directos a videos reales.</p>
+          <span class="badge badge-amber" data-i18n="home.ex.vid.badge">Animaciones 3D y pista</span>
+          <h3 data-i18n="home.ex.vid.title">Videos en movimiento</h3>
+          <p data-i18n="home.ex.vid.desc">Simuladores animados de motores, turbo, diferencial y accesos directos a videos reales.</p>
         </a>
 
         <a href="/comunidad/" class="card accent-magenta">
-          <span class="badge badge-magenta">Q&A · ES / EN / 日本語</span>
-          <h3>Comunidad fierrera</h3>
-          <p>Preguntá, respondé y conectá con otros entusiastas en español, inglés o japonés.</p>
+          <span class="badge badge-magenta" data-i18n="home.ex.com.badge">Q&A · ES / PT / EN / 日本語</span>
+          <h3 data-i18n="home.ex.com.title">Comunidad fierrera</h3>
+          <p data-i18n="home.ex.com.desc">Preguntá, respondé y conectá con otros entusiastas en tu idioma.</p>
         </a>
 
         <a href="/basicos/" class="card">
-          <span class="badge badge-lime">Mantenimiento esencial</span>
-          <h3>Básicos para todos</h3>
-          <p>Cambio de aceite, luces, verificaciones rápidas, rueda pinchada y pasar corriente con cables.</p>
+          <span class="badge badge-lime" data-i18n="home.ex.bas.badge">Mantenimiento esencial</span>
+          <h3 data-i18n="home.ex.bas.title">Básicos para todos</h3>
+          <p data-i18n="home.ex.bas.desc">Cambio de aceite, luces, verificaciones rápidas, rueda pinchada y pasar corriente con cables.</p>
         </a>
 
         <a href="/ranking/" class="card">
-          <span class="badge badge-lime">Leaderboard</span>
-          <h3>Ranking de quizzes</h3>
-          <p>Mirá quién acertó más preguntas en cada idioma y sumá tu puntaje del taller.</p>
+          <span class="badge badge-lime" data-i18n="home.ex.rank.badge">Leaderboard</span>
+          <h3 data-i18n="home.ex.rank.title">Ranking de quizzes</h3>
+          <p data-i18n="home.ex.rank.desc">Mirá quién acertó más preguntas en cada idioma y sumá tu puntaje del taller.</p>
         </a>
       </div>
     </div>
@@ -174,13 +174,13 @@ const conceptos = await getCollection('conceptos');
       <div class="checker-divider" aria-hidden="true"></div>
       <div class="roadmap-strip" style="margin-top: 18px;">
         <div>
-          <span class="eyebrow amber">Comunidad</span>
-          <h2>¿Querés aparecer o sumar tu evento?</h2>
-          <p>Generá un ticket directo para promocionar tu encuentro, auto, taller o equipo, o apoyá el proyecto para seguir creciendo.</p>
+          <span class="eyebrow amber" data-i18n="home.community.eyebrow">Comunidad</span>
+          <h2 data-i18n="home.community.title">¿Querés aparecer o sumar tu evento?</h2>
+          <p data-i18n="home.community.desc">Generá un ticket directo para promocionar tu encuentro, auto, taller o equipo, o apoyá el proyecto para seguir creciendo.</p>
         </div>
         <div class="hero-actions">
-          <a href="/contacto/" class="btn btn-primary">Abrir ticket de contacto</a>
-          <a href="/apoyar/" class="btn btn-donate">Donar y apoyar la web</a>
+          <a href="/contacto/" class="btn btn-primary" data-i18n="home.community.ticket">Abrir ticket de contacto</a>
+          <a href="/apoyar/" class="btn btn-donate" data-i18n="home.community.donate">Donar y apoyar la web</a>
         </div>
       </div>
     </div>

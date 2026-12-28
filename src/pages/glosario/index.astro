@@ -6,21 +6,22 @@ import glosario from '../../data/glosario.json';
 <BaseLayout title="Glosario" description="Buscador rápido de términos de mecánica, drift, F1, rally y electrónica.">
   <div class="container section glossary-wrap">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a>
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
       <span>/</span>
-      <span>Glosario</span>
+      <span data-i18n="nav.glosario">Glosario</span>
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow">Diccionario rápido</span>
-      <h1>Glosario automotriz</h1>
-      <p>Filtrá cualquier término de mecánica, drift, F1, rally o electrónica en segundos.</p>
+      <span class="eyebrow" data-i18n="glos.eyebrow">Diccionario rápido</span>
+      <h1 data-i18n="glos.title">Glosario automotriz</h1>
+      <p data-i18n="glos.lead">Filtrá cualquier término de mecánica, drift, F1, rally o electrónica en segundos.</p>
     </div>
 
     <input
       type="search"
       class="glossary-search"
       placeholder="Buscar término (ej. apex, turbo lag, LSD, camber...)"
+      data-i18n-placeholder="glos.placeholder"
       data-glossary-search
       aria-label="Buscar en el glosario"
     />

@@ -20,6 +20,7 @@ const activePath = Astro.url.pathname;
 interface NavDropdownItem {
   href: string;
   label: string;
+  key?: string;
 }
 
 interface NavGroup {
@@ -37,7 +38,7 @@ const navGroups: NavGroup[] = [
     key: 'nav.taller',
     match: (p) => p.startsWith('/taller') || p.startsWith('/basicos'),
     items: [
-      { href: '/taller/', label: 'Ver los 11 sistemas' },
+      { href: '/taller/', label: 'Ver los 11 sistemas', key: 'dd.taller.all' },
       { href: '/taller/motor-4t/', label: 'Motor 4 tiempos' },
       { href: '/taller/rotativo/', label: 'Rotativo Wankel' },
       { href: '/taller/turbo/', label: 'Sistema turbo' },
@@ -49,7 +50,7 @@ const navGroups: NavGroup[] = [
       { href: '/taller/hibrido-f1/', label: 'Híbrido F1' },
       { href: '/taller/refrigeracion/', label: 'Refrigeración' },
       { href: '/taller/aerodinamica/', label: 'Aerodinámica' },
-      { href: '/basicos/', label: 'Básicos de mantenimiento' },
+      { href: '/basicos/', label: 'Básicos de mantenimiento', key: 'dd.taller.basicos' },
     ],
   },
   {
@@ -58,7 +59,7 @@ const navGroups: NavGroup[] = [
     key: 'nav.disciplinas',
     match: (p) => p.startsWith('/disciplinas'),
     items: [
-      { href: '/disciplinas/', label: 'Todas las disciplinas' },
+      { href: '/disciplinas/', label: 'Todas las disciplinas', key: 'dd.disc.all' },
       { href: '/disciplinas/drift/', label: 'Drift' },
       { href: '/disciplinas/f1/', label: 'Fórmula 1' },
       { href: '/disciplinas/tc/', label: 'Turismo Carretera (TC)' },
@@ -75,11 +76,11 @@ const navGroups: NavGroup[] = [
     key: 'nav.carreras',
     match: (p) => p.startsWith('/carreras') || p.startsWith('/marcas') || p.startsWith('/videos'),
     items: [
-      { href: '/carreras/', label: 'Calendarios (F1, ACTC, SCB)' },
-      { href: '/marcas/', label: 'Mapa mundial de marcas' },
-      { href: '/videos/', label: 'Simuladores y videos 3D' },
-      { href: '/calculadoras/', label: 'Calculadoras' },
-      { href: '/glosario/', label: 'Glosario' },
+      { href: '/carreras/', label: 'Calendarios (F1, ACTC, SCB)', key: 'dd.carr.cal' },
+      { href: '/marcas/', label: 'Mapa mundial de marcas', key: 'dd.carr.marcas' },
+      { href: '/videos/', label: 'Simuladores y videos 3D', key: 'dd.carr.videos' },
+      { href: '/calculadoras/', label: 'Calculadoras', key: 'dd.carr.calc' },
+      { href: '/glosario/', label: 'Glosario', key: 'dd.carr.glosario' },
     ],
   },
   {
@@ -88,10 +89,10 @@ const navGroups: NavGroup[] = [
     key: 'nav.comunidad',
     match: (p) => p.startsWith('/comunidad') || p.startsWith('/ranking'),
     items: [
-      { href: '/comunidad/', label: 'Q&A Comunidad' },
-      { href: '/ranking/', label: 'Ranking del Taller' },
-      { href: '/guias/', label: 'Guías de manejo' },
-      { href: '/conceptos/', label: 'Conceptos y comparativas' },
+      { href: '/comunidad/', label: 'Q&A Comunidad', key: 'dd.com.qa' },
+      { href: '/ranking/', label: 'Ranking del Taller', key: 'dd.com.rank' },
+      { href: '/guias/', label: 'Guías de manejo', key: 'dd.com.guias' },
+      { href: '/conceptos/', label: 'Conceptos y comparativas', key: 'dd.com.conceptos' },
     ],
   },
   {
@@ -146,7 +147,7 @@ const navGroups: NavGroup[] = [
               {group.items && (
                 <div class="nav-menu" role="menu">
                   {group.items.map((item) => (
-                    <a href={item.href} role="menuitem">{item.label}</a>
+                    <a href={item.href} role="menuitem" data-i18n={item.key}>{item.label}</a>
                   ))}
                 </div>
               )}
@@ -167,7 +168,7 @@ const navGroups: NavGroup[] = [
       <div class="container">
         <div class="checker-divider" aria-hidden="true"></div>
         <div class="footer-inner" style="padding-top: 12px;">
-          <span>{sitio.nombre} · Plataforma gratuita para aprender automovilismo.</span>
+          <span data-i18n="footer.tagline">{sitio.nombre} · Plataforma gratuita para aprender automovilismo.</span>
           <span style="display:flex; flex-wrap:wrap; gap:14px;">
             <a href="/basicos/" style="color:var(--lime);" data-i18n="nav.basicos">Básicos</a>
             <a href="/guias/" data-i18n="nav.guias">Guías</a>
