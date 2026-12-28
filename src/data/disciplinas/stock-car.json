@@ -1,0 +1,78 @@
+{
+  "id": "stock-car",
+  "nombre": "Stock Car Brasil",
+  "sigla": "SCB",
+  "resumen": "La principal categoría de turismos de Brasil: prototipos con chasis tubular, motores V8/turbo de alta potencia, push-to-pass y una de las grillas más competitivas de Sudamérica.",
+  "acento": "lime",
+  "estado": "activo",
+  "objetivo": "Sumar la mayor cantidad de puntos en un formato de fines de semana con doble carrera (sprint y principal), usando estrategia de boxes y push-to-pass.",
+  "claves": [
+    "Grilla muy pareja: chasis y componentes estandarizados hacen que las diferencias se definan en puesta a punto y pilotaje.",
+    "Push-to-Pass (botón de potencia extra): un número limitado de activaciones por carrera para atacar o defender.",
+    "Paradas obligatorias en boxes: cambio de neumáticos y gestión táctica de pista durante las dos competencias del fin de semana."
+  ],
+  "setupAuto": [
+    {
+      "componente": "Chasis tubular de competición",
+      "detalle": "Estructura de tubos de acero con carrocería liviana inspirada en SUVs/sedanes modernos y alta seguridad."
+    },
+    {
+      "componente": "Motor de alta potencia + Push-to-Pass",
+      "detalle": "Entrega fuerte aceleración en recta; el botón de potencia extra suma caballos por pocos segundos."
+    },
+    {
+      "componente": "Neumáticos slicks y estrategia de parada",
+      "detalle": "El reglamento exige al menos una parada en boxes con cambio de neumáticos durante la carrera principal."
+    },
+    {
+      "componente": "Puesta a punto de suspensión y barras",
+      "detalle": "Circuitos técnicos como Interlagos, Goiânia y Velocitta piden balance fino en curvas lentas y medias."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "scb-1",
+      "texto": "¿Para qué sirve el sistema 'Push-to-Pass' en el Stock Car Brasil?",
+      "opciones": [
+        "Para activar el limpiaparabrisas",
+        "Para liberar potencia extra temporalmente y facilitar adelantamientos o defensas",
+        "Para apagar el motor en boxes",
+        "Para bajar la presión de los neumáticos"
+      ],
+      "correcta": 1,
+      "explicacion": "Los pilotos tienen una cantidad limitada de activaciones (y un tiempo de espera entre ellas), haciendo clave elegir cuándo usarlo.",
+      "dificultad": 1
+    },
+    {
+      "id": "scb-2",
+      "texto": "¿Por qué las carreras de Stock Car Brasil suelen ser tan parejas entre equipos?",
+      "opciones": [
+        "Porque corren siempre en línea recta",
+        "Porque usan chasis y gran parte de los componentes estandarizados por reglamento",
+        "Porque no existen los frenos",
+        "Porque se corre con autos de calle sin modificar"
+      ],
+      "correcta": 1,
+      "explicacion": "Al limitar diferencias técnicas extremas, brillan el trabajo fino de ingeniería en pista y el talento del piloto.",
+      "dificultad": 1
+    },
+    {
+      "id": "scb-3",
+      "texto": "¿Qué caracteriza el formato típico de un fin de semana de Stock Car Pro Series?",
+      "opciones": [
+        "Una sola carrera de 24 horas",
+        "Clasificación y dos competencias (sprint y principal) con parada obligatoria en boxes",
+        "Solo pruebas de aceleración en 1/4 de milla",
+        "Una etapa de nieve y otra de arena"
+      ],
+      "correcta": 1,
+      "explicacion": "El doble formato premia la constancia, la estrategia de boxes y la gestión del Push-to-Pass.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Stock_Car_Pro_Series",
+    "https://www.stockproseries.com.br/"
+  ],
+  "verificado": true
+}

@@ -3,20 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import f1 from '../../data/carreras/f1.json';
 import wec from '../../data/carreras/wec.json';
 import wrc from '../../data/carreras/wrc.json';
+import sudamerica from '../../data/carreras/sudamerica.json';
 ---
 
-<BaseLayout title="Carreras" description="Calendarios y resultados de Fórmula 1, WEC y WRC.">
+<BaseLayout title="Carreras" description="Calendarios y resultados de Fórmula 1, WEC, WRC, ACTC (TC), TN, TC2000 y Stock Car Brasil.">
   <div class="container section">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a>
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
       <span>/</span>
-      <span>Carreras</span>
+      <span data-i18n="nav.carreras">Carreras</span>
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow amber">Calendarios y resultados</span>
-      <h1>Carreras</h1>
-      <p>Próximos eventos y referencias de F1, Resistencia (WEC) y Rally (WRC). Las fechas de F1 se muestran en tu hora local.</p>
+      <span class="eyebrow amber" data-i18n="carreras.eyebrow">Calendarios y resultados</span>
+      <h1 data-i18n="carreras.title">Carreras</h1>
+      <p data-i18n="carreras.lead">F1, WEC, WRC, categorías argentinas (ACTC / TN / TC2000) y Stock Car Brasil.</p>
     </div>
 
     <!-- F1 -->
@@ -109,30 +110,53 @@ import wrc from '../../data/carreras/wrc.json';
       </div>
     </section>
 
-    <!-- Argentina & Comunidad Internacional -->
+    <!-- Argentina & Brasil -->
     <section class="race-block">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Argentina y el mundo</span>
-          <h2>Agenda regional e internacional</h2>
+          <span class="eyebrow">Argentina y Brasil · Actualizado {sudamerica.actualizado}</span>
+          <h2>ACTC, TN, TC2000 y Stock Car Brasil</h2>
         </div>
         <a href="/contacto/" class="btn btn-sm btn-primary">Sumar mi evento gratis</a>
       </div>
+      <p class="note-text">{sudamerica.nota}</p>
+
+      <div class="grid grid-2" style="margin-bottom: 18px;">
+        {sudamerica.categorias.map((cat) => (
+          <div class={`card accent-${cat.acento}`}>
+            <div class="race-meta">
+              <span class={`badge badge-${cat.acento}`}>{cat.sigla}</span>
+              <a href={cat.fuente} target="_blank" rel="noopener noreferrer" class="mono-dim" style="color:var(--cyan);">Sitio oficial ↗</a>
+            </div>
+            <h3>{cat.nombre}</h3>
+            <ul class="podium-list">
+              {cat.fechas.map((f) => (
+                <li>
+                  <span class="pos" style="min-width: 78px; color: var(--amber);">{f.mes}</span>
+                  <strong>{f.sede}</strong>
+                  <span class="team">{f.detalle}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
       <div class="grid grid-3">
         <a href="https://campeones.com.ar/actividad-de-la-semana-calendario/" target="_blank" rel="noopener noreferrer" class="card accent-amber">
           <span class="badge badge-amber">Argentina · Semanal</span>
           <h3>Actividad de la semana (Campeones)</h3>
           <p>Referencia directa con todas las categorías argentinas y sudamericanas del fin de semana.</p>
         </a>
-        <a href="https://www.instagram.com/actcargentina/" target="_blank" rel="noopener noreferrer" class="card accent-cyan">
-          <span class="badge badge-cyan">TC · ACTC</span>
-          <h3>Turismo Carretera oficial</h3>
-          <p>Novedades y fechas oficiales de la categoría más antigua del mundo. Mirá también nuestra ficha de TC.</p>
+        <a href="/disciplinas/stock-car/" class="card accent-lime">
+          <span class="badge badge-lime">Brasil · Disciplina</span>
+          <h3>Stock Car Brasil (ficha + quiz)</h3>
+          <p>Chasis tubular, doble carrera, parada obligatoria y Push-to-Pass explicados fácil.</p>
         </a>
         <a href="/contacto/" class="card accent-magenta">
           <span class="badge badge-magenta">Comunidad global</span>
           <h3>¿Organizás picadas, drift o track day?</h3>
-          <p>Sea en Buenos Aires, el interior u otro país: mandanos tu fecha por ticket y la publicamos gratis.</p>
+          <p>Sea en Buenos Aires, Brasil u otro país: mandanos tu fecha por ticket y la publicamos gratis.</p>
         </a>
       </div>
     </section>

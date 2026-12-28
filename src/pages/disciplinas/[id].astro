@@ -8,6 +8,7 @@ import wec from '../../data/disciplinas/wec.json';
 import drag from '../../data/disciplinas/drag.json';
 import trackDay from '../../data/disciplinas/track-day.json';
 import tc from '../../data/disciplinas/tc.json';
+import stockCar from '../../data/disciplinas/stock-car.json';
 import type { Disciplina } from '../../lib/tipos';
 
 export function getStaticPaths() {
@@ -19,6 +20,7 @@ export function getStaticPaths() {
     drag as Disciplina,
     trackDay as Disciplina,
     tc as Disciplina,
+    stockCar as Disciplina,
   ];
   return disciplinas.map((d) => ({
     params: { id: d.id },

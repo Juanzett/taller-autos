@@ -1,0 +1,54 @@
+{
+  "actualizado": "2026-12-27",
+  "nota": "Calendarios de referencia de las principales categorías de Argentina y Brasil. Confirmá horarios y sedes exactas en el sitio oficial antes de cada fecha.",
+  "categorias": [
+    {
+      "sigla": "ACTC · TC",
+      "nombre": "Turismo Carretera (Argentina)",
+      "acento": "amber",
+      "fuente": "https://www.actc.org.ar/tc/calendario.html",
+      "fechas": [
+        { "mes": "Febrero", "sede": "El Calafate / Viedma", "detalle": "Inicio de temporada (etapa regular)" },
+        { "mes": "Marzo", "sede": "Centenario (Neuquén)", "detalle": "Fecha rápida en Patagonia" },
+        { "mes": "Abril", "sede": "Toay (La Pampa)", "detalle": "Circuito de alta velocidad y succión" },
+        { "mes": "Mayo", "sede": "Termas de Río Hondo / Concepción", "detalle": "Fecha especial / pista ancha" },
+        { "mes": "Junio", "sede": "Rafaela (Santa Fe)", "detalle": "El Templo de la Velocidad (óvalo con chicanas)" },
+        { "mes": "Julio – Ago", "sede": "Posadas / San Juan (El Villicum) / Buenos Aires", "detalle": "Cierre de etapa regular (Gálvez)" },
+        { "mes": "Sept – Nov", "sede": "San Luis / Paraná / San Nicolás / La Plata", "detalle": "Copa de Oro (definición del campeonato)" }
+      ]
+    },
+    {
+      "sigla": "TN",
+      "nombre": "Turismo Nacional (Clase 2 y Clase 3)",
+      "acento": "cyan",
+      "fuente": "https://www.apat.org.ar/",
+      "fechas": [
+        { "mes": "Feb – May", "sede": "Trelew / Paraná / Concordia / Rosario", "detalle": "Primera mitad con carreras al roce" },
+        { "mes": "Jun – Sep", "sede": "San Jorge / Termas / Buenos Aires / Oberá", "detalle": "Mitad de torneo y fechas especiales" },
+        { "mes": "Oct – Dic", "sede": "Río Cuarto / San Luis / Gran Premio Coronación", "detalle": "Definición de Clase 2 y Clase 3" }
+      ]
+    },
+    {
+      "sigla": "TC2000",
+      "nombre": "TC2000 & Top Race (Argentina)",
+      "acento": "magenta",
+      "fuente": "https://campeones.com.ar/actividad-de-la-semana-calendario/",
+      "fechas": [
+        { "mes": "Mar – Jun", "sede": "Buenos Aires / Alta Gracia / Rosario / Nueve de Julio", "detalle": "Inicio de campeonatos de pista" },
+        { "mes": "Jul – Oct", "sede": "Rafaela / San Juan / El Zonda / Termas", "detalle": "200 km de Buenos Aires y clásicos" },
+        { "mes": "Nov – Dic", "sede": "Río Cuarto / Concepción / Coronación", "detalle": "Cierre anual del automovilismo nacional" }
+      ]
+    },
+    {
+      "sigla": "SCB",
+      "nombre": "Stock Car Pro Series (Brasil)",
+      "acento": "lime",
+      "fuente": "https://www.stockproseries.com.br/",
+      "fechas": [
+        { "mes": "Mar – May", "sede": "Goiânia / Velocitta / Interlagos (São Paulo)", "detalle": "Apertura con doble carrera y Push-to-Pass" },
+        { "mes": "Jun – Sep", "sede": "Cascavel / Santa Cruz / Belo Horizonte / Velopark", "detalle": "Etapa central en circuitos técnicos" },
+        { "mes": "Oct – Dic", "sede": "Buenos Aires / Goiânia / Super Final Interlagos", "detalle": "Visita internacional y definición" }
+      ]
+    }
+  ]
+}

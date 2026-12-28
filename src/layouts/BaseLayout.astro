@@ -12,18 +12,94 @@ interface Props {
 
 const {
   title,
-  description = 'Aprendé de autos jugando: mecánica interactiva, drift, F1, rally, guías de manejo y comparativas técnicas.',
+  description = 'Aprendé de autos jugando: mecánica interactiva, drift, F1, rally, TC, Stock Car Brasil, guías de manejo y comparativas técnicas.',
 } = Astro.props;
 
 const activePath = Astro.url.pathname;
-const navLinks = [
-  { href: '/taller/', label: 'Taller', key: 'nav.taller', match: (p: string) => p.startsWith('/taller') },
-  { href: '/basicos/', label: 'Básicos', key: 'nav.basicos', match: (p: string) => p.startsWith('/basicos') },
-  { href: '/disciplinas/', label: 'Disciplinas', key: 'nav.disciplinas', match: (p: string) => p.startsWith('/disciplinas') },
-  { href: '/carreras/', label: 'Carreras', key: 'nav.carreras', match: (p: string) => p.startsWith('/carreras') },
-  { href: '/comunidad/', label: 'Comunidad', key: 'nav.comunidad', match: (p: string) => p.startsWith('/comunidad') },
-  { href: '/ranking/', label: 'Ranking', key: 'nav.ranking', match: (p: string) => p.startsWith('/ranking') },
-  { href: '/contacto/', label: 'Contacto', key: 'nav.contacto', match: (p: string) => p.startsWith('/contacto') },
+
+interface NavDropdownItem {
+  href: string;
+  label: string;
+}
+
+interface NavGroup {
+  href: string;
+  label: string;
+  key: string;
+  match: (p: string) => boolean;
+  items?: NavDropdownItem[];
+}
+
+const navGroups: NavGroup[] = [
+  {
+    href: '/taller/',
+    label: 'Taller',
+    key: 'nav.taller',
+    match: (p) => p.startsWith('/taller') || p.startsWith('/basicos'),
+    items: [
+      { href: '/taller/', label: 'Ver los 11 sistemas' },
+      { href: '/taller/motor-4t/', label: 'Motor 4 tiempos' },
+      { href: '/taller/rotativo/', label: 'Rotativo Wankel' },
+      { href: '/taller/turbo/', label: 'Sistema turbo' },
+      { href: '/taller/diferencial/', label: 'Diferencial' },
+      { href: '/taller/caja-manual/', label: 'Caja manual' },
+      { href: '/taller/frenos/', label: 'Frenos' },
+      { href: '/taller/suspension/', label: 'Suspensión coilover' },
+      { href: '/taller/inyeccion/', label: 'Inyección EFI' },
+      { href: '/taller/hibrido-f1/', label: 'Híbrido F1' },
+      { href: '/taller/refrigeracion/', label: 'Refrigeración' },
+      { href: '/taller/aerodinamica/', label: 'Aerodinámica' },
+      { href: '/basicos/', label: 'Básicos de mantenimiento' },
+    ],
+  },
+  {
+    href: '/disciplinas/',
+    label: 'Disciplinas',
+    key: 'nav.disciplinas',
+    match: (p) => p.startsWith('/disciplinas'),
+    items: [
+      { href: '/disciplinas/', label: 'Todas las disciplinas' },
+      { href: '/disciplinas/drift/', label: 'Drift' },
+      { href: '/disciplinas/f1/', label: 'Fórmula 1' },
+      { href: '/disciplinas/tc/', label: 'Turismo Carretera (TC)' },
+      { href: '/disciplinas/stock-car/', label: 'Stock Car Brasil' },
+      { href: '/disciplinas/rally/', label: 'Rally / WRC' },
+      { href: '/disciplinas/wec/', label: 'Resistencia / WEC' },
+      { href: '/disciplinas/drag/', label: 'Picadas / Drag' },
+      { href: '/disciplinas/track-day/', label: 'Track Day' },
+    ],
+  },
+  {
+    href: '/carreras/',
+    label: 'Carreras',
+    key: 'nav.carreras',
+    match: (p) => p.startsWith('/carreras') || p.startsWith('/marcas') || p.startsWith('/videos'),
+    items: [
+      { href: '/carreras/', label: 'Calendarios (F1, ACTC, SCB)' },
+      { href: '/marcas/', label: 'Mapa mundial de marcas' },
+      { href: '/videos/', label: 'Simuladores y videos 3D' },
+      { href: '/calculadoras/', label: 'Calculadoras' },
+      { href: '/glosario/', label: 'Glosario' },
+    ],
+  },
+  {
+    href: '/comunidad/',
+    label: 'Comunidad',
+    key: 'nav.comunidad',
+    match: (p) => p.startsWith('/comunidad') || p.startsWith('/ranking'),
+    items: [
+      { href: '/comunidad/', label: 'Q&A Comunidad' },
+      { href: '/ranking/', label: 'Ranking del Taller' },
+      { href: '/guias/', label: 'Guías de manejo' },
+      { href: '/conceptos/', label: 'Conceptos y comparativas' },
+    ],
+  },
+  {
+    href: '/contacto/',
+    label: 'Contacto',
+    key: 'nav.contacto',
+    match: (p) => p.startsWith('/contacto'),
+  },
 ];
 ---
 
@@ -55,14 +131,30 @@ const navLinks = [
           <span>Turbo Garage</span>
           <span class="brand-tag">Lab</span>
         </a>
+
         <nav class="desktop-nav" aria-label="Navegación principal">
-          {navLinks.map((link) => (
-            <a href={link.href} data-i18n={link.key} aria-current={link.match(activePath) ? 'page' : undefined}>
-              {link.label}
-            </a>
+          {navGroups.map((group) => (
+            <div class={group.items ? 'nav-dropdown' : 'nav-item'}>
+              <a
+                href={group.href}
+                class="nav-trigger"
+                aria-current={group.match(activePath) ? 'page' : undefined}
+              >
+                <span data-i18n={group.key}>{group.label}</span>
+                {group.items && <span class="nav-caret" aria-hidden="true">▾</span>}
+              </a>
+              {group.items && (
+                <div class="nav-menu" role="menu">
+                  {group.items.map((item) => (
+                    <a href={item.href} role="menuitem">{item.label}</a>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
           <a href="/apoyar/" class="btn btn-sm btn-donate" data-i18n="nav.donar">Donar</a>
         </nav>
+
         <LangSwitcher />
       </div>
     </header>
@@ -75,19 +167,19 @@ const navLinks = [
       <div class="container">
         <div class="checker-divider" aria-hidden="true"></div>
         <div class="footer-inner" style="padding-top: 12px;">
-          <span>{sitio.nombre} · Plataforma gratuita para aprender automovilismo en español.</span>
+          <span>{sitio.nombre} · Plataforma gratuita para aprender automovilismo.</span>
           <span style="display:flex; flex-wrap:wrap; gap:14px;">
-            <a href="/basicos/" style="color:var(--lime);">Básicos</a>
-            <a href="/guias/">Guías</a>
-            <a href="/comunidad/" style="color:var(--cyan);">Comunidad</a>
-            <a href="/ranking/" style="color:var(--lime);">Ranking</a>
-            <a href="/conceptos/">Conceptos</a>
-            <a href="/marcas/">Marcas</a>
-            <a href="/videos/" style="color:var(--magenta);">Videos 3D</a>
-            <a href="/calculadoras/">Calculadoras</a>
-            <a href="/glosario/">Glosario</a>
-            <a href="/contacto/" style="color:var(--cyan);">Contacto / Tickets</a>
-            <a href="/apoyar/" style="color:var(--amber);">Donar</a>
+            <a href="/basicos/" style="color:var(--lime);" data-i18n="nav.basicos">Básicos</a>
+            <a href="/guias/" data-i18n="nav.guias">Guías</a>
+            <a href="/comunidad/" style="color:var(--cyan);" data-i18n="nav.comunidad">Comunidad</a>
+            <a href="/ranking/" style="color:var(--lime);" data-i18n="nav.ranking">Ranking</a>
+            <a href="/conceptos/" data-i18n="nav.conceptos">Conceptos</a>
+            <a href="/marcas/" data-i18n="nav.marcas">Marcas</a>
+            <a href="/videos/" style="color:var(--magenta);" data-i18n="nav.videos">Videos 3D</a>
+            <a href="/calculadoras/" data-i18n="nav.calculadoras">Calculadoras</a>
+            <a href="/glosario/" data-i18n="nav.glosario">Glosario</a>
+            <a href="/contacto/" style="color:var(--cyan);" data-i18n="nav.contacto">Contacto</a>
+            <a href="/apoyar/" style="color:var(--amber);" data-i18n="nav.donar">Donar</a>
             <a href={`mailto:${sitio.contacto.email}`}>{sitio.contacto.email}</a>
           </span>
         </div>

@@ -1,43 +1,45 @@
 ---
 ---
 
-<div class="lang-switch" role="group" aria-label="Idioma / Language / 言語">
-  <button type="button" class="lang-btn" data-lang-btn="es">ES</button>
-  <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-  <button type="button" class="lang-btn" data-lang-btn="ja">日本語</button>
-</div>
+<label class="lang-select-wrap" aria-label="Idioma / Language / Idioma / 言語">
+  <select class="lang-select" data-lang-select>
+    <option value="es">ES · Español</option>
+    <option value="pt">PT · Português</option>
+    <option value="en">EN · English</option>
+    <option value="ja">JA · 日本語</option>
+  </select>
+</label>
 
 <style>
-  .lang-switch {
+  .lang-select-wrap {
     display: inline-flex;
     align-items: center;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: #0d111a;
-    overflow: hidden;
     flex-shrink: 0;
   }
 
-  .lang-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 5px 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.14s ease, color 0.14s ease;
-  }
-
-  .lang-btn:hover {
-    color: var(--text);
-  }
-
-  .lang-btn.is-active {
-    background: var(--cyan-soft);
+  .lang-select {
+    appearance: none;
+    background: #0d111a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center;
     color: var(--cyan);
+    border: 1px solid rgba(0, 240, 255, 0.38);
+    border-radius: 8px;
+    padding: 6px 26px 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 34px;
+    max-width: 132px;
+  }
+
+  .lang-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.25);
+  }
+
+  .lang-select option {
+    background: #12161f;
+    color: #f3f6fb;
   }
 </style>
 
@@ -50,22 +52,21 @@
       const key = el.dataset.i18n;
       if (key && dict[key]) el.textContent = dict[key];
     });
-    document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.langBtn === lang);
+    document.querySelectorAll<HTMLSelectElement>('[data-lang-select]').forEach((sel) => {
+      if (sel.value !== lang) sel.value = lang;
     });
   }
 
-  document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.langBtn as Lang;
+  document.querySelectorAll<HTMLSelectElement>('[data-lang-select]').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      const next = sel.value as Lang;
       setLang(next);
       applyTranslations(next);
     });
   });
 
   window.addEventListener('tgl:lang', (e) => {
-    const lang = (e as CustomEvent<Lang>).detail;
-    applyTranslations(lang);
+    applyTranslations((e as CustomEvent<Lang>).detail);
   });
 
   applyTranslations(getLang());
