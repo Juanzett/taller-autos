@@ -1,0 +1,42 @@
+{
+  "piezas": {
+    "pt": {
+      "ice": { "nombre": "ICE (motor V6 1.6T)", "funcion": "Motor térmico V6 com eficiência térmica acima de 50 %.", "pista": "Bloco laranja 'ICE V6' à esquerda." },
+      "tc": { "nombre": "TC (turbo)", "funcion": "Comprime ar usando gases de escape do V6.", "pista": "Círculo rosa 'TURBO' acima." },
+      "mguk": { "nombre": "MGU-K (energia cinética)", "funcion": "Recupera energia na frenagem e devolve potência elétrica na reta.", "pista": "Módulo azul 'MGU-K' no centro." },
+      "ce": { "nombre": "CE (eletrônica de controle)", "funcion": "Gerencia o fluxo de alta tensão entre MGU-K e bateria.", "pista": "Bloco cinza 'CE' à direita." },
+      "es": { "nombre": "ES (bateria)", "funcion": "Armazena energia recuperada para uso tático nas acelerações.", "pista": "Bloco verde 'ES · BATERÍA' abaixo." }
+    },
+    "en": {
+      "ice": { "nombre": "ICE (1.6L V6 engine)", "funcion": "Internal combustion V6 exceeding 50% thermal efficiency.", "pista": "Orange 'ICE V6' block on the left." },
+      "tc": { "nombre": "TC (turbocharger)", "funcion": "Compresses intake air using exhaust energy from the V6.", "pista": "Pink 'TURBO' circle at the top." },
+      "mguk": { "nombre": "MGU-K (kinetic motor-gen)", "funcion": "Harvests braking energy and deploys electric boost on straights.", "pista": "Blue 'MGU-K' module in the center." },
+      "ce": { "nombre": "CE (control electronics)", "funcion": "Manages high-voltage energy flow between MGU-K and battery.", "pista": "Grey 'CE' block on the right." },
+      "es": { "nombre": "ES (energy store)", "funcion": "Battery pack storing harvested energy for acceleration boosts.", "pista": "Green 'ES · BATERÍA' block along the bottom." }
+    },
+    "ja": {
+      "ice": { "nombre": "ICE (1.6L V6)", "funcion": "熱効率50%超を実現する高効率エンジン本体。", "pista": "左側のオレンジICEブロックです。" },
+      "tc": { "nombre": "TC (ターボ)", "funcion": "排気エネルギーで吸気を圧縮します。", "pista": "上部中央のピンクの円です。" },
+      "mguk": { "nombre": "MGU-K (回生モーター)", "funcion": "減速時の運動エネルギーを回収し加速で電動アシスト。", "pista": "中央の青いMGU-Kです。" },
+      "ce": { "nombre": "CE (制御電子機器)", "funcion": "MGU-Kとバッテリー間の高電圧電力を制御。", "pista": "右側の灰色CEです。" },
+      "es": { "nombre": "ES (バッテリー)", "funcion": "回収した電気エネルギーを蓄えて放出します。", "pista": "下部の緑色バッテリーです。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "hyb-1": { "texto": "O que o MGU-K faz nas frenagens?", "opciones": ["Gasta mais gasolina", "Age como gerador recuperando energia cinética para carregar a bateria", "Desliga turbo", "Abre DRS"], "explicacion": "Converte energia de frenagem em eletricidade útil." },
+      "hyb-2": { "texto": "Por que PUs de F1 superam 50 % de eficiência térmica?", "opciones": ["Pneus largos", "Combustão avançada + recuperação elétrica", "Sem radiador", "1.000 RPM"], "explicacion": "Carros de rua comuns ficam entre 30–38 %." },
+      "hyb-3": { "texto": "O que significa 'clipping' no fim de reta?", "opciones": ["Acabar a bateria disponível e perder velocidade final", "Quebrar asa", "Travar freios", "Limitador de boxes"], "explicacion": "Sem empuje elétrico o ganho de velocidade cai." }
+    },
+    "en": {
+      "hyb-1": { "texto": "What does the MGU-K do under heavy braking?", "opciones": ["Burns extra fuel", "Acts as a generator harvesting kinetic energy to charge the ES battery", "Shuts off turbo", "Opens DRS"], "explicacion": "Turns wasted braking heat/energy into deployable electricity." },
+      "hyb-2": { "texto": "Why do F1 power units exceed 50% thermal efficiency?", "opciones": ["Wider tires", "Advanced lean combustion combined with electrical energy recovery", "No cooling", "1,000 RPM"], "explicacion": "Typical road gasoline engines sit around 30–38%." },
+      "hyb-3": { "texto": "What is 'clipping' at the end of a straight?", "opciones": ["Running out of deployable battery energy and losing top-end pull", "Broken wing", "Locked brakes", "Pit limiter"], "explicacion": "Without electric assist, acceleration tapers off early." }
+    },
+    "ja": {
+      "hyb-1": { "texto": "ブレーキング時にMGU-Kが行うのは？", "opciones": ["燃料消費", "発電機として運動エネルギーを回収しバッテリー充電", "ターボ停止", "DRS開放"], "explicacion": "減速エネルギーを電気に変換して再利用します。" },
+      "hyb-2": { "texto": "F1のPUが熱効率50%超を達成できる理由は？", "opciones": ["太いタイヤ", "高度な希薄燃焼とエネルギー回生の組み合わせ", "冷却不要", "1000rpm"], "explicacion": "市販ガソリン車は通常30〜38%程度です。" },
+      "hyb-3": { "texto": "ストレート終盤の「クリッピング」とは？", "opciones": ["回生電力が尽きて電動アシストが切れ伸びなくなる現象", "ウイング破損", "ロック", "ピットリミッター"], "explicacion": "バッテリー放出制限や枯渇で最高速が頭打ちになります。" }
+    }
+  }
+}

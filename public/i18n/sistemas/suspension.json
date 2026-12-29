@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "copela": { "nombre": "Coxim / Top hat", "funcion": "Fixa a suspensão ao chassi. Em coilovers esportivos permite regular cambagem (camber).", "pista": "É o suporte superior rosa na torre." },
+      "espiral": { "nombre": "Mola helicoidal", "funcion": "Sustenta o peso e absorve impactos. A carga define a inclinação do carro.", "pista": "É a mola em zigue-zague laranja." },
+      "amortiguador": { "nombre": "Amortecedor", "funcion": "Controla e freia as oscilações da mola para o pneu copiar o piso.", "pista": "É o corpo cilíndrico azul dentro da mola." },
+      "estabilizadora": { "nombre": "Barra estabilizadora", "funcion": "Liga esquerda e direita do eixo reduzindo a rolagem em curva.", "pista": "É a barra ciano lateral ligada ao braço." },
+      "brazo-control": { "nombre": "Bandeja / Braço de controle", "funcion": "Conecta subchassi e manga de eixo mantendo a geometria.", "pista": "É a barra verde horizontal inferior." },
+      "mangueta": { "nombre": "Manga de eixo", "funcion": "Aloja rolamento de roda, pinça de freio, direção e braços.", "pista": "É a peça cinza à direita que segura a roda." }
+    },
+    "en": {
+      "copela": { "nombre": "Top hat (strut mount)", "funcion": "Bolts the coilover to the chassis; camber plates allow negative camber adjustment.", "pista": "Pink upper mount bolted to the strut tower." },
+      "espiral": { "nombre": "Coil spring", "funcion": "Supports vehicle weight and absorbs bump energy; spring rate sets stiffness.", "pista": "Orange zigzag spring wrapped around the damper." },
+      "amortiguador": { "nombre": "Damper (shock absorber)", "funcion": "Controls spring oscillation (compression/rebound) to keep tires planted.", "pista": "Blue cylindrical body inside the coil spring." },
+      "estabilizadora": { "nombre": "Anti-roll (sway) bar", "funcion": "Links left and right wheels to reduce body roll during cornering.", "pista": "Cyan bar connecting downward to the control arm." },
+      "brazo-control": { "nombre": "Lower control arm", "funcion": "Connects subframe to knuckle keeping wheel geometry aligned over bumps.", "pista": "Green horizontal arm along the bottom." },
+      "mangueta": { "nombre": "Steering knuckle (upright)", "funcion": "Central hub mount holding wheel bearing, brake caliper and suspension links.", "pista": "Grey housing on the right holding the wheel hub." }
+    },
+    "ja": {
+      "copela": { "nombre": "アッパーマウント", "funcion": "車体側に固定。ピロ式はキャンバー角を調整できます。", "pista": "タワー上部のピンクのプレートです。" },
+      "espiral": { "nombre": "スプリング（バネ）", "funcion": "車重を支え衝撃を吸収。バネレートでロール量が変わります。", "pista": "オレンジ色の螺旋バネです。" },
+      "amortiguador": { "nombre": "ダンパー（ショック）", "funcion": "バネの伸縮振動を減衰しタイヤを路面へ追従させます。", "pista": "バネ内の青い筒状部品です。" },
+      "estabilizadora": { "nombre": "スタビライザー", "funcion": "左右輪を連結してコーナリング時のロールを抑えます。", "pista": "左側へ伸びる水色のバーです。" },
+      "brazo-control": { "nombre": "ロアアーム", "funcion": "サブフレームとナックルを結びアライメントを保ちます。", "pista": "下部の緑色の横アームです。" },
+      "mangueta": { "nombre": "ナックル（アップライト）", "funcion": "ハブベアリング・キャリパー・アームを保持します。", "pista": "右側の灰色の支持部品です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "sus-1": { "texto": "Diferença entre mola e amortecedor?", "opciones": ["Mola freia", "Mola sustenta o peso e absorve impacto; amortecedor controla o rebote e oscilações", "São iguais", "Substitui diferencial"], "explicacion": "Sem amortecedor o carro ficaria quicando continuamente." },
+      "sus-2": { "texto": "O que é cambagem (camber) negativa?", "opciones": ["Topo da roda inclinado levemente para dentro", "Rodas para fora em reta", "Pneu murcho", "Traseira alta"], "explicacion": "Ajuda o pneu externo a apoiar plano em curva." },
+      "sus-3": { "texto": "Efeito de barra estabilizadora dianteira mais grossa?", "opciones": ["Abaixa carro", "Reduz rolagem (e tende levemente a sair de frente/subesterço)", "Mais velocidade final", "Amacia buracos"], "explicacion": "Aumenta rigidez relativa no eixo dianteiro." },
+      "sus-4": { "texto": "Por que suspensão dura demais pode ser MAIS LENTA em pista ondulada?", "opciones": ["Pesa mais", "As rodas perdem contato quicando nas ondulações, reduzindo aderência real", "Gasta menos pneu", "Anula servo"], "explicacion": "O objetivo é manter o pneu colado ao asfalto." }
+    },
+    "en": {
+      "sus-1": { "texto": "What separates a spring from a damper?", "opciones": ["Spring brakes wheels", "Spring holds weight/absorbs bumps; damper controls oscillation and rebound", "Identical jobs", "Replaces diff"], "explicacion": "Without dampers a car keeps bouncing after every bump." },
+      "sus-2": { "texto": "What is negative camber?", "opciones": ["Top of the tire tilts slightly inward toward the car", "Tires point outward straight ahead", "Flat tires", "High rear ride height"], "explicacion": "Keeps the outer tire flatter under cornering load." },
+      "sus-3": { "texto": "What does a stiffer front anti-roll bar do?", "opciones": ["Lowers car", "Reduces body roll (and shifts balance slightly toward understeer)", "Adds top speed", "Softens bumps"], "explicacion": "Increases relative lateral stiffness at the front axle." },
+      "sus-4": { "texto": "Why can overly stiff suspension be SLOWER on bumpy tracks?", "opciones": ["Adds engine weight", "Tires skip off the surface over bumps, cutting real grip", "Saves tires", "Kills brakes"], "explicacion": "Maximum grip requires keeping rubber in contact with pavement." }
+    },
+    "ja": {
+      "sus-1": { "texto": "スプリングとダンパーの役割の違いは？", "opciones": ["バネが制動", "バネは車重と衝撃を受け、ダンパーは揺れを減衰する", "同じ", "デフの代わり"], "explicacion": "ダンパーがないと車体が跳ね続けます。" },
+      "sus-2": { "texto": "ネガティブキャンバーとは？", "opciones": ["タイヤ上端が内側に傾いた状態", "トーアウト", "空気圧低下", "尻上がり"], "explicacion": "旋回時の外輪接地面積を確保しやすくなります。" },
+      "sus-3": { "texto": "フロントスタビを硬くすると？", "opciones": ["車高ダウン", "ロールが減りややアンダーステア寄りになる", "最高速アップ", "乗り心地向上"], "explicacion": "前側の横剛性が相対的に上がります。" },
+      "sus-4": { "texto": "荒れた路面で硬すぎる足回りが遅くなる理由は？", "opciones": ["重くなる", "タイヤが跳ねて接地を失い実グリップが落ちるから", "摩耗減", "ブレーキ無効"], "explicacion": "タイヤを路面に押し付け続けることが重要です。" }
+    }
+  }
+}

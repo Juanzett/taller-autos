@@ -1,0 +1,51 @@
+{
+  "piezas": {
+    "pt": {
+      "carcasa": { "nombre": "Carcaça epitrocoide", "funcion": "Forma de '8' suave que define as câmaras variáveis ao redor do rotor.", "pista": "É a parede externa azul ovalada." },
+      "rotor": { "nombre": "Rotor triangular", "funcion": "Substitui o pistão realizando os 4 tempos simultaneamente em suas faces.", "pista": "É o triângulo laranja central." },
+      "apex-seals": { "nombre": "Apex seals (vedadores)", "funcion": "Nas três pontas do rotor, vedam as câmaras (equivalente aos anéis).", "pista": "São os três pontos verdes nos vértices." },
+      "eje-excentrico": { "nombre": "Eixo excêntrico", "funcion": "Papel do virabrequim: gira 3 voltas para cada volta do rotor.", "pista": "É o eixo circular central." },
+      "lumbrera-admision": { "nombre": "Janela de admissão", "funcion": "Abertura fixa para entrada de mistura sem válvulas nem comando.", "pista": "Duto azul 'ADM' à direita." },
+      "lumbrera-escape": { "nombre": "Janela de escape", "funcion": "Saída fixa para gases muito quentes e som característico.", "pista": "Duto laranja 'ESC' abaixo à direita." },
+      "bujias-rotativo": { "nombre": "Velas (leading e trailing)", "funcion": "Duas velas por rotor queimam melhor a câmara alongada.", "pista": "Dois módulos rosas à esquerda." }
+    },
+    "en": {
+      "carcasa": { "nombre": "Epitrochoid housing", "funcion": "Peanut-shaped chamber defining intake, compression, power and exhaust zones.", "pista": "Blue outer oval wall." },
+      "rotor": { "nombre": "Triangular rotor", "funcion": "Replaces pistons, performing all four strokes simultaneously across its three faces.", "pista": "Orange central triangle." },
+      "apex-seals": { "nombre": "Apex seals", "funcion": "Tip seals acting like piston rings; critical wear item on rotary engines.", "pista": "Three green dots at the rotor corners." },
+      "eje-excentrico": { "nombre": "Eccentric shaft", "funcion": "Equivalent to a crankshaft, turning 3 revolutions per 1 rotor revolution.", "pista": "Central circular shaft inside the rotor." },
+      "lumbrera-admision": { "nombre": "Intake port", "funcion": "Fixed opening drawing fresh charge in with no valves or camshaft.", "pista": "Blue 'ADM' port on the right." },
+      "lumbrera-escape": { "nombre": "Exhaust port", "funcion": "Fixed exit for very hot gases giving the signature rotary exhaust note.", "pista": "Orange 'ESC' port bottom right." },
+      "bujias-rotativo": { "nombre": "Spark plugs (leading/trailing)", "funcion": "Dual plugs per rotor ignite the elongated combustion chamber evenly.", "pista": "Two pink modules on the left." }
+    },
+    "ja": {
+      "carcasa": { "nombre": "ローターハウジング", "funcion": "トロコイド形状で各行程の容積変化を作ります。", "pista": "外側の青い繭形の壁です。" },
+      "rotor": { "nombre": "おにぎり型ローター", "funcion": "ピストン代わり。3面で同時に4行程を進めます。", "pista": "中央のオレンジの三角形です。" },
+      "apex-seals": { "nombre": "アペックスシール", "funcion": "3頂点の気密を保つ重要部品（ピストンリング相当）。", "pista": "ローター頂点の緑の3点です。" },
+      "eje-excentrico": { "nombre": "エキセントリックシャフト", "funcion": "クランク相当。ローター1回転で3回転します。", "pista": "ローター中央の丸い軸です。" },
+      "lumbrera-admision": { "nombre": "吸気ポート", "funcion": "バルブなしで新気を取り込む固定開口です。", "pista": "右側の青いADMポートです。" },
+      "lumbrera-escape": { "nombre": "排気ポート", "funcion": "高温の排気を出す固定開口。独特の音を生みます。", "pista": "右下のオレンジESCポートです。" },
+      "bujias-rotativo": { "nombre": "プラグ（L/T 2本）", "funcion": "細長い燃焼室を確実に燃やすため2本配置します。", "pista": "左側のピンク2個です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "rot-1": { "texto": "Principal vantagem do Wankel frente a um motor a pistões igual?", "opciones": ["Menor consumo sempre", "Tamanho/peso reduzidos, poucas peças móveis e giro suave em alta", "Não usa óleo", "Não esquenta"], "explicacion": "Ótima relação potência/peso (ex. Mazda RX-7)." },
+      "rot-2": { "texto": "Por que motores rotativos consomem um pouco de óleo por projeto?", "opciones": ["Vazamento sempre", "Injetam óleo na câmara para lubrificar os apex seals", "Não têm cárter", "Mistura com água"], "explicacion": "Os vedadores precisam de lubrificação contínua." },
+      "rot-3": { "texto": "Quantas voltas o eixo excêntrico dá por 1 volta do rotor?", "opciones": ["1 volta", "2 voltas", "3 voltas", "Meia volta"], "explicacion": "3 combustões a cada volta do rotor." },
+      "rot-4": { "texto": "Desvantagem histórica do Wankel em normas ambientais?", "opciones": ["Silencioso demais", "Câmara alongada e consumo de óleo dificultam baixar emissões e consumo", "Não aceita gasolina", "Só 2.000 RPM"], "explicacion": "Grande superfície gera mais perda térmica." }
+    },
+    "en": {
+      "rot-1": { "texto": "Main advantage of a Wankel rotary over a comparable piston engine?", "opciones": ["Always better fuel economy", "Very compact, lightweight, few moving parts and smooth high-RPM power", "Needs no oil", "Produces no heat"], "explicacion": "Great power-to-weight ratio (e.g. Mazda RX-7)." },
+      "rot-2": { "texto": "Why do rotary engines burn a small amount of oil by design?", "opciones": ["Always leaking", "They meter oil into the chamber to lubricate apex seals", "No oil pan", "Mixes with coolant"], "explicacion": "Tip seals sweep the housing wall every revolution." },
+      "rot-3": { "texto": "How many turns does the eccentric shaft make per 1 rotor turn?", "opciones": ["1 turn", "2 turns", "3 turns", "Half turn"], "explicacion": "Yields three power pulses per full rotor revolution." },
+      "rot-4": { "texto": "Historical drawback limiting rotary engines under modern emissions rules?", "opciones": ["Too quiet", "Elongated chamber and oil injection hurt efficiency and emissions", "Cannot burn gasoline", "2,000 RPM limit"], "explicacion": "High surface-area-to-volume ratio causes thermal losses." }
+    },
+    "ja": {
+      "rot-1": { "texto": "同出力レシプロ比でのロータリー最大の利点は？", "opciones": ["常に低燃費", "超コンパクト・軽量・部品少・滑らかな高回転", "オイル不要", "発熱なし"], "explicacion": "パワーウエイトレシオに優れます。" },
+      "rot-2": { "texto": "設計上オイルを少量消費する理由は？", "opciones": ["常に漏れ", "アペックスシール潤滑のため燃焼室へ供給するから", "パンなし", "冷却水混合"], "explicacion": "シールがハウジング内壁を擦るため必須です。" },
+      "rot-3": { "texto": "ローター1回転でエキセンは何回転する？", "opciones": ["1回転", "2回転", "3回転", "半回転"], "explicacion": "1回転で3回の燃焼を行います。" },
+      "rot-4": { "texto": "現代の排ガス規制で苦戦しやすい理由は？", "opciones": ["静かすぎる", "細長い燃焼室とオイル燃焼で燃費・排ガス改善が難しい", "ガソリン不可", "2000rpm上限"], "explicacion": "冷却損失が大きく燃焼効率が落ちやすいです。" }
+    }
+  }
+}

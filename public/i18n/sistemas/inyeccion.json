@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "maf": { "nombre": "Sensor MAF / MAP", "funcion": "Mede massa de ar (MAF) ou pressão no coletor (MAP) para calcular combustível.", "pista": "Sensor azul no início da admissão à esquerda." },
+      "mariposa": { "nombre": "Corpo de borboleta", "funcion": "Controla o volume de ar conforme você pisa no acelerador.", "pista": "Corpo circular com válvula inclinada antes da flauta." },
+      "riel": { "nombre": "Flauta de combustível", "funcion": "Distribui combustível pressurizado igualmente aos bicos injetores.", "pista": "Tubo horizontal laranja acima dos bicos." },
+      "inyector": { "nombre": "Bico injetor", "funcion": "Pulveriza combustível durante os milissegundos comandados pela ECU.", "pista": "Cilindros verticais rosas sob a flauta." },
+      "lambda": { "nombre": "Sonda lambda (O₂)", "funcion": "Mede oxigênio no escape para corrigir mistura rica ou pobre.", "pista": "Sensor verde no tubo de escape abaixo." },
+      "ecu": { "nombre": "ECU (módulo)", "funcion": "Cérebro do motor: controla injeção, ponto de ignição e boost.", "pista": "Bloco rosa inferior esquerdo." }
+    },
+    "en": {
+      "maf": { "nombre": "MAF / MAP sensor", "funcion": "Measures air mass (MAF) or manifold pressure (MAP) so the ECU knows how much fuel to inject.", "pista": "Blue sensor at the intake entrance on the left." },
+      "mariposa": { "nombre": "Throttle body", "funcion": "Regulates airflow into the engine based on accelerator pedal input.", "pista": "Circular housing with tilted plate before the rail." },
+      "riel": { "nombre": "Fuel rail", "funcion": "Distributes pressurized fuel evenly to every injector.", "pista": "Horizontal orange bar above the injectors." },
+      "inyector": { "nombre": "Fuel injector", "funcion": "Electromagnetic valve spraying fuel for exact milliseconds commanded by the ECU.", "pista": "Vertical pink cylinders beneath the fuel rail." },
+      "lambda": { "nombre": "Oxygen (O₂) sensor", "funcion": "Measures exhaust oxygen so the ECU trims rich or lean mixtures.", "pista": "Green sensor in the exhaust pipe at bottom right." },
+      "ecu": { "nombre": "ECU (engine computer)", "funcion": "Brain of the engine controlling fuel pulse, ignition timing and boost.", "pista": "Pink rectangular module at bottom left." }
+    },
+    "ja": {
+      "maf": { "nombre": "エアフロ / MAPセンサー", "funcion": "吸入空気量や吸気圧を測り噴射量の基準にします。", "pista": "左上吸気パイプの青いセンサーです。" },
+      "mariposa": { "nombre": "スロットルボディ", "funcion": "アクセル開度に応じて吸入空気量を調整します。", "pista": "インジェクター手前の円形バルブです。" },
+      "riel": { "nombre": "フューエルレール", "funcion": "加圧された燃料を各インジェクターへ均等供給します。", "pista": "インジェクター上のオレンジの管です。" },
+      "inyector": { "nombre": "インジェクター", "funcion": "ECU指令のミリ秒単位で燃料を霧状に噴射します。", "pista": "レール下のピンク色の縦筒です。" },
+      "lambda": { "nombre": "O₂センサー（空燃比）", "funcion": "排気中の酸素濃度を測り空燃比をフィードバックします。", "pista": "右下の緑色センサーです。" },
+      "ecu": { "nombre": "ECU（コンピュータ）", "funcion": "燃料噴射・点火時期・ブーストを統合制御します。", "pista": "左下のピンク色の箱です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "iny-1": { "texto": "Qual relação ar-combustível estequiométrica aproximada para gasolina?", "opciones": ["14.7 : 1", "5 : 1", "30 : 1", "1 : 1"], "explicacion": "14,7 partes de ar para 1 de gasolina permite combustão completa." },
+      "iny-2": { "texto": "O que indica uma mistura 'pobre' (lean) sob carga ou turbo?", "opciones": ["Excesso de gasolina", "Excesso de ar / pouco combustível, elevando temperatura e risco de detonação", "Bateria fraca", "Excesso de óleo"], "explicacion": "Mistura pobre sob boost pode derreter pistões rapidamente." },
+      "iny-3": { "texto": "Vantagem da sonda wideband frente à narrowband?", "opciones": ["Mede com precisão longe de 14.7:1 (essencial para acerto turbo)", "Só diesel", "Substitui vela", "Sem fios"], "explicacion": "Mostra o valor exato de AFR/lambda em toda a faixa." },
+      "iny-4": { "texto": "O que significa reprogramar (remap / tune) a ECU?", "opciones": ["Mudar tamanho do motor", "Ajustar mapas de combustível, ponto e boost para otimizar desempenho e segurança", "Desligar sensores", "Apagar km"], "explicacion": "Mudanças de hardware exigem recalibração segura." }
+    },
+    "en": {
+      "iny-1": { "texto": "Approximate stoichiometric air-fuel ratio for gasoline?", "opciones": ["14.7 : 1", "5 : 1", "30 : 1", "1 : 1"], "explicacion": "14.7 parts air to 1 part fuel yields complete combustion." },
+      "iny-2": { "texto": "What does a 'lean' mixture indicate under load or boost?", "opciones": ["Too much fuel", "Too much air / not enough fuel, raising temps and knock risk", "Low battery", "Excess oil"], "explicacion": "Running lean under boost can damage pistons fast." },
+      "iny-3": { "texto": "Advantage of a wideband O₂ sensor over narrowband?", "opciones": ["Reads accurate AFR/lambda far from 14.7:1 (vital for tuning)", "Diesel only", "Replaces spark plug", "No wires"], "explicacion": "Narrowband only flags rich/lean right around stoich." },
+      "iny-4": { "texto": "What does ECU tuning/remapping do?", "opciones": ["Changes engine size", "Adjusts fuel, ignition and boost maps for safe optimal performance", "Disables safety sensors", "Erases odometer"], "explicacion": "Upgrades alter airflow and require recalibrated maps." }
+    },
+    "ja": {
+      "iny-1": { "texto": "ガソリンの理論空燃比（ストイキ）は約？", "opciones": ["14.7 : 1", "5 : 1", "30 : 1", "1 : 1"], "explicacion": "空気14.7：燃料1が完全燃焼の目安です。" },
+      "iny-2": { "texto": "高負荷・過給時に「リーン（薄い）」だと何が起きる？", "opciones": ["燃料多すぎ", "空気過多で燃焼温度上昇・ノッキングや損傷リスク大", "電池切れ", "オイル過多"], "explicacion": "ブースト時のリーンは重大故障につながります。" },
+      "iny-3": { "texto": "ワイドバンドO₂センサーの利点は？", "opciones": ["14.7:1から離れた領域も正確に計測（セッティング必須）", "ディーゼル専用", "プラグ代替", "配線不要"], "explicacion": "全域の正確なAFR/ラムダ値を読み取れます。" },
+      "iny-4": { "texto": "ECUリマップ（現車合わせ）とは？", "opciones": ["排気量変更", "改造に合わせて燃料・点火・ブーストマップを最適化する", "センサー解除", "距離リセット"], "explicacion": "吸排気やターボ変更時の安全な最適化です。" }
+    }
+  }
+}

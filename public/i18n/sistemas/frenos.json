@@ -1,0 +1,54 @@
+{
+  "piezas": {
+    "pt": {
+      "servofreno": { "nombre": "Servofreio (hidrovácuo)", "funcion": "Multiplica a força aplicada no pedal usando vácuo do motor para deixar a frenagem leve.", "pista": "É o tambor oval azul atrás do cilindro mestre." },
+      "bomba": { "nombre": "Cilindro mestre", "funcion": "Converte a força do pedal em pressão hidráulica no fluido de freio.", "pista": "É o cilindro laranja com reservatório acima." },
+      "latiguillo": { "nombre": "Linhas e flexíveis", "funcion": "Conduzem fluido pressurizado até cada pinça. Malha de aço dilata menos.", "pista": "É a linha verde que liga cilindro mestre à pinça." },
+      "pinza": { "nombre": "Pinça (caliper)", "funcion": "Aloja pistões hidráulicos que empurram as pastilhas contra o disco.", "pista": "É a peça rosa que abraça o lado esquerdo do disco." },
+      "pastillas": { "nombre": "Pastilhas de freio", "funcion": "Material de atrito que pressiona o disco para parar a roda.", "pista": "É o bloco laranja dentro da pinça." },
+      "disco": { "nombre": "Disco ventilado", "funcion": "Gira com a roda e dissipa calor pelos canais internos evitando fadiga.", "pista": "É o grande rotor circular à direita." }
+    },
+    "en": {
+      "servofreno": { "nombre": "Brake booster", "funcion": "Multiplies pedal force using engine vacuum so braking feels effortless.", "pista": "Blue oval drum behind the master cylinder." },
+      "bomba": { "nombre": "Master cylinder", "funcion": "Converts mechanical pedal force into hydraulic brake fluid pressure.", "pista": "Orange cylinder with fluid reservoir on top." },
+      "latiguillo": { "nombre": "Brake lines & hoses", "funcion": "Carry high-pressure fluid to each caliper. Braided steel lines flex less.", "pista": "Green line connecting master cylinder to caliper." },
+      "pinza": { "nombre": "Brake caliper", "funcion": "Houses hydraulic pistons that clamp brake pads onto the rotor.", "pista": "Pink body hugging the left side of the rotor." },
+      "pastillas": { "nombre": "Brake pads", "funcion": "Friction material squeezed against the disc; varies by temperature rating.", "pista": "Orange rectangular pad inside the caliper." },
+      "disco": { "nombre": "Vented rotor (disc)", "funcion": "Spins with the wheel and absorbs heat; internal vanes accelerate cooling.", "pista": "Large circular rotor on the right side." }
+    },
+    "ja": {
+      "servofreno": { "nombre": "ブレーキブースター", "funcion": "負圧を利用しペダル踏力を倍増させ操作を軽くします。", "pista": "マスターシリンダー後ろの青い丸ドラムです。" },
+      "bomba": { "nombre": "マスターシリンダー", "funcion": "踏力をブレーキフルードの油圧に変換します。", "pista": "タンク付きのオレンジ色シリンダーです。" },
+      "latiguillo": { "nombre": "ブレーキライン＆ホース", "funcion": "高圧フルードをキャリパーへ送ります。メッシュは膨張しにくいです。", "pista": "緑色の配管です。" },
+      "pinza": { "nombre": "ブレーキキャリパー", "funcion": "油圧ピストンでパッドをローターに押し付けます。", "pista": "ローター左を挟むピンクの部品です。" },
+      "pastillas": { "nombre": "ブレーキパッド", "funcion": "ローターを挟む摩擦材。街乗り〜競技で温度域が異なります。", "pista": "キャリパー内のオレンジ色の板です。" },
+      "disco": { "nombre": "ベンチレーテッドローター", "funcion": "ホイールと回り摩擦熱を内部フィンで放熱します。", "pista": "右側の大きな円盤です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "frn-1": { "texto": "Qual princípio físico multiplica a força do pedal nas pinças?", "opciones": ["Princípio de Pascal (pressão hidráulica em fluido incompressível)", "Força centrífuga", "Combustão do fluido", "Magnetismo"], "explicacion": "A pressão se transmite igual pelo fluido e se multiplica pela área dos pistões." },
+      "frn-2": { "texto": "O que é 'brake fade' (fadiga de freio)?", "opciones": ["Pastilhas frias", "Perda de eficiência por superaquecimento das pastilhas ou ebulição do fluido", "Luz apagada", "Pneu furado"], "explicacion": "Calor excessivo cristaliza pastilhas ou forma bolhas no fluido." },
+      "frn-3": { "texto": "Por que freios dianteiros são maiores que os traseiros?", "opciones": ["Só estética", "Ao frear o peso vai para frente concentrando a maior carga no eixo dianteiro", "Girar ao contrário", "Atrás não há atrito"], "explicacion": "Cerca de 65–80 % da frenagem ocorre na dianteira." },
+      "frn-4": { "texto": "O que significa fluido DOT 4 frente ao DOT 3?", "opciones": ["Dura para sempre", "Ponto de ebulição mais alto (suporta mais calor), mas continua higroscópico", "Serve como óleo", "Só tambor"], "explicacion": "Deve ser trocado periodicamente pois absorve umidade." },
+      "frn-5": { "texto": "Vantagem real dos flexíveis em malha de aço?", "opciones": ["Freiam o dobro sozinhos", "Expandem menos sob pressão dando pedal mais firme e consistente", "Esfriam disco", "Substituem ABS"], "explicacion": "Menos dilatação = resposta mais direta." },
+      "frn-6": { "texto": "Desvantagem de pastilhas de competição muito agressivas na rua?", "opciones": ["Não cabem", "A frio freiam menos, chiam e soltam muito pó", "Derretem a 30 °C", "Anulam servo"], "explicacion": "Precisam de alta temperatura para atingir atrito ideal." }
+    },
+    "en": {
+      "frn-1": { "texto": "What physical principle turns light pedal push into huge caliper force?", "opciones": ["Pascal’s law (hydraulic pressure in incompressible fluid)", "Centrifugal force", "Fluid combustion", "Magnetism"], "explicacion": "Pressure transmits equally and multiplies across larger caliper piston area." },
+      "frn-2": { "texto": "What is brake fade?", "opciones": ["Cold pads", "Loss of stopping power from overheated pads or boiling fluid", "Dead brake light", "Flat tire"], "explicacion": "Excess heat glazes pads or creates compressible vapor bubbles." },
+      "frn-3": { "texto": "Why are front brakes larger than rear brakes?", "opciones": ["Looks only", "Weight transfers forward under braking, putting 65–80% of load up front", "Wheels spin backwards", "No rear friction"], "explicacion": "Front tires gain vertical load and do most of the stopping." },
+      "frn-4": { "texto": "What distinguishes DOT 4 from DOT 3 brake fluid?", "opciones": ["Never needs changing", "Higher boiling point for more heat resistance, still absorbs moisture", "Engine oil substitute", "Drum brakes only"], "explicacion": "Flush regularly because absorbed water lowers boiling point." },
+      "frn-5": { "texto": "What real benefit do braided stainless brake lines provide?", "opciones": ["Cut stopping distance in half alone", "Expand less under pressure for a firmer, more consistent pedal feel", "Cool rotors", "Replace ABS"], "explicacion": "Less hose flex translates pedal force directly to the calipers." },
+      "frn-6": { "texto": "Main drawback of aggressive track pads on daily street cars?", "opciones": ["Don’t fit", "Weak cold bite, loud squeal and heavy brake dust", "Melt at 30 °C", "Disable booster"], "explicacion": "Race compounds require high working temperatures to grip well." }
+    },
+    "ja": {
+      "frn-1": { "texto": "ペダル踏力が大きな制動力に変わる物理法則は？", "opciones": ["パスカルの原理（油圧）", "遠心力", "フルード燃焼", "磁力"], "explicacion": "非圧縮流体で圧力を伝えピストン面積比で増幅します。" },
+      "frn-2": { "texto": "ブレーキフェードとは？", "opciones": ["パッドが冷たい", "過熱による効き低下やフルード沸騰", "ランプ切れ", "パンク"], "explicacion": "熱で摩擦材が変質したり気泡が生じます。" },
+      "frn-3": { "texto": "前ブレーキが後ろより大きい理由は？", "opciones": ["見た目", "減速時の荷重移動で前輪に65〜80%の負担が掛かるから", "逆回転", "後輪に摩擦なし"], "explicacion": "前輪のグリップが増え制動の主役になります。" },
+      "frn-4": { "texto": "DOT4とDOT3の違いは？", "opciones": ["交換不要", "沸点が高く熱に強い（吸湿性はあり定期交換要）", "エンジンオイル兼用", "ドラム専用"], "explicacion": "水分を吸うため定期的なフルード交換が必要です。" },
+      "frn-5": { "texto": "メッシュブレーキホースの実際の利点は？", "opciones": ["単体で制動距離半減", "膨張が少なくカチッとした一貫したペダルタッチ", "ローター冷却", "ABS代替"], "explicacion": "踏力がダイレクトにキャリパーへ伝わります。" },
+      "frn-6": { "texto": "競技用パッドを街乗りで使う主な欠点は？", "opciones": ["付かない", "低温での効きが弱く鳴き・ダストが多い", "30℃で溶ける", "ブースター無効"], "explicacion": "適正温度域が高いため冷間時は性能が出にくいです。" }
+    }
+  }
+}
