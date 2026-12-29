@@ -53,17 +53,17 @@ const { sistema } = Astro.props;
 <BaseLayout title={sistema.nombre} description={sistema.descripcion}>
   <div class="container section">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a>
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
       <span>/</span>
-      <a href="/taller/">Taller</a>
+      <a href="/taller/" data-i18n="nav.taller">Taller</a>
       <span>/</span>
-      <span>{sistema.nombre}</span>
+      <span data-i18n={`sys.${sistema.id}.name`}>{sistema.nombre}</span>
     </nav>
 
     <div class="page-head">
       <span class="eyebrow">{sistema.subtitulo}</span>
-      <h1>{sistema.nombre}</h1>
-      <p>{sistema.descripcion}</p>
+      <h1 data-i18n={`sys.${sistema.id}.name`}>{sistema.nombre}</h1>
+      <p data-i18n={`sys.${sistema.id}.desc`}>{sistema.descripcion}</p>
     </div>
 
     <div class="block">
@@ -75,7 +75,7 @@ const { sistema } = Astro.props;
     </div>
 
     <div class="sources-box">
-      <h3>Fuentes técnicas</h3>
+      <h3 data-i18n="sources.title">Fuentes técnicas</h3>
       <ul>
         {sistema.fuentes.map((url) => (
           <li><a href={url} target="_blank" rel="noopener noreferrer">{url}</a></li>

@@ -14,15 +14,15 @@ const bankJson = JSON.stringify(preguntas);
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow magenta">Juegos · Suma al Ranking</span>
-      <h1>Sector de Juegos</h1>
-      <p>Poné a prueba tus conocimientos técnicos con el Desafío Diario (1 vez cada 24 hs) y medí tus reflejos en el semáforo de largada.</p>
+      <span class="eyebrow magenta" data-i18n="games.eyebrow">Juegos · Suma al Ranking</span>
+      <h1 data-i18n="games.title">Sector de Juegos</h1>
+      <p data-i18n="games.lead">Poné a prueba tus conocimientos técnicos con el Desafío Diario (1 vez cada 24 hs) y medí tus reflejos en el semáforo de largada.</p>
     </div>
 
     <!-- 1. Daily 24h Challenge -->
     <section class="card daily-card" data-daily-root data-bank={bankJson}>
       <div class="daily-head">
-        <span class="badge badge-amber">Desafío diario · +5 pts al Ranking</span>
+        <span class="badge badge-amber" data-i18n="games.daily.badge">Desafío diario · +5 pts al Ranking</span>
         <span class="mono-dim" data-daily-timer>Disponible ahora</span>
       </div>
       <h2 data-daily-topic>Cargando pregunta del día...</h2>
@@ -30,17 +30,17 @@ const bankJson = JSON.stringify(preguntas);
       <div class="daily-options" data-daily-options></div>
       <div class="daily-feedback" data-daily-feedback hidden aria-live="polite"></div>
       <div class="daily-foot">
-        <a href="/ranking/" class="btn btn-sm">Ver Ranking</a>
+        <a href="/ranking/" class="btn btn-sm" data-i18n="quiz.viewRank">Ver Ranking</a>
       </div>
     </section>
 
     <!-- 2. F1 / Drag Reaction Lights -->
     <section class="card react-card" data-react-root>
       <div class="daily-head">
-        <span class="badge badge-cyan">Reflejos · F1 / Drag</span>
+        <span class="badge badge-cyan" data-i18n="games.react.badge">Reflejos · F1 / Drag</span>
         <span class="mono-dim" data-react-best>Mejor: -- ms</span>
       </div>
-      <h2>Semáforo de largada</h2>
+      <h2 data-i18n="games.react.title">Semáforo de largada</h2>
       <p>Tocá <strong>Iniciar</strong> y esperá a que se apaguen las 5 luces rojas. Apenas se apaguen, tocá el botón (o la barra espaciadora).</p>
 
       <div class="lights-row" aria-label="Luces de largada">
@@ -53,7 +53,7 @@ const bankJson = JSON.stringify(preguntas);
 
       <div class="react-readout" data-react-out>Listo para largar</div>
       <div class="react-actions">
-        <button type="button" class="btn btn-primary react-btn" data-react-btn>Iniciar largada</button>
+        <button type="button" class="btn btn-primary react-btn" data-react-btn data-i18n="games.react.start">Iniciar largada</button>
       </div>
     </section>
   </div>

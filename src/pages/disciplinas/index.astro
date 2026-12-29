@@ -39,8 +39,8 @@ const activas: Disciplina[] = [
     <div class="grid grid-3">
       {activas.map((d) => (
         <a href={`/disciplinas/${d.id}/`} class={`card accent-${d.acento}`}>
-          <span class={`badge badge-${d.acento}`}>{d.sigla} · {d.preguntas.length} preguntas</span>
-          <h3>{d.nombre}</h3>
+          <span class={`badge badge-${d.acento}`}>{d.sigla} · {d.preguntas.length} <span data-i18n="dd.questionsLabel">preguntas</span></span>
+          <h3 data-i18n={`disc.${d.id}.name`}>{d.nombre}</h3>
           <p>{d.resumen}</p>
         </a>
       ))}

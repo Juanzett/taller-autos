@@ -39,13 +39,13 @@ const preguntasJson = JSON.stringify(preguntas);
   </div>
 
   <div class="quiz-result" data-quiz-result hidden>
-    <span class="badge badge-lime" data-quiz-result-badge>Completado</span>
+    <span class="badge badge-lime" data-quiz-result-badge data-i18n="quiz.doneBadge">Completado</span>
     <h3 data-quiz-result-title></h3>
     <p data-quiz-result-text></p>
     <div class="result-actions">
-      <button type="button" class="btn btn-primary" data-quiz-retry>Volver a intentar</button>
-      <button type="button" class="btn" data-quiz-share>Compartir puntaje</button>
-      <a href="/ranking/" class="btn">Ver ranking</a>
+      <button type="button" class="btn btn-primary" data-quiz-retry data-i18n="quiz.retry">Volver a intentar</button>
+      <button type="button" class="btn" data-quiz-share data-i18n="quiz.share">Compartir puntaje</button>
+      <a href="/ranking/" class="btn" data-i18n="quiz.viewRank">Ver ranking</a>
     </div>
   </div>
 </section>

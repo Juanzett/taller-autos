@@ -13,9 +13,9 @@ const piezasJson = JSON.stringify(sistema.piezas);
   <div class="dd-toolbar">
     <div class="dd-progress">
       <span class="badge badge-cyan" data-dd-counter>0 / {sistema.piezas.length} piezas</span>
-      <span class="dd-hint-mode">Arrastrá o tocá pieza → tocá destino</span>
+      <span class="dd-hint-mode" data-i18n="dd.hintMode">Arrastrá o tocá pieza → tocá destino</span>
     </div>
-    <button type="button" class="btn btn-sm" data-dd-reset>Reiniciar</button>
+    <button type="button" class="btn btn-sm" data-dd-reset data-i18n="dd.reset">Reiniciar</button>
   </div>
 
   <div class="dd-layout">
@@ -51,15 +51,15 @@ const piezasJson = JSON.stringify(sistema.piezas);
       </div>
 
       <div class="dd-feedback" data-dd-feedback aria-live="polite">
-        <span class="dd-feedback-label">Estado</span>
-        <p data-dd-message>Elegí una pieza y colocala en el número correcto del esquema.</p>
+        <span class="dd-feedback-label" data-i18n="dd.status">Estado</span>
+        <p data-dd-message data-i18n="dd.initialMsg">Elegí una pieza y colocala en el número correcto del esquema.</p>
       </div>
 
       <div class="dd-complete" data-dd-complete hidden>
-        <span class="badge badge-lime">¡Sistema armado!</span>
+        <span class="badge badge-lime" data-i18n="dd.doneBadge">¡Sistema armado!</span>
         <h3>Completaste las {sistema.piezas.length} piezas</h3>
-        <p>Ahora bajá al quiz para fijar lo que aprendiste.</p>
-        <a href="#quiz" class="btn btn-primary btn-sm">Ir al quiz</a>
+        <p data-i18n="dd.doneText">Ahora bajá al quiz para fijar lo que aprendiste.</p>
+        <a href="#quiz" class="btn btn-primary btn-sm" data-i18n="dd.goQuiz">Ir al quiz</a>
       </div>
     </div>
   </div>
