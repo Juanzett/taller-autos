@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "multiple": { "nombre": "Coletor de escape (header)", "funcion": "Une os gases dos cilindros aproveitando pulsos (ex. 4-2-1 ou 4-1).", "pista": "Tubos laranjas à esquerda." },
+      "sonda-escape": { "nombre": "Sonda lambda (O₂)", "funcion": "Mede oxigênio nos gases para corrigir a mistura em tempo real.", "pista": "Sensor verde vertical 'O₂'." },
+      "catalizador": { "nombre": "Catalisador", "funcion": "Converte CO, HC e NOx em gases menos nocivos.", "pista": "Corpo rosa 'CAT'." },
+      "resonador": { "nombre": "Ressonador", "funcion": "Cancela frequências incômodas e zumbidos ('drone').", "pista": "Tambor azul 'RESO'." },
+      "silenciador": { "nombre": "Abafador traseiro", "funcion": "Reduz decibéis com câmaras e lã acústica.", "pista": "Bloco cinza grande antes da ponteira." },
+      "cola": { "nombre": "Ponteira de escape", "funcion": "Expulsa os gases para fora e longe da cabine.", "pista": "Saída final à direita." }
+    },
+    "en": {
+      "multiple": { "nombre": "Exhaust manifold (header)", "funcion": "Collects cylinder gases and uses pulse tuning (4-2-1 or 4-1) for scavenging.", "pista": "Orange pipes on the far left." },
+      "sonda-escape": { "nombre": "Oxygen (O₂) sensor", "funcion": "Reads exhaust oxygen ahead of the cat to adjust fuel trim.", "pista": "Green vertical sensor labeled 'O₂'." },
+      "catalizador": { "nombre": "Catalytic converter", "funcion": "Converts harmful CO, HC and NOx into less toxic gases using precious metals.", "pista": "Pink canister labeled 'CAT'." },
+      "resonador": { "nombre": "Resonator", "funcion": "Cancels harsh frequencies and cabin drone without heavy restriction.", "pista": "Blue drum labeled 'RESO'." },
+      "silenciador": { "nombre": "Rear muffler", "funcion": "Lowers overall decibels via baffles and acoustic packing.", "pista": "Large grey box before the tip." },
+      "cola": { "nombre": "Exhaust tip", "funcion": "Vents cooled gases safely behind the vehicle.", "pista": "Final exit tip on the far right." }
+    },
+    "ja": {
+      "multiple": { "nombre": "エキマニ（ヘッダー）", "funcion": "各気筒の排気を集め脈動効果（4-2-1/4-1）を利用。", "pista": "左側のオレンジ分岐管です。" },
+      "sonda-escape": { "nombre": "O₂センサー", "funcion": "排ガス中の酸素濃度を測り空燃比を補正。", "pista": "緑の縦センサーO₂です。" },
+      "catalizador": { "nombre": "触媒（キャタライザー）", "funcion": "CO・HC・NOxを化学反応で無害化します。", "pista": "ピンクのCATです。" },
+      "resonador": { "nombre": "レゾネーター", "funcion": "こもり音（ドローン）や特定周波数を低減。", "pista": "青いRESOです。" },
+      "silenciador": { "nombre": "リアマフラー（サイレンサー）", "funcion": "内部構造と消音材で全体の音量を下げます。", "pista": "右側の灰色の箱です。" },
+      "cola": { "nombre": "テールパイプ（出口）", "funcion": "冷えた排気を車外後方へ排出します。", "pista": "右端の出口です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "esc-1": { "texto": "Diferença principal entre ressonador e abafador traseiro?", "opciones": ["Freia rodas", "Ressonador corta zumbidos específicos; abafador reduz o volume geral", "São iguais ao CAT", "Injeta combustível"], "explicacion": "Muitos escapes esportivos mantêm ressonador para evitar drone." },
+      "esc-2": { "texto": "Quais gases um catalisador de três vias converte?", "opciones": ["Só vapor", "CO, HC e NOx", "Oxigênio puro", "Óleo"], "explicacion": "Funciona melhor perto de Lambda 1.00." },
+      "esc-3": { "texto": "Em 4 cil. aspirado, diferença típica entre 4-2-1 e 4-1?", "opciones": ["Só som", "Mais torque em médias (4-2-1) vs pico em altas RPM (4-1)", "Menos cilindros", "Sem sonda"], "explicacion": "O comprimento sintoniza os pulsos." },
+      "esc-4": { "texto": "Por que escape 'cat-back' gera menos Check Engine que remover o CAT?", "opciones": ["Não altera a leitura da sonda pós-catalisador", "Desliga bateria", "Sobe octanagem", "Muda compressão"], "explicacion": "A sonda traseira monitora a eficiência do catalisador." }
+    },
+    "en": {
+      "esc-1": { "texto": "Main difference between a resonator and a rear muffler?", "opciones": ["Brakes wheels", "Resonator targets harsh frequencies/drone; muffler cuts overall volume", "Same as cat", "Injects fuel"], "explicacion": "Sport exhausts often keep a resonator for clean highway tone." },
+      "esc-2": { "texto": "Which pollutants does a 3-way catalytic converter reduce?", "opciones": ["Water vapor only", "CO, HC and NOx", "Pure oxygen", "Mineral oil"], "explicacion": "Needs stoichiometry (Lambda ~1.00) to work best." },
+      "esc-3": { "texto": "On a 4-cylinder NA engine, 4-2-1 vs 4-1 header typically targets:", "opciones": ["Sound only", "Mid-range torque (4-2-1) vs top-end peak power (4-1)", "Fewer cylinders", "No O₂ sensor"], "explicacion": "Pipe length tunes exhaust pulse scavenging." },
+      "esc-4": { "texto": "Why does a cat-back exhaust rarely trigger Check Engine vs removing the cat?", "opciones": ["Leaves rear O₂ sensor readings behind the cat unchanged", "Disconnects battery", "Raises octane", "Changes compression"], "explicacion": "The downstream O₂ sensor only checks converter efficiency." }
+    },
+    "ja": {
+      "esc-1": { "texto": "レゾネーターとマフラーの違いは？", "opciones": ["制動", "レゾはこもり音など特定周波数低減、マフラーは全体音量低減", "触媒と同じ", "燃料噴射"], "explicacion": "社外マフラーでも快適性のためレゾを残すことが多いです。" },
+      "esc-2": { "texto": "三元触媒が浄化する3物質は？", "opciones": ["水蒸気のみ", "CO・HC・NOx", "純酸素", "オイル"], "explicacion": "理論空燃比付近で効率最大化します。" },
+      "esc-3": { "texto": "4気筒NAの4-2-1と4-1の違いは？", "opciones": ["音だけ", "中速トルク重視(4-2-1) vs 高回転ピーク重視(4-1)", "気筒減", "センサー不要"], "explicacion": "管長で脈動の同調回転域が変わります。" },
+      "esc-4": { "texto": "キャタバック交換が触媒レスより警告灯が点きにくい理由は？", "opciones": ["触媒後のO₂センサー値が変わらないから", "電池切断", "オクタン上昇", "圧縮変更"], "explicacion": "下流センサーは触媒の働きを監視しています。" }
+    }
+  }
+}

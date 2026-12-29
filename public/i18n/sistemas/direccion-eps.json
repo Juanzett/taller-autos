@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "volante": { "nombre": "Volante", "funcion": "Interface direta: envia o ângulo desejado à coluna.", "pista": "Aro azul no topo central." },
+      "sensor-par": { "nombre": "Sensor de torque e ângulo", "funcion": "Mede força e direção no volante para dosar a assistência EPS.", "pista": "Bloco rosa 'SENSOR' na coluna." },
+      "motor-eps": { "nombre": "Motor elétrico de assistência", "funcion": "Suave em manobras e firme na estrada sem consumir potência fixa.", "pista": "Bloco verde 'MOTOR' à direita." },
+      "pinon-cremallera": { "nombre": "Pinhão", "funcion": "Converte o giro do volante em deslocamento lateral.", "pista": "Círculo azul no centro da barra." },
+      "cremallera": { "nombre": "Cremalheira", "funcion": "Barra dentada que desliza para esquerda ou direita.", "pista": "Bloco horizontal laranja abaixo." },
+      "extremos": { "nombre": "Terminais e barras axiais", "funcion": "Ligam cremallera e mangas permitindo ajustar convergência (toe).", "pista": "Barras laterais azuis até as rodas." }
+    },
+    "en": {
+      "volante": { "nombre": "Steering wheel", "funcion": "Direct driver input sending desired steering angle down the column.", "pista": "Blue ring at top center." },
+      "sensor-par": { "nombre": "Torque & angle sensor", "funcion": "Measures driver effort and direction so EPS knows how much assist to give.", "pista": "Pink 'SENSOR' box on the column." },
+      "motor-eps": { "nombre": "Electric assist motor", "funcion": "Light at parking speed, firmer at highway speed with zero parasitic belt drag.", "pista": "Green 'MOTOR' box right of the column." },
+      "pinon-cremallera": { "nombre": "Pinion gear", "funcion": "Turns steering shaft rotation into sideways rack travel.", "pista": "Blue circle centered on the horizontal rack." },
+      "cremallera": { "nombre": "Steering rack", "funcion": "Toothed bar sliding left/right to turn the front wheels.", "pista": "Orange horizontal housing near the bottom." },
+      "extremos": { "nombre": "Tie rods", "funcion": "Connect rack to steering knuckles and set front toe alignment.", "pista": "Blue outer rods running to the wheels." }
+    },
+    "ja": {
+      "volante": { "nombre": "ステアリングホイール", "funcion": "操舵角をシャフトへ伝える入力部。", "pista": "中央上部の青い輪です。" },
+      "sensor-par": { "nombre": "トルク＆舵角センサー", "funcion": "操作力と方向を検知してアシスト量を計算。", "pista": "コラムのピンクSENSORです。" },
+      "motor-eps": { "nombre": "アシストモーター", "funcion": "低速は軽く高速は重く、常時ロスがありません。", "pista": "右側の緑MOTORです。" },
+      "pinon-cremallera": { "nombre": "ピニオンギア", "funcion": "回転運動をラックの横スライドに変換。", "pista": "横棒中央の青い円です。" },
+      "cremallera": { "nombre": "ステアリングラック", "funcion": "左右に動いて前輪を切る歯付きバー。", "pista": "下部のオレンジ横箱です。" },
+      "extremos": { "nombre": "タイロッド", "funcion": "ラックとナックルを結びトー調整を行います。", "pista": "左右の青い横棒です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "dir-1": { "texto": "Vantagem energética da EPS frente à hidráulica?", "opciones": ["Sem rodas", "Consome energia só ao esterçar em vez de girar bomba sempre", "Dobra potência", "Sem bateria"], "explicacion": "Também permite assistência variável pela velocidade." },
+      "dir-2": { "texto": "Volante vibrando ou carro puxando em reta indica:", "opciones": ["Falta de água", "Desbalanceamento ou desalinhamento", "Filtro sujo", "Velas gastas"], "explicacion": "Desalinhamento gasta pneus de forma desigual." },
+      "dir-3": { "texto": "Função do sensor de torque na EPS?", "opciones": ["Medir boost", "Detectar força e lado do giro para dosar assistência", "Ativar freio", "Regular marcha lenta"], "explicacion": "Sem ele o motor não sabe quanto ajudar." },
+      "dir-4": { "texto": "O que é convergência (toe-in) dianteira?", "opciones": ["Rodas apontando levemente para dentro vistas de cima", "Inclinação vertical", "Volante solto", "Roda maior"], "explicacion": "Dá mais estabilidade em linha reta." }
+    },
+    "en": {
+      "dir-1": { "texto": "Energy advantage of EPS over hydraulic power steering?", "opciones": ["No wheels", "Draws power only when steering instead of spinning a belt pump constantly", "Doubles HP", "No battery"], "explicacion": "Also enables speed-sensitive steering feel." },
+      "dir-2": { "texto": "Steering wheel shake or pulling straight usually points to:", "opciones": ["Low coolant", "Wheel imbalance or alignment (toe/camber) issue", "Clogged air filter", "Worn plugs"], "explicacion": "Poor alignment rapidly causes uneven tire wear." },
+      "dir-3": { "texto": "What does the EPS torque sensor do?", "opciones": ["Measures boost", "Reads driver force and direction to command assist", "Applies rear brakes", "Sets idle"], "explicacion": "Essential feedback for electric assist." },
+      "dir-4": { "texto": "What is front 'toe-in'?", "opciones": ["Front edges of the tires point slightly inward viewed from above", "Vertical tilt", "Loose wheel", "Mismatched tires"], "explicacion": "Promotes straight-line stability." }
+    },
+    "ja": {
+      "dir-1": { "texto": "油圧比でのEPSの省エネ利点は？", "opciones": ["タイヤ不要", "操舵時だけ電力を消費しベルトポンプの常時ロスがない", "馬力倍増", "電池不要"], "explicacion": "車速感応アシストも容易です。" },
+      "dir-2": { "texto": "ハンドル振れや直進で流れる主な原因は？", "opciones": ["冷却水不足", "ホイールバランス不良またはアライメント狂い", "エアクリ詰まり", "プラグ"], "explicacion": "偏摩耗の原因にもなります。" },
+      "dir-3": { "texto": "EPSトルクセンサーの役割は？", "opciones": ["ブースト測定", "操舵力と方向を読みアシスト量を決定", "ブレーキ", "アイドル"], "explicacion": "自然なアシストに必須です。" },
+      "dir-4": { "texto": "フロントの「トーイン」とは？", "opciones": ["上から見てタイヤ前側がわずかに内側を向く状態", "縦の傾き", "ガタ", "サイズ違い"], "explicacion": "直進安定性を高めます。" }
+    }
+  }
+}

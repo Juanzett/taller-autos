@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "radiador": { "nombre": "Radiador", "funcion": "Trocador de calor dianteiro que resfria o líquido quente com o ar da marcha.", "pista": "Bloco vertical azul com aletas à esquerda." },
+      "electroventilador": { "nombre": "Ventoinha elétrica", "funcion": "Força a passagem de ar pelo radiador com o carro parado ou lento.", "pista": "Ventoinha circular verde atrás do radiador." },
+      "termostato": { "nombre": "Válvula termostática", "funcion": "Fecha a frio para aquecer rápido e abre (~85–95 °C) enviando fluxo ao radiador.", "pista": "Módulo rosa na mangueira superior quente." },
+      "bomba-agua": { "nombre": "Bomba d'água", "funcion": "Impulsiona continuamente o líquido pelo bloco, cabeçote e radiador.", "pista": "Círculo azul na mangueira inferior fria." },
+      "deposito": { "nombre": "Reservatório de expansão", "funcion": "Absorve variação de volume e permite checar o nível a frio.", "pista": "Tanque verde acima à direita." },
+      "manguera-caliente": { "nombre": "Mangueira superior (quente)", "funcion": "Leva o líquido quente do motor até o radiador.", "pista": "Linha horizontal rosa na parte alta." }
+    },
+    "en": {
+      "radiador": { "nombre": "Radiator", "funcion": "Front heat exchanger cooling hot coolant with incoming airflow.", "pista": "Vertical blue core with fins on the left." },
+      "electroventilador": { "nombre": "Cooling fan", "funcion": "Pulls air through the radiator when stopped in traffic or moving slowly.", "pista": "Green circular fan right behind the radiator." },
+      "termostato": { "nombre": "Thermostat", "funcion": "Stays closed cold for quick warm-up and opens (~85–95 °C) to feed the radiator.", "pista": "Pink valve on the upper hot hose." },
+      "bomba-agua": { "nombre": "Water pump", "funcion": "Circulates coolant continuously through block, head and radiator.", "pista": "Blue circle on the lower cold hose." },
+      "deposito": { "nombre": "Expansion tank", "funcion": "Handles fluid volume changes and lets you check level when cold.", "pista": "Green tank at top right." },
+      "manguera-caliente": { "nombre": "Upper (hot) hose", "funcion": "Carries hot coolant from the engine head to the radiator.", "pista": "Pink horizontal hose along the top." }
+    },
+    "ja": {
+      "radiador": { "nombre": "ラジエーター", "funcion": "走行風で熱い冷却水を冷やす熱交換器。", "pista": "左側の青い縦コアです。" },
+      "electroventilador": { "nombre": "電動ファン", "funcion": "渋滞や低速走行時に強制的にラジエーターへ風を送ります。", "pista": "ラジエーター後ろの緑の円です。" },
+      "termostato": { "nombre": "サーモスタット", "funcion": "冷間時は閉じ、85〜95℃付近で開いて冷却水を循環。", "pista": "上部ピンクのバルブです。" },
+      "bomba-agua": { "nombre": "ウォーターポンプ", "funcion": "ブロック・ヘッド・ラジエーターへ冷却水を圧送します。", "pista": "下部パイプ上の青い円です。" },
+      "deposito": { "nombre": "リザーブタンク", "funcion": "膨張分を吸収し冷間時の水量確認に使います。", "pista": "右上の緑のタンクです。" },
+      "manguera-caliente": { "nombre": "アッパーホース（高温）", "funcion": "エンジンから出た熱い冷却水をラジエーターへ運びます。", "pista": "上部のピンクの横配管です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "ref-1": { "texto": "Para que serve a válvula termostática?", "opciones": ["Esfriar o ar-condicionado", "Ajudar o motor a aquecer rápido e regular o fluxo ao radiador", "Medir velocidade", "Filtrar óleo"], "explicacion": "Sem ela o motor trabalha frio demais e gasta mais." },
+      "ref-2": { "texto": "Por que NUNCA abrir o reservatório/radiador com o motor quente?", "opciones": ["Suja o vidro", "Circuito pressurizado pode espirrar líquido fervente causando queimaduras graves", "Descarrega bateria", "Desconfigura ECU"], "explicacion": "A queda brusca de pressão faz a água ferver na hora." },
+      "ref-3": { "texto": "Por que usar água desmineralizada + aditivo em vez de água da torneira?", "opciones": ["Só cor", "Eleva ponto de ebulição, evita congelamento e corrosão/calcário", "Água comum não conduz calor", "Melhora som"], "explicacion": "Minerais criam crostas que entopem o radiador." },
+      "ref-4": { "texto": "Se o carro aquece só parado no trânsito mas normaliza na estrada, o que checar primeiro?", "opciones": ["Pressão dos pneus", "Ventoinha elétrica, fusível/relé ou sensor de temperatura", "Alinhamento traseiro", "Pastilhas"], "explicacion": "Parado depende 100 % da ventoinha." }
+    },
+    "en": {
+      "ref-1": { "texto": "What is the thermostat’s job?", "opciones": ["Cool the A/C", "Help the engine warm up quickly and regulate flow to the radiator", "Measure speed", "Filter oil"], "explicacion": "Removing it makes the engine run too cold and wear faster." },
+      "ref-2": { "texto": "Why must you NEVER open a radiator cap on a hot engine?", "opciones": ["Dirties windshield", "Pressurized hot coolant can boil over instantly causing severe burns", "Drains battery", "Resets ECU"], "explicacion": "Dropping pressure lets superheated coolant flash into steam." },
+      "ref-3": { "texto": "Why use distilled water + coolant instead of tap water?", "opciones": ["Color only", "Raises boiling point, stops freezing and prevents rust/scale deposits", "Tap water doesn’t transfer heat", "Better sound"], "explicacion": "Minerals clog radiator passages and corrode alloy parts." },
+      "ref-4": { "texto": "If a car overheats only in slow traffic but cools fine on the highway, check first:", "opciones": ["Tire pressure", "Electric cooling fan, fuse/relay or fan switch", "Rear alignment", "Brake pads"], "explicacion": "At highway speed airflow cools the radiator; stopped requires the fan." }
+    },
+    "ja": {
+      "ref-1": { "texto": "サーモスタットの役割は？", "opciones": ["エアコン冷却", "暖気を早めラジエーターへの流量を調整する", "車速測定", "オイル濾過"], "explicacion": "外すとオーバークールになり燃費や摩耗が悪化します。" },
+      "ref-2": { "texto": "高温時にキャップを絶対に開けてはいけない理由は？", "opciones": ["ガラスが汚れる", "加圧された高温液が噴出し重度の火傷の危険がある", "電池切れ", "ECU初期化"], "explicacion": "減圧で一気に沸騰し蒸気と熱湯が飛び出ます。" },
+      "ref-3": { "texto": "水道水ではなくLLC（冷却水）＋精製水を使う理由は？", "opciones": ["色だけ", "沸点上昇・凍結防止・防錆/スケール防止", "水道水は熱を伝えない", "音改善"], "explicacion": "ミネラル分が詰まりや腐食の原因になります。" },
+      "ref-4": { "texto": "渋滞時だけ水温上昇し高速では下がる場合、まず確認するのは？", "opciones": ["空気圧", "電動ファン・リレー/ヒューズ・水温センサー", "アライメント", "パッド"], "explicacion": "停車中は電動ファン頼みになります。" }
+    }
+  }
+}

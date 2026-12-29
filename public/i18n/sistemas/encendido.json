@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "bateria": { "nombre": "Bateria 12V", "funcion": "Fornece energia para partida e estabiliza o sistema elétrico.", "pista": "Bloco verde '12V BAT' à esquerda." },
+      "alternador": { "nombre": "Alternador", "funcion": "Gera ~13.8–14.5 V em marcha alimentando o carro e recarregando a bateria.", "pista": "Círculo azul 'ALT' abaixo à esquerda." },
+      "ckp": { "nombre": "Sensor CKP (rotação)", "funcion": "Lê RPM e posição exata do virabrequim para sincronizar injeção e faísca.", "pista": "Módulo cinza 'SENSOR CKP' abaixo à direita." },
+      "ecu-ign": { "nombre": "ECU (mapa de ponto)", "funcion": "Define o avanço de ignição conforme RPM e carga.", "pista": "Bloco laranja 'ECU' central." },
+      "bobina": { "nombre": "Bobina de ignição (COP)", "funcion": "Eleva 12V para dezenas de milhares de volts gerando a centelha.", "pista": "Bloco vertical rosa 'BOBINA'." },
+      "bujia-ign": { "nombre": "Vela de ignição", "funcion": "Cria o arco elétrico que inicia a combustão.", "pista": "Cilindro azul com faísca amarela sob a bobina." }
+    },
+    "en": {
+      "bateria": { "nombre": "12V battery", "funcion": "Powers the starter motor and stabilizes electrical voltage when engine is off.", "pista": "Green '12V BAT' block on the left." },
+      "alternador": { "nombre": "Alternator", "funcion": "Outputs ~13.8–14.5 V running to power electronics and recharge the battery.", "pista": "Blue 'ALT' circle bottom left." },
+      "ckp": { "nombre": "CKP (crank position) sensor", "funcion": "Reads RPM and crankshaft angle so ECU times fuel and spark.", "pista": "Grey 'SENSOR CKP' box bottom right." },
+      "ecu-ign": { "nombre": "ECU (ignition map)", "funcion": "Sets ignition timing advance before TDC based on RPM and load.", "pista": "Orange 'ECU' module in the center." },
+      "bobina": { "nombre": "Ignition coil (COP)", "funcion": "Steps 12V up to tens of thousands of volts to jump the plug gap.", "pista": "Pink vertical 'BOBINA' block top right." },
+      "bujia-ign": { "nombre": "Spark plug", "funcion": "Produces the arc that ignites the compressed air-fuel charge.", "pista": "Blue plug with yellow spark beneath the coil." }
+    },
+    "ja": {
+      "bateria": { "nombre": "12Vバッテリー", "funcion": "セル起動電力供給と停止時の電圧維持。", "pista": "左側の緑12V BATです。" },
+      "alternador": { "nombre": "オルタネーター", "funcion": "走行中に13.8〜14.5Vを発電して充電します。", "pista": "左下の青いALTです。" },
+      "ckp": { "nombre": "クランク角センサー (CKP)", "funcion": "回転数とクランク位置を検出し点火・噴射を同期。", "pista": "右下の灰色CKPです。" },
+      "ecu-ign": { "nombre": "ECU（点火マップ）", "funcion": "回転・負荷から最適な点火進角を決定。", "pista": "中央オレンジのECUです。" },
+      "bobina": { "nombre": "イグニッションコイル (COP)", "funcion": "12Vを数万Vへ昇圧します。", "pista": "右上のピンクBOBINAです。" },
+      "bujia-ign": { "nombre": "スパークプラグ", "funcion": "高圧の火花を飛ばし混合気に点火。", "pista": "コイル下の青筒＋黄色火花です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "enc-1": { "texto": "Tensão típica da bateria com motor ligado e alternador bom?", "opciones": ["9.5 V", "12.0 V", "13.8 – 14.5 V", "24.0 V"], "explicacion": "Desligada fica em ~12.6 V; ligada deve passar de 13.8 V." },
+      "enc-2": { "texto": "Para que serve o 'avanço de ignição'?", "opciones": ["Ligar farol alto antes", "Disparar faísca antes do PMS para o pico de pressão ocorrer na descida do pistão", "Carregar bateria", "Baixar pressão óleo"], "explicacion": "A combustão leva milissegundos para se propagar." },
+      "enc-3": { "texto": "Se o sensor CKP falha, o que costuma acontecer?", "opciones": ["Ganha potência", "Motor gira mas não pega (sem sincronismo de faísca/injeção)", "Só para rádio", "Acende ABS"], "explicacion": "É a referência mestre da ECU." },
+      "enc-4": { "texto": "Por que motores turbo usam vela mais 'fria'?", "opciones": ["Dissipa calor mais rápido evitando pré-ignição/detonação", "Congela mistura", "Gasta menos bateria", "Dura 50 anos"], "explicacion": "Evita ponto quente na câmara." }
+    },
+    "en": {
+      "enc-1": { "texto": "Typical battery voltage with engine running and healthy alternator?", "opciones": ["9.5 V", "12.0 V", "13.8 – 14.5 V", "24.0 V"], "explicacion": "Engine off is ~12.6 V; running should charge above 13.8 V." },
+      "enc-2": { "texto": "What is ignition timing advance for?", "opciones": ["Early high beams", "Fire spark before TDC so peak pressure hits just after the piston starts down", "Faster charging", "Lower oil pressure"], "explicacion": "Flame propagation takes milliseconds." },
+      "enc-3": { "texto": "What usually happens if the CKP sensor fails?", "opciones": ["More power", "Cranks but won’t start (no spark/fuel timing sync)", "Radio dies", "ABS triggers"], "explicacion": "ECU loses its master crankshaft position reference." },
+      "enc-4": { "texto": "Why do tuned/turbo engines run colder heat-range spark plugs?", "opciones": ["Sheds tip heat faster to prevent pre-ignition / knock", "Freezes mixture", "Saves battery", "Lasts 50 years"], "explicacion": "Prevents glowing hot spots under high boost." }
+    },
+    "ja": {
+      "enc-1": { "texto": "エンジン始動中で正常充電時のバッテリー電圧目安は？", "opciones": ["9.5 V", "12.0 V", "13.8 – 14.5 V", "24.0 V"], "explicacion": "停止時約12.6V、始動時は13.8V以上が目安です。" },
+      "enc-2": { "texto": "「点火進角」を行う理由は？", "opciones": ["ハイビーム早点灯", "燃焼時間を考慮し上死点前に点火して下降直後に最大圧力を得るため", "充電高速化", "油圧低下"], "explicacion": "火炎伝播には数ミリ秒かかります。" },
+      "enc-3": { "texto": "CKPセンサー故障時の典型症状は？", "opciones": ["パワーアップ", "セルは回るが点火/噴射同期できず始動不可", "ラジオ停止", "ABS作動"], "explicacion": "ECUの基準信号が失われます。" },
+      "enc-4": { "texto": "ターボ車に「熱価の高い（冷え型）」プラグを使う理由は？", "opciones": ["熱を素早く逃がしてプレイグニッション/ノッキングを防ぐ", "混合気冷却", "節電", "50年寿命"], "explicacion": "過給時の異常高温による自着火を防ぎます。" }
+    }
+  }
+}

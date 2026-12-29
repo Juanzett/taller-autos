@@ -1,0 +1,48 @@
+{
+  "piezas": {
+    "pt": {
+      "puerto-carga": { "nombre": "Porta de carregamento", "funcion": "Permite recarga doméstica (AC) ou rápida (DC).", "pista": "Acima à esquerda, marcado 'CARGA'." },
+      "obc": { "nombre": "Carregador de bordo (OBC)", "funcion": "Converte AC da tomada em DC para carregar a bateria.", "pista": "Módulo cinza ao lado da porta de carga." },
+      "bateria-hv": { "nombre": "Bateria HV + BMS", "funcion": "Armazena energia nas células; o BMS protege temperatura e voltagem.", "pista": "Grande bloco verde horizontal abaixo." },
+      "inversor": { "nombre": "Inversor (DC → AC)", "funcion": "Transforma DC em AC trifásica controlando torque e regeneração.", "pista": "Módulo rosa acima à direita." },
+      "motor-ev": { "nombre": "Motor elétrico", "funcion": "Eficiência >90 % e torque instantâneo desde 0 RPM.", "pista": "Círculo laranja à direita." },
+      "reductora": { "nombre": "Redutora de 1 marcha", "funcion": "Relação fixa única graças à ampla curva de torque elétrico.", "pista": "Bloco azul logo abaixo do motor." }
+    },
+    "en": {
+      "puerto-carga": { "nombre": "Charging port", "funcion": "Accepts home AC or fast DC charging connectors.", "pista": "Top left labeled 'CARGA'." },
+      "obc": { "nombre": "Onboard charger (OBC)", "funcion": "Converts household AC power into DC to charge the battery pack.", "pista": "Grey module next to the charge port." },
+      "bateria-hv": { "nombre": "HV battery + BMS", "funcion": "Stores energy in lithium cells; BMS monitors temps, voltage and cell health.", "pista": "Large green horizontal pack along the bottom." },
+      "inversor": { "nombre": "Inverter (DC → AC)", "funcion": "Converts DC into variable 3-phase AC to control motor speed and regen.", "pista": "Pink module at top right before the motor." },
+      "motor-ev": { "nombre": "Electric motor", "funcion": "Delivers >90% efficiency and instant torque from 0 RPM; regenerates on lift.", "pista": "Large orange circle on the right." },
+      "reductora": { "nombre": "Single-speed reducer", "funcion": "One fixed gear ratio suffices across the wide electric torque band.", "pista": "Blue block right underneath the motor." }
+    },
+    "ja": {
+      "puerto-carga": { "nombre": "充電ポート", "funcion": "普通充電(AC)・急速充電(DC)を接続します。", "pista": "左上のCARGAです。" },
+      "obc": { "nombre": "車載充電器 (OBC)", "funcion": "家庭のACをDCに変換してバッテリーへ送ります。", "pista": "充電口横の灰色モジュールです。" },
+      "bateria-hv": { "nombre": "高電圧バッテリー + BMS", "funcion": "電力を蓄えBMSが温度・電圧・セルバランスを管理。", "pista": "下部の大きな緑ブロックです。" },
+      "inversor": { "nombre": "インバーター (DC→AC)", "funcion": "直流を三相交流へ変換しトルク・回生を制御。", "pista": "右上のピンクモジュールです。" },
+      "motor-ev": { "nombre": "駆動用モーター", "funcion": "0rpmから最大トルクを発揮。減速時は発電機になります。", "pista": "右側のオレンジの円です。" },
+      "reductora": { "nombre": "1速減速機", "funcion": "広いトルクバンドにより多段変速が不要です。", "pista": "モーター直下の青い箱です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "ev-1": { "texto": "Qual a função do inversor em um EV?", "opciones": ["Esfriar pneus", "Converter DC da bateria em AC para controlar o motor", "Trocar marchas", "Carregar gasolina"], "explicacion": "Controla frequência/corrente e a regeneração." },
+      "ev-2": { "texto": "Por que EVs geralmente não usam câmbio de 6 marchas?", "opciones": ["Não passam de 80 km/h", "Torque máximo desde 0 RPM em faixa muito ampla", "Têm dois motores a combustão", "Bateria gira rodas"], "explicacion": "Uma única relação fixa cobre toda a faixa." },
+      "ev-3": { "texto": "O que faz a frenagem regenerativa?", "opciones": ["Trava as 4 rodas", "Usa o motor como gerador para frear e recarregar a bateria", "Desliga volante", "Desativa BMS"], "explicacion": "Poupa pastilhas e recupera energia cinética." },
+      "ev-4": { "texto": "O que o BMS controla?", "opciones": ["Calibragem", "Temperatura, voltagem, balanceamento e segurança térmica da bateria", "Direção", "Faróis"], "explicacion": "Protege a vida útil do pack de alta tensão." }
+    },
+    "en": {
+      "ev-1": { "texto": "What does an EV inverter do?", "opciones": ["Cools tires", "Converts battery DC into AC to drive the electric motor", "Shifts gears", "Pumps gas"], "explicacion": "Controls torque delivery and regenerative braking." },
+      "ev-2": { "texto": "Why don’t most EVs need a 6-speed gearbox?", "opciones": ["Can’t exceed 80 km/h", "Full torque from 0 RPM across a broad usable speed range", "Two gas engines", "Battery spins wheels directly"], "explicacion": "A single-speed reduction gear handles all speeds." },
+      "ev-3": { "texto": "What happens during regenerative braking?", "opciones": ["Locks all 4 wheels", "Motor acts as generator, slowing the car and recharging the battery", "Cuts steering", "Disables BMS"], "explicacion": "Recovers kinetic energy and reduces pad wear." },
+      "ev-4": { "texto": "What does the BMS monitor?", "opciones": ["Tire pressure", "Cell temperature, voltage, balancing and safe charge/discharge limits", "Steering angle", "Headlights"], "explicacion": "Essential for lithium pack safety and longevity." }
+    },
+    "ja": {
+      "ev-1": { "texto": "EVインバーターの役割は？", "opciones": ["タイヤ冷却", "バッテリーDCをACに変換してモーター駆動・回生制御", "変速", "給油"], "explicacion": "トルクと回生ブレーキを精密制御します。" },
+      "ev-2": { "texto": "EVの多くに6速MTが不要な理由は？", "opciones": ["80km/h上限", "0rpmから最大トルクが出て広範囲で使えるから", "エンジン2基", "電池直結"], "explicacion": "1速の減速機で全域をカバーできます。" },
+      "ev-3": { "texto": "回生ブレーキ中は何が起きる？", "opciones": ["4輪ロック", "モーターが発電機になり減速しながら充電する", "ステア切断", "BMS停止"], "explicacion": "ブレーキパッドの摩耗も減ります。" },
+      "ev-4": { "texto": "BMSが監視・制御するものは？", "opciones": ["空気圧", "セル温度・電圧・バランス・安全な充放電制限", "舵角", "ライト"], "explicacion": "電池の安全性と寿命を守ります。" }
+    }
+  }
+}

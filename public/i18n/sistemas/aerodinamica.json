@@ -1,0 +1,45 @@
+{
+  "piezas": {
+    "pt": {
+      "splitter": { "nombre": "Splitter / asa dianteira", "funcion": "Divide o ar criando baixa pressão por baixo para empurrar a dianteira ao solo.", "pista": "Está na ponta dianteira à esquerda." },
+      "ponton": { "nombre": "Sidepods / entradas de ar", "funcion": "Guiam o ar aos radiadores e organizam o fluxo lateral até a traseira.", "pista": "Entrada lateral azul no meio do chassi." },
+      "piso-venturi": { "nombre": "Assoalho plano / Venturi", "funcion": "Acelera o ar sob o carro gerando sucção (efeito solo).", "pista": "Faixa verde sob o carro entre os eixos." },
+      "difusor": { "nombre": "Difusor traseiro", "funcion": "Expande suavemente o ar saindo do assoalho aumentando downforce com pouco drag.", "pista": "Rampa laranja na traseira baixa." },
+      "aleron-trasero": { "nombre": "Asa traseira", "funcion": "Asa invertida que empurra o eixo traseiro contra o asfalto.", "pista": "Asa rosa inclinada acima na traseira." }
+    },
+    "en": {
+      "splitter": { "nombre": "Front splitter / wing", "funcion": "Splits airflow creating higher pressure above and lower below to plant the front end.", "pista": "Low at the nose on the far left." },
+      "ponton": { "nombre": "Sidepods / air intakes", "funcion": "Feed radiators and clean up airflow headed toward the rear wing.", "pista": "Blue side inlet in the middle of the chassis." },
+      "piso-venturi": { "nombre": "Flat floor / Venturi tunnels", "funcion": "Accelerates underbody air to create low-pressure suction (ground effect).", "pista": "Green band underneath between the wheels." },
+      "difusor": { "nombre": "Rear diffuser", "funcion": "Smoothly expands exiting underbody air to boost suction with low drag.", "pista": "Orange ramp at the rear underbody." },
+      "aleron-trasero": { "nombre": "Rear wing", "funcion": "Inverted airfoil pushing the rear tires down for high-speed stability.", "pista": "Pink tilted wing high on the tail." }
+    },
+    "ja": {
+      "splitter": { "nombre": "スプリッター / フロントウイング", "funcion": "空気を分け車体前方を路面に押し付けます。", "pista": "左端の車体先端下部です。" },
+      "ponton": { "nombre": "サイドポッド / 吸気口", "funcion": "ラジエーターへ空気を導き後方へ整えます。", "pista": "車体中央の青い吸気口です。" },
+      "piso-venturi": { "nombre": "フラットフロア / ベンチュリー", "funcion": "床下気流を加速させ低圧で吸い付けます（グラウンドエフェクト）。", "pista": "ホイール間の緑色床下です。" },
+      "difusor": { "nombre": "リアディフューザー", "funcion": "床下気流を緩やかに膨張させ低ドラッグでダウンフォースを増加。", "pista": "後部下側のオレンジ傾斜です。" },
+      "aleron-trasero": { "nombre": "リアウイング", "funcion": "逆翼形状で後輪に強力な荷重を与えます。", "pista": "後端上部のピンクの翼です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "aer-1": { "texto": "Vantagem do efeito solo frente a uma asa gigante?", "opciones": ["Funciona parado", "Muito downforce em curva com menos arrasto (drag) na reta", "Esquenta freio", "Só em ré"], "explicacion": "É aerodinamicamente bem mais eficiente." },
+      "aer-2": { "texto": "O que é 'drag' na aerodinâmica?", "opciones": ["Força para baixo", "Resistência do ar ao avanço que limita velocidade final", "Tipo de pneu", "Ângulo de esterço"], "explicacion": "Todo acerto equilibra downforce e drag." },
+      "aer-3": { "texto": "Função do difusor traseiro?", "opciones": ["Aquecer escape", "Expandir suavemente o ar do assoalho aumentando a sucção", "Frear traseira", "Abaixar suspensão"], "explicacion": "Reduz turbulência e acelera o fluxo sob o carro." },
+      "aer-4": { "texto": "O que faz o DRS aberto na F1?", "opciones": ["Dobra downforce", "Reduz o ângulo da asa superior diminuindo drag para ganhar velocidade na reta", "Desliga elétrico", "Ativa freios"], "explicacion": "Facilita ultrapassagens nas zonas permitidas." }
+    },
+    "en": {
+      "aer-1": { "texto": "Advantage of ground effect vs a huge rear wing?", "opciones": ["Works stationary", "High cornering downforce with far less straight-line drag", "Heats brakes", "Reverse only"], "explicacion": "Much more aerodynamically efficient." },
+      "aer-2": { "texto": "What is aerodynamic drag?", "opciones": ["Downward force", "Air resistance opposing forward motion, capping top speed", "Tire compound", "Steering angle"], "explicacion": "Every setup balances downforce vs drag." },
+      "aer-3": { "texto": "What does a rear diffuser do?", "opciones": ["Heats exhaust", "Smoothly expands underbody air to boost suction with minimal turbulence", "Brakes rear wheels", "Lowers ride height"], "explicacion": "Stabilizes exiting flow under the floor." },
+      "aer-4": { "texto": "What happens when F1 DRS opens?", "opciones": ["Doubles downforce", "Flattens the top rear-wing flap to drop drag and boost straight-line speed", "Turns off hybrid", "Applies brakes"], "explicacion": "Helps overtaking on designated straights." }
+    },
+    "ja": {
+      "aer-1": { "texto": "巨大ウイングと比べたグラウンドエフェクトの利点は？", "opciones": ["停車中も効く", "直線ドラッグを抑えつつ大きなダウンフォースを得られる", "ブレーキ加熱", "バック専用"], "explicacion": "空力効率が非常に高いのが特長です。" },
+      "aer-2": { "texto": "「ドラッグ」とは？", "opciones": ["下向きの力", "進行方向を妨げ最高速を抑える空気抵抗", "タイヤ種", "舵角"], "explicacion": "ダウンフォースとのバランスが鍵です。" },
+      "aer-3": { "texto": "リアディフューザーの役割は？", "opciones": ["排気加熱", "床下気流を滑らかに戻し吸い付き効果を高める", "後輪制動", "車高ダウン"], "explicacion": "乱流を抑えてフロア効率を引き上げます。" },
+      "aer-4": { "texto": "F1のDRSを開くと何が起きる？", "opciones": ["ダウンフォース倍増", "フラップ角を下げてドラッグを減らし直線速度を伸ばす", "電動オフ", "ブレーキ作動"], "explicacion": "オーバーテイクをしやすくする機構です。" }
+    }
+  }
+}
