@@ -1,0 +1,117 @@
+{
+  "id": "escape",
+  "nombre": "Sistema de escape",
+  "subtitulo": "Sistema interactivo · Flujo y emisiones",
+  "descripcion": "Desde la salida de la tapa de cilindros hasta la cola: conocé qué hace cada componente del escape y cómo influye en rendimiento, sonido y emisiones.",
+  "svg": "/svg/escape.svg",
+  "piezas": [
+    {
+      "id": "multiple",
+      "nombre": "Múltiple de escape (header)",
+      "funcion": "Recolecta los gases de cada cilindro y los une en un tubo principal. Un buen diseño (ej. 4-2-1 o 4-1) aprovecha los pulsos para mejorar el barrido.",
+      "pista": "Son los caños naranjas que salen a la izquierda desde el motor.",
+      "x": 12,
+      "y": 46
+    },
+    {
+      "id": "sonda-escape",
+      "nombre": "Sonda lambda (O₂)",
+      "funcion": "Mide el oxígeno en los gases antes del catalizador para que la ECU corrija la mezcla aire-combustible en tiempo real.",
+      "pista": "Es el sensor verde vertical marcado como 'O₂'.",
+      "x": 25.5,
+      "y": 38
+    },
+    {
+      "id": "catalizador",
+      "nombre": "Catalizador",
+      "funcion": "Mediante metales preciosos y alta temperatura, convierte gases nocivos (CO, HC y NOx) en compuestos menos dañinos.",
+      "pista": "Es el cuerpo rosa marcado como 'CAT'.",
+      "x": 40,
+      "y": 46
+    },
+    {
+      "id": "resonador",
+      "nombre": "Resonador",
+      "funcion": "Cancela frecuencias agudas y zumbidos molestos ('drone') sin restringir demasiado el flujo de gases.",
+      "pista": "Es el tambor azul marcado como 'RESO'.",
+      "x": 61,
+      "y": 46
+    },
+    {
+      "id": "silenciador",
+      "nombre": "Silenciador trasero",
+      "funcion": "Reduce el nivel de decibeles mediante cámaras y fibra acústica para cumplir normas de ruido y confort.",
+      "pista": "Es el bloque gris grande antes de la salida final.",
+      "x": 81,
+      "y": 46
+    },
+    {
+      "id": "cola",
+      "nombre": "Cola / salida de escape",
+      "funcion": "Expulsa los gases enfriados fuera del auto y lejos de la cabina.",
+      "pista": "Es la punta final a la derecha del esquema.",
+      "x": 92.5,
+      "y": 46
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "esc-1",
+      "texto": "¿Qué diferencia principal hay entre un resonador y un silenciador trasero?",
+      "opciones": [
+        "El resonador frena las ruedas",
+        "El resonador atenúa frecuencias específicas (como el zumbido/drone) mientras el silenciador reduce el volumen general",
+        "Ambos son idénticos al catalizador",
+        "El silenciador inyecta combustible"
+      ],
+      "correcta": 1,
+      "explicacion": "Muchos sistemas deportivos quitan o reducen el silenciador pero dejan un resonador para mantener un sonido limpio sin zumbidos en ruta.",
+      "dificultad": 1
+    },
+    {
+      "id": "esc-2",
+      "texto": "¿Qué gases contaminantes transforma principalmente un catalizador de tres vías?",
+      "opciones": [
+        "Solo vapor de agua",
+        "Monóxido de carbono (CO), hidrocarburos no quemados (HC) y óxidos de nitrógeno (NOx)",
+        "Oxígeno puro",
+        "Aceite mineral"
+      ],
+      "correcta": 1,
+      "explicacion": "Por eso necesita que el motor trabaje cerca de la mezcla estequiométrica (Lambda 1.00) para funcionar eficientemente.",
+      "dificultad": 2
+    },
+    {
+      "id": "esc-3",
+      "texto": "En un motor atmosférico de 4 cilindros, ¿qué suele buscar un múltiple '4-2-1' frente a un '4-1'?",
+      "opciones": [
+        "Más ruido únicamente",
+        "Mejor entrega de torque en medio régimen (4-2-1) vs máxima potencia en altas RPM (4-1)",
+        "Menos cilindros",
+        "Eliminar la sonda lambda"
+      ],
+      "correcta": 1,
+      "explicacion": "La longitud y forma en que se unen los caños cambia la frecuencia de sintonía de los pulsos de escape.",
+      "dificultad": 3
+    },
+    {
+      "id": "esc-4",
+      "texto": "¿Por qué en un auto con escape 'cat-back' libre suele encenderse menos el testigo Check Engine que al sacar el catalizador?",
+      "opciones": [
+        "Porque el cat-back no altera la lectura de la sonda lambda posterior al catalizador",
+        "Porque desconecta la batería",
+        "Porque aumenta el octanaje",
+        "Porque cambia la compresión"
+      ],
+      "correcta": 0,
+      "explicacion": "La segunda sonda lambda verifica que el catalizador siga funcionando; detrás de él (cat-back) solo cambia sonido y flujo final.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Exhaust_system",
+    "https://en.wikipedia.org/wiki/Catalytic_converter",
+    "https://en.wikipedia.org/wiki/Exhaust_manifold"
+  ],
+  "verificado": true
+}

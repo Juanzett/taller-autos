@@ -38,7 +38,7 @@ const navGroups: NavGroup[] = [
     key: 'nav.taller',
     match: (p) => p.startsWith('/taller') || p.startsWith('/basicos'),
     items: [
-      { href: '/taller/', label: 'Ver los 11 sistemas', key: 'dd.taller.all' },
+      { href: '/taller/', label: 'Ver los 13 sistemas', key: 'dd.taller.all' },
       { href: '/taller/motor-4t/', label: 'Motor 4 tiempos' },
       { href: '/taller/rotativo/', label: 'Rotativo Wankel' },
       { href: '/taller/turbo/', label: 'Sistema turbo' },
@@ -48,9 +48,12 @@ const navGroups: NavGroup[] = [
       { href: '/taller/suspension/', label: 'Suspensión coilover' },
       { href: '/taller/inyeccion/', label: 'Inyección EFI' },
       { href: '/taller/hibrido-f1/', label: 'Híbrido F1' },
+      { href: '/taller/electrico-ev/', label: 'Motor eléctrico (EV)' },
+      { href: '/taller/escape/', label: 'Sistema de escape' },
       { href: '/taller/refrigeracion/', label: 'Refrigeración' },
       { href: '/taller/aerodinamica/', label: 'Aerodinámica' },
       { href: '/basicos/', label: 'Básicos de mantenimiento', key: 'dd.taller.basicos' },
+      { href: '/herramientas/', label: 'Herramientas clave', key: 'nav.herramientas' },
     ],
   },
   {
@@ -172,6 +175,7 @@ const navGroups: NavGroup[] = [
           <span data-i18n="footer.tagline">{sitio.nombre} · Plataforma gratuita para aprender automovilismo.</span>
           <span style="display:flex; flex-wrap:wrap; gap:14px;">
             <a href="/basicos/" style="color:var(--lime);" data-i18n="nav.basicos">Básicos</a>
+            <a href="/herramientas/" style="color:var(--cyan);" data-i18n="nav.herramientas">Herramientas</a>
             <a href="/guias/" data-i18n="nav.guias">Guías</a>
             <a href="/juegos/" style="color:var(--amber);">Juegos</a>
             <a href="/comunidad/" style="color:var(--cyan);" data-i18n="nav.comunidad">Comunidad</a>

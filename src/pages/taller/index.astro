@@ -11,6 +11,8 @@ import rotativo from '../../data/sistemas/rotativo.json';
 import hibridoF1 from '../../data/sistemas/hibrido-f1.json';
 import refrigeracion from '../../data/sistemas/refrigeracion.json';
 import aerodinamica from '../../data/sistemas/aerodinamica.json';
+import electricoEv from '../../data/sistemas/electrico-ev.json';
+import escape from '../../data/sistemas/escape.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 const sistemas: SistemaMecanico[] = [
@@ -25,11 +27,13 @@ const sistemas: SistemaMecanico[] = [
   hibridoF1 as SistemaMecanico,
   refrigeracion as SistemaMecanico,
   aerodinamica as SistemaMecanico,
+  electricoEv as SistemaMecanico,
+  escape as SistemaMecanico,
 ];
 
 const proximos = [
-  { nombre: 'Motor eléctrico / EV', desc: 'Inversor, motor síncrono, batería, regeneración y gestión térmica.' },
-  { nombre: 'Sistema de escape', desc: 'Múltiple, catalizador, resonador, silenciador y flujo de gases.' },
+  { nombre: 'Dirección asistida / EPS', desc: 'Cremallera, piñón, columna, sensor de par y asistencia eléctrica.' },
+  { nombre: 'Sistema de encendido', desc: 'Batería, alternador, bobinas COP, módulo y bujías.' },
 ];
 ---
 

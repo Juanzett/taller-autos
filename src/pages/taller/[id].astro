@@ -13,6 +13,8 @@ import rotativo from '../../data/sistemas/rotativo.json';
 import hibridoF1 from '../../data/sistemas/hibrido-f1.json';
 import refrigeracion from '../../data/sistemas/refrigeracion.json';
 import aerodinamica from '../../data/sistemas/aerodinamica.json';
+import electricoEv from '../../data/sistemas/electrico-ev.json';
+import escape from '../../data/sistemas/escape.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 export function getStaticPaths() {
@@ -28,6 +30,8 @@ export function getStaticPaths() {
     hibridoF1 as SistemaMecanico,
     refrigeracion as SistemaMecanico,
     aerodinamica as SistemaMecanico,
+    electricoEv as SistemaMecanico,
+    escape as SistemaMecanico,
   ];
   return sistemas.map((sistema) => ({
     params: { id: sistema.id },

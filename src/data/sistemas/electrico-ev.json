@@ -1,0 +1,117 @@
+{
+  "id": "electrico-ev",
+  "nombre": "Motor eléctrico (EV)",
+  "subtitulo": "Sistema interactivo · Movilidad eléctrica",
+  "descripcion": "Identificá las piezas clave de un auto 100% eléctrico: batería de alta tensión, inversor, cargador a bordo, motor y reductora.",
+  "svg": "/svg/electrico-ev.svg",
+  "piezas": [
+    {
+      "id": "puerto-carga",
+      "nombre": "Puerto de carga",
+      "funcion": "Permite conectar el vehículo a un cargador doméstico (AC) o a un cargador rápido (DC) para recargar la batería.",
+      "pista": "Está arriba a la izquierda, marcado como 'CARGA'.",
+      "x": 13,
+      "y": 24
+    },
+    {
+      "id": "obc",
+      "nombre": "Cargador a bordo (OBC)",
+      "funcion": "Convierte la corriente alterna (AC) del enchufe hogareño en corriente continua (DC) para almacenarla en la batería.",
+      "pista": "Es el módulo gris junto al puerto de carga.",
+      "x": 35,
+      "y": 24
+    },
+    {
+      "id": "bateria-hv",
+      "nombre": "Batería de alta tensión + BMS",
+      "funcion": "Almacena la energía en celdas de litio. El BMS (Battery Management System) monitorea temperatura, voltaje y salud de cada módulo.",
+      "pista": "Es el gran bloque verde horizontal ubicado abajo.",
+      "x": 40.5,
+      "y": 70
+    },
+    {
+      "id": "inversor",
+      "nombre": "Inversor (DC → AC)",
+      "funcion": "Transforma la corriente continua de la batería en corriente alterna trifásica variable para controlar velocidad y torque del motor. También invierte el proceso al regenerar.",
+      "pista": "Es el módulo rosa arriba a la derecha antes del motor.",
+      "x": 64.5,
+      "y": 25.5
+    },
+    {
+      "id": "motor-ev",
+      "nombre": "Motor eléctrico",
+      "funcion": "Convierte energía eléctrica en movimiento con altísima eficiencia (>90 %) y entrega torque máximo desde 0 RPM. Al soltar el acelerador actúa como generador.",
+      "pista": "Es el círculo grande naranja a la derecha.",
+      "x": 83,
+      "y": 53
+    },
+    {
+      "id": "reductora",
+      "nombre": "Reductora de 1 marcha",
+      "funcion": "Como el motor eléctrico entrega torque útil en todo su rango de RPM, casi siempre usa una única relación fija en vez de una caja de 6 cambios.",
+      "pista": "Es el bloque azul justo debajo del motor eléctrico.",
+      "x": 83,
+      "y": 72
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "ev-1",
+      "texto": "¿Qué función cumple el inversor en un auto eléctrico?",
+      "opciones": [
+        "Enfriar los neumáticos",
+        "Convertir la corriente continua (DC) de la batería en corriente alterna (AC) para controlar el motor",
+        "Cambiar de marcha automáticamente",
+        "Cargar la nafta auxiliar"
+      ],
+      "correcta": 1,
+      "explicacion": "El inversor regula frecuencia y corriente para dosificar el torque instantáneo del motor y gestionar el frenado regenerativo.",
+      "dificultad": 1
+    },
+    {
+      "id": "ev-2",
+      "texto": "¿Por qué la mayoría de los autos eléctricos no necesitan una caja de cambios manual de 6 marchas?",
+      "opciones": [
+        "Porque no pueden superar los 80 km/h",
+        "Porque el motor eléctrico entrega torque máximo desde 0 RPM y mantiene una curva amplia y usable",
+        "Porque tienen dos motores de combustión",
+        "Porque la batería gira directamente las ruedas"
+      ],
+      "correcta": 1,
+      "explicacion": "Con una sola relación de reducción cubren desde arranque hasta velocidad máxima con gran suavidad y eficiencia.",
+      "dificultad": 1
+    },
+    {
+      "id": "ev-3",
+      "texto": "¿Qué hace el frenado regenerativo cuando soltás el acelerador?",
+      "opciones": [
+        "Bloquea las cuatro ruedas con el ABS",
+        "Hace que el motor funcione como generador, frenando el auto y devolviendo energía eléctrica a la batería",
+        "Desconecta el volante",
+        "Desactiva el BMS"
+      ],
+      "correcta": 1,
+      "explicacion": "Recupera parte de la energía cinética y reduce significativamente el desgaste de pastillas y discos.",
+      "dificultad": 2
+    },
+    {
+      "id": "ev-4",
+      "texto": "¿Qué controla principalmente el BMS (Battery Management System)?",
+      "opciones": [
+        "La presión de las cubiertas",
+        "Temperatura, voltaje, balance de celdas y límites seguros de carga/descarga de la batería",
+        "El ángulo de dirección",
+        "La alineación de las ópticas"
+      ],
+      "correcta": 1,
+      "explicacion": "El BMS protege la vida útil y la seguridad térmica del pack de baterías de alta tensión.",
+      "dificultad": 2
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Electric_vehicle_battery",
+    "https://en.wikipedia.org/wiki/Traction_inverter",
+    "https://en.wikipedia.org/wiki/Regenerative_braking"
+  ],
+  "verificado": true
+}

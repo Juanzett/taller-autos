@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const kits = [
+  {
+    id: 'baul',
+    badge: 'Kit 1 · Día a día en el baúl',
+    acento: 'lime',
+    titulo: 'Kit de emergencia obligatorio y útil',
+    desc: 'Liviano, barato y te salva en el 90 % de los imprevistos en ciudad o ruta.',
+    items: [
+      { id: 'balizas', nombre: 'Triángulos / balizas reflectivas + chaleco', uso: 'Señalizar el auto antes de bajarte en banquina.' },
+      { id: 'crique-llave', nombre: 'Crique (gato) + llave de rueda reforzada', uso: 'La llave original suele ser corta; una en cruz o telescópica facilita mucho.' },
+      { id: 'cables-puente', nombre: 'Cables de puente (buen calibre)', uso: 'Para pasar corriente si se descarga la batería.' },
+      { id: 'inflador-medidor', nombre: 'Compresor 12V + medidor de presión', uso: 'Controlar PSI en frío o inflar para llegar a la gomería.' },
+      { id: 'linterna', nombre: 'Linterna LED (ideal vincha / imán)', uso: 'Trabajar de noche con las manos libres.' },
+      { id: 'guantes-trap', nombre: 'Guantes de trabajo + paño / precintos / cinta', uso: 'Fijar un plástico suelto o revisar sin quemarte ni ensuciarte.' },
+      { id: 'fusibles', nombre: 'Caja de fusibles de repuesto + pinza', uso: 'Un fusible de $1 puede dejarte sin electro, luces o limpiaparabrisas.' },
+    ],
+  },
+  {
+    id: 'casa',
+    badge: 'Kit 2 · Taller en casa',
+    acento: 'cyan',
+    titulo: 'Herramientas básicas para mecánica DIY',
+    desc: 'Con este set resolvés cambio de aceite, filtros, pastillas, bujías, luces y mantenimiento general.',
+    items: [
+      { id: 'tubos', nombre: 'Juego de tubos (dados) métricos 8–19 mm + criquet', uso: 'Base absoluta de cualquier trabajo automotriz.' },
+      { id: 'llaves-comb', nombre: 'Llaves combinadas (boca/estrías) 8–19 mm', uso: 'Para tuercas donde no entra el tubo.' },
+      { id: 'destornilladores', nombre: 'Destornilladores planos, Phillips y puntas Torx/Allen', uso: 'Clips, tapas plásticas, interiores y sensores.' },
+      { id: 'pinzas', nombre: 'Pinza universal, de punta y alicate', uso: 'Abrazaderas, seguros y cableado básico.' },
+      { id: 'caballetes', nombre: 'Crique hidráulico + par de caballetes (torres)', uso: 'SEGURIDAD: nunca trabajes debajo del auto sostenido solo por el gato.' },
+      { id: 'torquimetro', nombre: 'Torquímetro (llave dinamométrica)', uso: 'Evita barrer roscas de cárter o dejar flojas las ruedas.' },
+      { id: 'embudo-batea', nombre: 'Batea de drenaje + embudo + saca filtro', uso: 'Hacer cambios de aceite limpios y sin derrames.' },
+    ],
+  },
+  {
+    id: 'avanzado',
+    badge: 'Kit 3 · Diagnóstico y proyecto',
+    acento: 'amber',
+    titulo: 'Herramientas para ir un paso más allá',
+    desc: 'Si ya hacés trabajos de suspensión, frenos, inyección o preparación.',
+    items: [
+      { id: 'obd2', nombre: 'Escáner OBD2 (Bluetooth o con pantalla)', uso: 'Leer y borrar códigos Check Engine y ver datos en vivo.' },
+      { id: 'multimetro', nombre: 'Multímetro digital', uso: 'Medir batería, alternador, fusibles y sensores.' },
+      { id: 'impacto', nombre: 'Llave de impacto (inalámbrica o neumática)', uso: 'Acelera desarme de ruedas, suspensión y subchasis.' },
+      { id: 'compresimetro', nombre: 'Compresímetro + galga de espesores', uso: 'Evaluar salud interna de cilindros, aros y bujías.' },
+      { id: 'purgador', nombre: 'Purgador de frenos (vacío o presión)', uso: 'Cambiar líquido DOT 4 solo y sin burbujas.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Herramientas clave" description="Cómo armar tu kit de herramientas para el baúl, taller en casa y diagnóstico.">
+  <div class="container section tools-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/" data-i18n="nav.inicio">Inicio</a>
+      <span>/</span>
+      <span data-i18n="nav.herramientas">Herramientas</span>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow" data-i18n="tools.eyebrow">Equipamiento práctico</span>
+      <h1 data-i18n="tools.title">Herramientas clave y armado de kit</h1>
+      <p data-i18n="tools.lead">
+        Qué conviene llevar en el auto todos los días y qué comprar primero para tu taller en casa.
+        Marcá las que ya tenés: tu checklist se guarda en el navegador.
+      </p>
+      <div class="progress-row">
+        <span class="badge badge-cyan" data-tools-progress>0 / 19 marcadas</span>
+        <button type="button" class="btn btn-sm" data-tools-reset>Limpiar lista</button>
+      </div>
+    </div>
+
+    <div class="kits-stack">
+      {kits.map((kit) => (
+        <section class={`card accent-${kit.acento}`}>
+          <span class={`badge badge-${kit.acento}`}>{kit.badge}</span>
+          <h2>{kit.titulo}</h2>
+          <p>{kit.desc}</p>
+          <ul class="check-list">
+            {kit.items.map((item) => (
+              <li>
+                <label class="check-row">
+                  <input type="checkbox" data-tool-id={item.id} />
+                  <div>
+                    <strong>{item.nombre}</strong>
+                    <span>{item.uso}</span>
+                  </div>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="card safety-note">
+      <span class="badge badge-magenta">Regla de oro</span>
+      <h3>Comprá calidad en lo que sostiene tu vida</h3>
+      <p>
+        En <strong>caballetes, crique y torquímetro</strong> nunca escatimes. Para herramientas de uso ocasional
+        un set económico decente alcanza perfecto y te permite ir mejorándolo con el tiempo.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tools-wrap {
+    max-width: 960px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+    max-width: 72ch;
+  }
+
+  .progress-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .kits-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .check-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #0d111a;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .check-row:hover {
+    border-color: rgba(0, 240, 255, 0.35);
+  }
+
+  .check-row input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--lime);
+    flex-shrink: 0;
+  }
+
+  .check-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .check-row strong {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .check-row span {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+
+  .safety-note {
+    border-color: rgba(255, 46, 99, 0.38);
+  }
+</style>
+
+<script>
+  const KEY = 'tgl_tools_checklist';
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-tool-id]'));
+  const progressEl = document.querySelector<HTMLElement>('[data-tools-progress]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-tools-reset]');
+
+  const load = (): Record<string, boolean> => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) || '{}');
+    } catch {
+      return {};
+    }
+  };
+
+  const state = load();
+
+  const updateCount = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    if (progressEl) progressEl.textContent = `${done} / ${boxes.length} marcadas`;
+  };
+
+  boxes.forEach((b) => {
+    const id = b.dataset.toolId!;
+    b.checked = Boolean(state[id]);
+    b.addEventListener('change', () => {
+      state[id] = b.checked;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      updateCount();
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    boxes.forEach((b) => {
+      b.checked = false;
+      state[b.dataset.toolId!] = false;
+    });
+    localStorage.setItem(KEY, JSON.stringify(state));
+    updateCount();
+  });
+
+  updateCount();
+</script>
