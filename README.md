@@ -1,86 +1,47 @@
-# Taller — Aprendé de autos jugando
+# Turbo Garage Lab — Aprendé de autos jugando
 
-> Web app gratuita, en español y *mobile-first* con estética street / drift para aprender mecánica, disciplinas del automovilismo, técnicas de manejo y conceptos clave **armando piezas y respondiendo quizzes**.
+> Plataforma web gratuita, *mobile-first* y estética street / drift para aprender mecánica, disciplinas del automovilismo, mantenimiento básico, técnicas de manejo y conceptos clave **armando piezas, jugando y respondiendo quizzes**.
 
 🔗 **Demo en vivo:** [https://turbo-garage-lab.web.app](https://turbo-garage-lab.web.app)
 
 ![Live](https://img.shields.io/badge/Demo-Online-39FF88?style=flat-square)
 ![Astro](https://img.shields.io/badge/Astro-5-FF5D01?style=flat-square&logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Deploy](https://img.shields.io/badge/Deploy-Firebase%20Hosting-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Status](https://img.shields.io/badge/Estado-Fase%202%20completa-39FF88?style=flat-square)
+![Firebase](https://img.shields.io/badge/Firebase-Hosting%20%2B%20Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![i18n](https://img.shields.io/badge/Idiomas-ES%20%7C%20PT%20%7C%20EN%20%7C%20JA-00F0FF?style=flat-square)
 
 ---
 
-## ¿Qué incluye hoy?
+## ¿Qué incluye?
 
-- **Taller interactivo (`/taller`)** — *drag & drop* con Pointer Events + tap-to-place + quizzes con fuentes:
-  - **Motor de 4 tiempos** (`/taller/motor-4t`): 8 piezas + 8 preguntas.
-  - **Sistema turbo** (`/taller/turbo`): 7 piezas (compresor, CHRA, turbina, múltiple, BOV, wastegate, intercooler) + 6 preguntas.
-  - **Diferencial** (`/taller/diferencial`): 6 piezas (piñón, corona, satélites, planetarios, caja, palieres) + 6 preguntas.
-  - **Caja manual y embrague** (`/taller/caja-manual`): 6 piezas (embrague, eje primario, engranajes, sincronizador, horquilla/selectora, eje secundario) + 6 preguntas.
-  - **Sistema de frenos** (`/taller/frenos`): 6 piezas (servofreno, bomba, latiguillos, pinza, pastillas, disco ventilado) + 6 preguntas.
-- **Disciplinas (`/disciplinas`)** — 6 categorías activas con setup del auto y quizzes:
-  - **Drift**, **Fórmula 1**, **Rally / WRC**, **Resistencia / WEC**, **Picadas / Drag** y **Track Day / Turismo**.
-- **Guías de manejo y armado (`/guias`)**
-  - **Cómo hacer drift y qué necesita el auto**.
-  - **Cómo manejar un auto manual sin frustrarte**.
-  - **Punta-tacón y rev-matching explicados fácil**.
-  - **Cómo armar un motor paso a paso**.
-- **Carreras (`/carreras`)**: calendario y último resultado de **Fórmula 1** (vía Jolpica con GitHub Action diaria en el build) + referencias de **WEC** y **WRC**.
-- **Mapa de marcas (`/marcas`)**: mapa mundial SVG con `d3-geo` + `world-atlas` y lista de países como alternativa accesible.
-- **Conceptos y comparativas (`/conceptos`)**
-  - **Óxido nitroso (N₂O) vs aire comprimido / inducción forzada**.
-  - **Tipos de turbo** (single, twin-scroll, bi-turbo, VGT/VTG y supercharger).
-  - **Atmosférico (NA) vs Turbo vs Supercharger**.
-  - **RWD vs FWD vs AWD**.
-
----
-
-## Stack y arquitectura
-
-- **Framework:** [Astro](https://astro.build/) (sitio 100% estático, sin base de datos ni login).
-- **Lenguaje:** TypeScript en modo estricto.
-- **Estilos:** CSS puro con variables de diseño (tema grafito oscuro + acentos neón cian, magenta y ámbar), *mobile-first*.
-- **Interacción:** Pointer Events nativos (sin librerías pesadas de drag & drop).
-- **Contenido extensible:**
-  - `src/data/sistemas/<id>.json` + `public/svg/<id>.svg` → nuevos sistemas mecánicos interactivos.
-  - `src/data/disciplinas/<id>.json` → nuevas disciplinas y sus quizzes.
-  - `src/content/guias/*.md` → guías de manejo y armado.
-  - `src/content/conceptos/*.md` → comparativas técnicas y preguntas frecuentes.
+- **Taller interactivo (`/taller` — 15 sistemas):** *drag & drop* con Pointer Events + alternativa *tap-to-place* + quizzes aleatorios con fuentes:
+  - Motor 4 tiempos, Rotativo Wankel, Motor eléctrico (EV), Sistema híbrido F1, Turbo, Diferencial, Caja manual y embrague, Frenos, Suspensión coilover, Dirección asistida (EPS), Inyección electrónica (EFI), Sistema de encendido y carga, Sistema de escape, Refrigeración y Aerodinámica / efecto suelo.
+- **Disciplinas (`/disciplinas` — 8 categorías):** Drift, Fórmula 1, Rally/WRC, Resistencia/WEC, Picadas/Drag, Track Day, Turismo Carretera (TC) y Stock Car Brasil.
+- **Básicos de mantenimiento (`/basicos`):** cambio de aceite y filtro, cambio de luces, verificaciones en 5 min, rueda pinchada, puente de batería, escobillas, lectura de neumáticos/DOT, testigos del tablero y recalentamiento.
+- **Herramientas clave (`/herramientas`):** 3 kits (baúl, taller en casa, diagnóstico) con checklist interactivo guardado en `localStorage`.
+- **Guías (`/guias`) y Conceptos (`/conceptos`):** cómo hacer drift, manejo manual, punta-tacón/rev-matching, cómo armar un motor, N₂O vs aire comprimido, tipos de turbo, NA vs Turbo vs Supercharger y RWD vs FWD vs AWD.
+- **Carreras (`/carreras`):** calendario y resultados de **Fórmula 1** (vía Jolpica con GitHub Action diaria `.github/workflows/update-f1.yml`), **WEC**, **WRC**, **ACTC (TC)**, **TN**, **TC2000** y **Stock Car Brasil**.
+- **Mapa mundial de marcas (`/marcas`):** SVG interactivo con `d3-geo` + `world-atlas` y lista accesible.
+- **Simuladores y animaciones (`/videos`):** 6 simuladores SVG interactivos en vivo (4T, Wankel, Turbo, Diferencial, Aerodinámica v² y Refrigeración).
+- **Juegos (`/juegos`):** Desafío diario cada 24 hs (+5 pts al Ranking) y Semáforo de largada F1/Drag (reflejos en `ms`).
+- **Herramientas rápidas:** **Calculadoras (`/calculadoras`)** y **Glosario buscable (`/glosario`)**.
+- **Comunidad (`/comunidad`), Ranking (`/ranking`) y Backup (`/backup`):** sincronizados con **Firebase Firestore** (ventana/TTL de 30 días + exportación JSON) y segmentados por idioma (`ES / PT / EN / 日本語`).
+- **Contacto (`/contacto`)** con generación de tickets y envío vía FormSubmit, y **Apoyar (`/apoyar`)** con link de Mercado Pago.
+- **Seguridad y privacidad:** variables de entorno en `.env` (ignorado por Git; plantilla en `.env.example`) y GA4 cargado solo tras consentimiento.
 
 ---
 
 ## Cómo correrlo en local
 
 ```bash
+cp .env.example .env   # completar con tu config pública de Firebase Web
 npm install
 npm run dev
 ```
 
-Para generar el sitio estático de producción:
+Build y deploy:
 
 ```bash
 npm run build
-npm run preview
+npm run deploy
 ```
-
----
-
-## Roadmap
-
-Consultá el detalle completo en [`docs/ROADMAP.md`](./docs/ROADMAP.md):
-
-1. **Fase 1:** Motor 4 tiempos (drag & drop + quiz) + base extensible con Drift, tipos de turbo y N₂O vs aire.
-2. **Fase 2:** Más sistemas mecánicos interactivos (tipos de turbo, caja manual, diferencial/LSD, frenos).
-3. **Fase 3:** Métricas (GA4 con consentimiento), sugerencias (Google Forms) y compartir puntaje.
-4. **Fase 4:** Más disciplinas (F1, Rally/WRC, WEC, Drag) y guías de manejo (punta-tacón, frenado regresivo, armado de motor).
-5. **Fase 5:** Calendarios y resultados de carreras (F1 en build vía Jolpica; WEC/WRC manual JSON) + Mapa de marcas (`d3-geo` + `world-atlas`).
-
----
-
-## Reglas de contenido
-
-- Todo dato técnico debe incluir al menos una fuente verificable.
-- Zonas táctiles de **44 px o más** en móvil y soporte de teclado.
-- Sin datos personales ni trackers antes de que el usuario acepte.

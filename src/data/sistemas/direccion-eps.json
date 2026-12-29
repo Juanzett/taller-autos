@@ -1,0 +1,117 @@
+{
+  "id": "direccion-eps",
+  "nombre": "Dirección asistida (EPS)",
+  "subtitulo": "Sistema interactivo · Dirección y control",
+  "descripcion": "Desde el volante hasta las ruedas delanteras: entendé cómo la cremallera y la asistencia eléctrica hacen preciso y liviano el manejo.",
+  "svg": "/svg/direccion-eps.svg",
+  "piezas": [
+    {
+      "id": "volante",
+      "nombre": "Volante",
+      "funcion": "Interfaz directa con el conductor: transmite el ángulo de giro deseado hacia la columna de dirección.",
+      "pista": "Es el aro azul en la parte superior central.",
+      "x": 50,
+      "y": 19
+    },
+    {
+      "id": "sensor-par",
+      "nombre": "Sensor de par y ángulo",
+      "funcion": "Mide qué tan fuerte y en qué dirección estás girando el volante para que el módulo EPS calcule cuánta asistencia aplicar.",
+      "pista": "Es el bloque rosa 'SENSOR' sobre la columna.",
+      "x": 50,
+      "y": 40
+    },
+    {
+      "id": "motor-eps",
+      "nombre": "Motor eléctrico de asistencia",
+      "funcion": "Aporta fuerza extra al girar (muy suave al estacionar, más firme en ruta) sin consumir potencia constante como una bomba hidráulica.",
+      "pista": "Es el módulo verde 'MOTOR' al costado derecho de la columna.",
+      "x": 65.5,
+      "y": 51.5
+    },
+    {
+      "id": "pinon-cremallera",
+      "nombre": "Piñón",
+      "funcion": "Engranaje circular conectado a la columna que transforma el movimiento rotativo del volante en desplazamiento lateral de la cremallera.",
+      "pista": "Es el círculo azul en el centro de la barra horizontal.",
+      "x": 50,
+      "y": 67
+    },
+    {
+      "id": "cremallera",
+      "nombre": "Cremallera de dirección",
+      "funcion": "Barra dentada encerrada en su carcasa que se desliza a izquierda o derecha al girar el piñón.",
+      "pista": "Es el bloque horizontal naranja en la parte baja central.",
+      "x": 35,
+      "y": 67
+    },
+    {
+      "id": "extremos",
+      "nombre": "Bieletas y extremos de dirección",
+      "funcion": "Unen la cremallera con las manguetas de cada rueda. Son clave para regular la convergencia/divergencia (alineación).",
+      "pista": "Son las barras azules laterales que llegan a las ruedas.",
+      "x": 15,
+      "y": 67
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "dir-1",
+      "texto": "¿Qué ventaja energética ofrece una dirección eléctrica (EPS) frente a una hidráulica tradicional?",
+      "opciones": [
+        "No usa ruedas",
+        "Solo consume energía cuando girás el volante, en lugar de mover una bomba todo el tiempo por correa",
+        "Duplica la potencia del motor",
+        "Funciona sin batería"
+      ],
+      "correcta": 1,
+      "explicacion": "Además permite variar la dureza según la velocidad y asistir en sistemas modernos de mantenimiento de carril.",
+      "dificultad": 1
+    },
+    {
+      "id": "dir-2",
+      "texto": "¿Qué problema típico indican un volante vibrando o el auto tirando hacia un costado en recta?",
+      "opciones": [
+        "Falta de refrigerante",
+        "Desbalanceo de ruedas o desalineación (convergencia/camber fuera de rango)",
+        "Filtro de aire tapado",
+        "Bujías gastadas"
+      ],
+      "correcta": 1,
+      "explicacion": "La desalineación además desgasta rápido y desparejo los bordes de los neumáticos.",
+      "dificultad": 1
+    },
+    {
+      "id": "dir-3",
+      "texto": "¿Qué función cumple el sensor de par en una dirección EPS?",
+      "opciones": [
+        "Medir la presión del turbo",
+        "Detectar cuánta fuerza y hacia dónde aplica el conductor sobre el volante para dosificar la asistencia",
+        "Activar los frenos traseros",
+        "Regular el ralentí del motor"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin esa lectura, el motor eléctrico no sabría ni cuánta fuerza aportar ni hacia qué lado girar.",
+      "dificultad": 2
+    },
+    {
+      "id": "dir-4",
+      "texto": "¿Qué significa 'convergencia' (toe-in) delantera?",
+      "opciones": [
+        "Que las ruedas delanteras apuntan levemente hacia adentro miradas desde arriba",
+        "Que las ruedas están inclinadas verticalmente",
+        "Que el volante está suelto",
+        "Que una rueda es más grande que la otra"
+      ],
+      "correcta": 0,
+      "explicacion": "Un poco de toe-in da estabilidad en recta; un poco de toe-out favorece la agilidad inicial al entrar en curva.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Power_steering",
+    "https://en.wikipedia.org/wiki/Rack_and_pinion",
+    "https://en.wikipedia.org/wiki/Toe_(automotive)"
+  ],
+  "verificado": true
+}

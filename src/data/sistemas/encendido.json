@@ -1,0 +1,112 @@
+{
+  "id": "encendido",
+  "nombre": "Sistema de encendido y carga",
+  "subtitulo": "Sistema interactivo · Electricidad y chispa",
+  "descripcion": "Batería, alternador, sensor CKP, ECU, bobina y bujía: así se genera la electricidad del auto y la chispa precisa en cada cilindro.",
+  "svg": "/svg/encendido.svg",
+  "piezas": [
+    {
+      "id": "bateria",
+      "nombre": "Batería 12V",
+      "funcion": "Entrega la energía inicial para el motor de arranque y estabiliza la tensión del sistema eléctrico cuando el motor está apagado.",
+      "pista": "Es el bloque rectangular verde '12V BAT' a la izquierda.",
+      "x": 19,
+      "y": 39
+    },
+    {
+      "id": "alternador",
+      "nombre": "Alternador",
+      "funcion": "Movido por el motor, genera corriente continua (~13.8–14.5 V) para alimentar todo el auto y recargar la batería en marcha.",
+      "pista": "Es el círculo azul 'ALT' abajo a la izquierda.",
+      "x": 19,
+      "y": 70.5
+    },
+    {
+      "id": "ckp",
+      "nombre": "Sensor CKP (cigüeñal)",
+      "funcion": "Lee las RPM y la posición exacta del cigüeñal para que la ECU sepa cuándo inyectar y cuándo disparar la chispa.",
+      "pista": "Es el módulo gris 'SENSOR CKP' abajo a la derecha.",
+      "x": 72,
+      "y": 76.5
+    },
+    {
+      "id": "ecu-ign",
+      "nombre": "ECU (mapa de avance)",
+      "funcion": "Decide cuántos grados antes del punto muerto superior (avance de encendido) conviene disparar la chispa según RPM y carga.",
+      "pista": "Es el módulo naranja 'ECU' en el centro.",
+      "x": 51,
+      "y": 42
+    },
+    {
+      "id": "bobina",
+      "nombre": "Bobina de encendido (COP)",
+      "funcion": "Transforma los 12V de la batería en decenas de miles de voltios para que la corriente pueda saltar entre los electrodos de la bujía.",
+      "pista": "Es el bloque vertical rosa 'BOBINA' arriba a la derecha.",
+      "x": 79,
+      "y": 34
+    },
+    {
+      "id": "bujia-ign",
+      "nombre": "Bujía",
+      "funcion": "Produce el arco eléctrico (chispa) que inicia la combustión dentro del cilindro.",
+      "pista": "Es el cilindro azul con chispa amarilla debajo de la bobina.",
+      "x": 79,
+      "y": 57
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "enc-1",
+      "texto": "¿Qué voltaje aproximado suele verse con un multímetro en la batería cuando el motor está encendido y el alternador carga bien?",
+      "opciones": ["9.5 V", "12.0 V", "13.8 – 14.5 V", "24.0 V"],
+      "correcta": 2,
+      "explicacion": "Apagada ronda 12.6 V; en marcha el alternador debe superar los 13.8 V para recargar la batería y abastecer el auto.",
+      "dificultad": 1
+    },
+    {
+      "id": "enc-2",
+      "texto": "¿Para qué sirve el 'avance de encendido'?",
+      "opciones": [
+        "Para encender las luces altas antes",
+        "Para disparar la chispa unos grados antes del PMS y que el pico de presión ocurra justo cuando el pistón empieza a bajar",
+        "Para cargar más rápido la batería",
+        "Para bajar la presión de aceite"
+      ],
+      "correcta": 1,
+      "explicacion": "La combustión no es instantánea: lleva milisegundos propagarse, por eso se enciende antes del punto muerto superior.",
+      "dificultad": 2
+    },
+    {
+      "id": "enc-3",
+      "texto": "Si se rompe el sensor CKP (posición de cigüeñal), ¿qué suele pasar?",
+      "opciones": [
+        "El auto gana potencia",
+        "El motor suele girar con el burro pero no arranca (sin chispa ni pulso de inyección sincronizado)",
+        "Solo deja de funcionar la radio",
+        "Se enciende el ABS"
+      ],
+      "correcta": 1,
+      "explicacion": "Es la referencia maestra de la ECU para saber en qué fase está el motor.",
+      "dificultad": 2
+    },
+    {
+      "id": "enc-4",
+      "texto": "¿Por qué en motores muy preparados o turbo suele usarse una bujía 'más fría' (mayor grado térmico)?",
+      "opciones": [
+        "Para disipar calor más rápido desde la punta de la bujía y reducir riesgo de pre-encendido / detonación",
+        "Para congelar la mezcla",
+        "Para gastar menos batería",
+        "Porque dura 50 años"
+      ],
+      "correcta": 0,
+      "explicacion": "Con más presión y calor en cámara, una bujía demasiado caliente puede encender la mezcla antes de que salte la chispa.",
+      "dificultad": 3
+    }
+  ],
+  "fuentes": [
+    "https://en.wikipedia.org/wiki/Ignition_system",
+    "https://en.wikipedia.org/wiki/Alternator_(automotive)",
+    "https://en.wikipedia.org/wiki/Spark_plug"
+  ],
+  "verificado": true
+}

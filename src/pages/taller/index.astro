@@ -13,6 +13,8 @@ import refrigeracion from '../../data/sistemas/refrigeracion.json';
 import aerodinamica from '../../data/sistemas/aerodinamica.json';
 import electricoEv from '../../data/sistemas/electrico-ev.json';
 import escape from '../../data/sistemas/escape.json';
+import direccionEps from '../../data/sistemas/direccion-eps.json';
+import encendido from '../../data/sistemas/encendido.json';
 import type { SistemaMecanico } from '../../lib/tipos';
 
 const sistemas: SistemaMecanico[] = [
@@ -29,12 +31,11 @@ const sistemas: SistemaMecanico[] = [
   aerodinamica as SistemaMecanico,
   electricoEv as SistemaMecanico,
   escape as SistemaMecanico,
+  direccionEps as SistemaMecanico,
+  encendido as SistemaMecanico,
 ];
 
-const proximos = [
-  { nombre: 'Dirección asistida / EPS', desc: 'Cremallera, piñón, columna, sensor de par y asistencia eléctrica.' },
-  { nombre: 'Sistema de encendido', desc: 'Batería, alternador, bobinas COP, módulo y bujías.' },
-];
+const proximos: { nombre: string; desc: string }[] = [];
 ---
 
 <BaseLayout title="Taller interactivo" description="Armá sistemas mecánicos reales: motor de 4 tiempos, turbo y diferencial.">
@@ -65,18 +66,22 @@ const proximos = [
       ))}
     </div>
 
-    <div class="section-head">
-      <h2 data-i18n="taller.next">Próximamente</h2>
-    </div>
-    <div class="grid grid-2">
-      {proximos.map((p) => (
-        <div class="card card-disabled">
-          <span class="badge">Próximamente</span>
-          <h3>{p.nombre}</h3>
-          <p>{p.desc}</p>
+    {proximos.length > 0 && (
+      <>
+        <div class="section-head">
+          <h2 data-i18n="taller.next">Próximamente</h2>
         </div>
-      ))}
-    </div>
+        <div class="grid grid-2">
+          {proximos.map((p) => (
+            <div class="card card-disabled">
+              <span class="badge">Próximamente</span>
+              <h3>{p.nombre}</h3>
+              <p>{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
   </div>
 </BaseLayout>
 
