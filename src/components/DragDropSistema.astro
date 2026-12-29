@@ -9,7 +9,7 @@ const { sistema } = Astro.props;
 const piezasJson = JSON.stringify(sistema.piezas);
 ---
 
-<section class="dd-wrapper" data-dd-root data-piezas={piezasJson}>
+<section class="dd-wrapper" data-dd-root data-sistema-id={sistema.id} data-piezas={piezasJson}>
   <div class="dd-toolbar">
     <div class="dd-progress">
       <span class="badge badge-cyan" data-dd-counter>0 / {sistema.piezas.length} piezas</span>
@@ -291,10 +291,18 @@ const piezasJson = JSON.stringify(sistema.piezas);
 
 <script>
   import type { PiezaSistema } from '../lib/tipos';
+  import { getLang, type Lang } from '../lib/i18n';
+  import { EXTRA_DICT } from '../lib/i18n-extras';
+
+  interface PieceTr { nombre: string; funcion: string; pista: string; }
+  interface SysTrPack { piezas?: Record<string, Record<string, PieceTr>>; }
 
   document.querySelectorAll<HTMLElement>('[data-dd-root]').forEach((root) => {
-    const piezas: PiezaSistema[] = JSON.parse(root.dataset.piezas || '[]');
-    const byId = new Map(piezas.map((p) => [p.id, p]));
+    const basePiezas: PiezaSistema[] = JSON.parse(root.dataset.piezas || '[]');
+    const sistemaId = root.dataset.sistemaId || '';
+    const byId = new Map(basePiezas.map((p) => [p.id, { ...p }]));
+    let trPack: SysTrPack | null = null;
+    let curLang: Lang = getLang();
 
     const counterEl = root.querySelector<HTMLElement>('[data-dd-counter]');
     const feedbackEl = root.querySelector<HTMLElement>('[data-dd-feedback]');
@@ -304,6 +312,51 @@ const piezasJson = JSON.stringify(sistema.piezas);
     const resetBtn = root.querySelector<HTMLButtonElement>('[data-dd-reset]');
     const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.dd-chip'));
     const hotspots = Array.from(root.querySelectorAll<HTMLButtonElement>('.dd-hotspot'));
+
+    const applyLang = (lang: Lang) => {
+      curLang = lang;
+      const d = EXTRA_DICT[lang] || EXTRA_DICT.es;
+      const langPieces = trPack?.piezas?.[lang];
+      basePiezas.forEach((bp) => {
+        const tr = lang !== 'es' && langPieces?.[bp.id] ? langPieces[bp.id] : null;
+        const merged = { ...bp, ...(tr || {}) };
+        byId.set(bp.id, merged);
+        const chip = chips.find((c) => c.dataset.pieceId === bp.id);
+        if (chip) chip.textContent = merged.nombre;
+      });
+      if (counterEl) {
+        counterEl.textContent = `${placed.size} / ${basePiezas.length} ${d['dd.partsLabel'] || 'piezas'}`;
+      }
+      if (!selectedId && placed.size === 0 && msgEl) {
+        msgEl.textContent = d['dd.initialMsg'] || '';
+      }
+    };
+
+    const loadPack = async () => {
+      if (!sistemaId || trPack) return;
+      try {
+        const res = await fetch(`/i18n/sistemas/${sistemaId}.json`);
+        if (res.ok) {
+          trPack = (await res.json()) as SysTrPack;
+          applyLang(curLang);
+        }
+      } catch {
+        // fallback to Spanish base content
+      }
+    };
+
+    window.addEventListener('tgl:lang', (e) => {
+      const next = (e as CustomEvent<Lang>).detail;
+      curLang = next;
+      if (next !== 'es' && !trPack) {
+        loadPack();
+      }
+      applyLang(next);
+    });
+
+    if (curLang !== 'es') {
+      loadPack();
+    }
 
     const placed = new Set<string>();
     let selectedId: string | null = null;
@@ -327,11 +380,12 @@ const piezasJson = JSON.stringify(sistema.piezas);
     };
 
     const updateProgress = () => {
+      const d = EXTRA_DICT[curLang] || EXTRA_DICT.es;
       if (counterEl) {
-        counterEl.textContent = `${placed.size} / ${piezas.length} piezas`;
+        counterEl.textContent = `${placed.size} / ${basePiezas.length} ${d['dd.partsLabel'] || 'piezas'}`;
       }
       if (completeEl) {
-        completeEl.hidden = placed.size !== piezas.length;
+        completeEl.hidden = placed.size !== basePiezas.length;
       }
     };
 

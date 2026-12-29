@@ -71,7 +71,7 @@ const { sistema } = Astro.props;
     </div>
 
     <div class="block">
-      <Quiz titulo={`Quiz · ${sistema.nombre}`} preguntas={sistema.preguntas} />
+      <Quiz titulo={`Quiz · ${sistema.nombre}`} preguntas={sistema.preguntas} i18nPack={`/i18n/sistemas/${sistema.id}.json`} />
     </div>
 
     <div class="sources-box">

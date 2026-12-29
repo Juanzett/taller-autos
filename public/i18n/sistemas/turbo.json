@@ -1,0 +1,57 @@
+{
+  "piezas": {
+    "pt": {
+      "compresor": { "nombre": "Compressor (lado frio)", "funcion": "Aspira ar ambiente e o comprime para enviar mais oxigênio ao motor.", "pista": "É a carcaça azul à esquerda, ligada ao filtro e intercooler." },
+      "eje-chra": { "nombre": "Eixo central (CHRA)", "funcion": "Liga turbina e compressor com mancais lubrificados a óleo. Pode passar de 150.000 RPM.", "pista": "Fica no centro, unindo os dois lados do turbo." },
+      "turbina": { "nombre": "Turbina (lado quente)", "funcion": "Usa a energia dos gases de escape para girar o eixo do turbo.", "pista": "É a carcaça laranja à direita, onde chegam os gases de escape." },
+      "multiple-escape": { "nombre": "Coletor de escape", "funcion": "Reúne os gases quentes dos cilindros e os direciona à turbina.", "pista": "São os dutos laranjas na extrema direita." },
+      "bov": { "nombre": "Válvula de alívio (BOV)", "funcion": "Alivia a pressão acumulada no lado frio ao soltar o acelerador, evitando golpe no compressor.", "pista": "Fica na tubulação fria à esquerda, antes do intercooler." },
+      "wastegate": { "nombre": "Wastegate", "funcion": "Regula a pressão máxima de boost desviando parte dos gases de escape da turbina.", "pista": "Fica logo abaixo da turbina quente à direita." },
+      "intercooler": { "nombre": "Intercooler", "funcion": "Resfria o ar comprimido antes de entrar no motor, aumentando densidade e evitando detonação.", "pista": "É o radiador retangular na parte baixa central." }
+    },
+    "en": {
+      "compresor": { "nombre": "Compressor (cold side)", "funcion": "Draws ambient air and compresses it to feed more oxygen into the engine.", "pista": "Blue housing on the left connected to the intake and intercooler." },
+      "eje-chra": { "nombre": "Center shaft (CHRA)", "funcion": "Links turbine and compressor on oil-lubricated bearings, spinning past 150,000 RPM.", "pista": "Center section joining the cold and hot housings." },
+      "turbina": { "nombre": "Turbine (hot side)", "funcion": "Harvests exhaust gas energy to spin the turbocharger shaft.", "pista": "Orange housing on the right where exhaust gases enter." },
+      "multiple-escape": { "nombre": "Exhaust manifold", "funcion": "Collects hot cylinder exhaust gases and routes them into the turbine.", "pista": "Orange pipes on the far right feeding the turbine." },
+      "bov": { "nombre": "Blow-off valve (BOV)", "funcion": "Releases intake pressure when lifting off throttle to prevent compressor surge.", "pista": "Located on the left cold pipe before the intercooler." },
+      "wastegate": { "nombre": "Wastegate", "funcion": "Controls maximum boost by bypassing exhaust gas around the turbine.", "pista": "Located directly below the hot turbine housing on the right." },
+      "intercooler": { "nombre": "Intercooler", "funcion": "Cools compressed air before entering the engine, increasing density and resisting knock.", "pista": "Rectangular heat exchanger centered at the bottom." }
+    },
+    "ja": {
+      "compresor": { "nombre": "コンプレッサー（吸気側）", "funcion": "外気を圧縮してエンジンにより多くの酸素を送ります。", "pista": "左側（青色）のハウジングです。" },
+      "eje-chra": { "nombre": "センターシャフト (CHRA)", "funcion": "タービンとコンプレッサーをつなぐ軸。15万RPM以上で回転します。", "pista": "左右ハウジングの中央にあります。" },
+      "turbina": { "nombre": "タービン（排気側）", "funcion": "排気ガスのエネルギーでターボ軸を回します。", "pista": "右側（オレンジ色）のハウジングです。" },
+      "multiple-escape": { "nombre": "エキゾーストマニホールド", "funcion": "各シリンダーの排気を集めてタービンへ導きます。", "pista": "右端からタービンに繋がる配管です。" },
+      "bov": { "nombre": "ブローオフバルブ (BOV)", "funcion": "アクセルオフ時に過給圧を逃がしサージングを防ぎます。", "pista": "左側冷間パイプ上にあります。" },
+      "wastegate": { "nombre": "ウエストゲート", "funcion": "排気をバイパスして最大ブースト圧を制御します。", "pista": "右側タービン下にあります。" },
+      "intercooler": { "nombre": "インタークーラー", "funcion": "圧縮で熱くなった空気を冷やし密度を高めます。", "pista": "中央下部の長方形コアです。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "trb-1": { "texto": "Qual energia gira a turbina de um turbocompressor?", "opciones": ["Correia ligada ao virabrequim", "Gases de escape saindo do motor", "Alternador elétrico", "Ar-condicionado"], "explicacion": "O turbo usa energia dos gases de escape. Acionado por correia seria supercharger." },
+      "trb-2": { "texto": "Para que serve o intercooler?", "opciones": ["Aquecer a mistura", "Resfriar o ar comprimido, aumentar sua densidade e evitar detonação", "Silenciar o escape", "Lubrificar o eixo"], "explicacion": "Ar comprimido esquenta; o intercooler reduz a temperatura." },
+      "trb-3": { "texto": "O que a wastegate controla?", "opciones": ["A pressão máxima de boost desviando gases da turbina", "A altura da suspensão", "O corte de giro", "A água do radiador"], "explicacion": "Ao atingir a pressão-alvo, a wastegate abre e desvia parte da exaustão." },
+      "trb-4": { "texto": "Qual é a função real da blow-off valve (BOV)?", "opciones": ["Dar potência extra em reta", "Liberar pressão do lado frio ao soltar o acelerador evitando compressor surge", "Resfriar o coletor", "Subir as RPM máximas"], "explicacion": "Evita o refluxo contra as pás do compressor ao fechar a borboleta." },
+      "trb-5": { "texto": "Qual vantagem um turbo twin-scroll traz sobre um single scroll igual?", "opciones": ["Não usa óleo", "Separa pulsos de escape em dois canais reduzindo interferência e melhorando a resposta", "Dispensa intercooler", "Dispensa wastegate"], "explicacion": "Pulsos separados fazem a turbina carregar mais cedo." },
+      "trb-6": { "texto": "Por que as palhetas de um VGT/VTG fecham em baixas RPM?", "opciones": ["Para desligar o motor", "Para acelerar o pouco gás disponível e reduzir o turbo lag", "Para fechar o filtro", "Para gastar mais"], "explicacion": "Estreitar a passagem aumenta a velocidade do gás em baixa rotação." }
+    },
+    "en": {
+      "trb-1": { "texto": "What energy spins a turbocharger turbine?", "opciones": ["A belt from the crankshaft", "Exhaust gases leaving the engine", "The alternator", "The A/C compressor"], "explicacion": "Turbos run on exhaust energy; belt-driven units are superchargers." },
+      "trb-2": { "texto": "What does an intercooler do?", "opciones": ["Heats intake air", "Cools compressed air to raise density and prevent knock", "Quiets exhaust", "Lubricates the shaft"], "explicacion": "Compressing air raises its temperature; cooling makes it denser." },
+      "trb-3": { "texto": "What does a wastegate control?", "opciones": ["Maximum boost pressure by bypassing exhaust gas", "Ride height", "Rev limiter", "Coolant temp"], "explicacion": "It opens once target boost is reached to stop overspeeding the turbine." },
+      "trb-4": { "texto": "What is the real purpose of a blow-off valve (BOV)?", "opciones": ["More straight-line power", "Vent cold-side pressure on throttle lift to prevent compressor surge", "Cool the manifold", "Raise redline"], "explicacion": "Protects the compressor wheel when the throttle plate snaps shut." },
+      "trb-5": { "texto": "What advantage does a twin-scroll turbo offer over a single-scroll?", "opciones": ["Needs no oil", "Separates exhaust pulses to cut interference and improve spool response", "Needs no intercooler", "Needs no wastegate"], "explicacion": "Cleanly timed pulses spin the turbine up quicker." },
+      "trb-6": { "texto": "Why do VGT/VTG vanes close at low RPM?", "opciones": ["To shut off the engine", "To speed up limited exhaust flow and reduce turbo lag", "To block intake air", "To burn more fuel"], "explicacion": "Narrower nozzles accelerate low-RPM gas onto the turbine wheel." }
+    },
+    "ja": {
+      "trb-1": { "texto": "ターボのタービンを回すエネルギーは？", "opciones": ["クランクベルト", "排気ガス", "オルタネーター", "エアコン"], "explicacion": "排気エネルギーを使うのがターボ、ベルト駆動はスーパーチャージャーです。" },
+      "trb-2": { "texto": "インタークーラーの役割は？", "opciones": ["吸気を温める", "圧縮空気を冷やして密度を高めノッキングを防ぐ", "消音", "軸潤滑"], "explicacion": "圧縮で高温になった空気を冷却します。" },
+      "trb-3": { "texto": "ウエストゲートが制御するものは？", "opciones": ["排気を逃がして最大ブースト圧を制御", "車高", "レブリミット", "水温"], "explicacion": "設定圧を超えないよう排気をバイパスします。" },
+      "trb-4": { "texto": "ブローオフバルブ(BOV)本来の目的は？", "opciones": ["パワーアップ", "スロットルオフ時の逆流圧を逃がしサージングを防ぐ", "エキマニ冷却", "レブ上昇"], "explicacion": "閉じたスロットルからの圧力波からコンプレッサーを守ります。" },
+      "trb-5": { "texto": "ツインスクロールの主な利点は？", "opciones": ["オイル不要", "排気干渉を抑えてレスポンスと立ち上がりを改善", "IC不要", "WG不要"], "explicacion": "排気脈動を分離して効率良くタービンを回します。" },
+      "trb-6": { "texto": "可変ジオメトリーターボ(VGT)が低回転で羽根を絞る理由は？", "opciones": ["停止のため", "少ない排気ガスの流速を上げてラグを減らすため", "吸気遮断", "燃費悪化"], "explicacion": "通路を狭めてガス速度を高め素早く加給します。" }
+    }
+  }
+}

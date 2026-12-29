@@ -5,18 +5,20 @@ interface Props {
   id?: string;
   titulo?: string;
   preguntas: PreguntaQuiz[];
+  i18nPack?: string;
 }
 
 const {
   id = 'quiz',
   titulo = 'Poné a prueba lo que sabés',
   preguntas,
+  i18nPack = '',
 } = Astro.props;
 
 const preguntasJson = JSON.stringify(preguntas);
 ---
 
-<section id={id} class="quiz-card" data-quiz-root data-preguntas={preguntasJson}>
+<section id={id} class="quiz-card" data-quiz-root data-i18n-pack={i18nPack} data-preguntas={preguntasJson}>
   <div class="quiz-head">
     <div>
       <span class="eyebrow amber">Quiz · {preguntas.length} preguntas</span>
@@ -188,8 +190,12 @@ const preguntasJson = JSON.stringify(preguntas);
   };
 
   document.querySelectorAll<HTMLElement>('[data-quiz-root]').forEach((root) => {
-    const preguntas: PreguntaQuiz[] = JSON.parse(root.dataset.preguntas || '[]');
-    if (!preguntas.length) return;
+    const basePreguntas: PreguntaQuiz[] = JSON.parse(root.dataset.preguntas || '[]');
+    if (!basePreguntas.length) return;
+    const i18nPackUrl = root.dataset.i18nPack || '';
+    let preguntas: PreguntaQuiz[] = basePreguntas.map((q) => ({ ...q }));
+    let trPack: { preguntas?: Record<string, Record<string, { texto: string; opciones: string[]; explicacion: string }>> } | null = null;
+    let curLang = getLang();
 
     const bodyEl = root.querySelector<HTMLElement>('[data-quiz-body]')!;
     const progressEl = root.querySelector<HTMLElement>('[data-quiz-progress]')!;
@@ -335,7 +341,40 @@ const preguntasJson = JSON.stringify(preguntas);
       }
     });
 
+    const applyQuizLang = (lang: string) => {
+      curLang = (lang === 'pt' || lang === 'en' || lang === 'ja' ? lang : 'es');
+      const map = trPack?.preguntas?.[curLang];
+      preguntas = basePreguntas.map((q) => {
+        const tr = curLang !== 'es' && map?.[q.id] ? map[q.id] : null;
+        return tr ? { ...q, texto: tr.texto, opciones: tr.opciones, explicacion: tr.explicacion } : { ...q };
+      });
+      initRun();
+      renderQuestion();
+    };
+
+    const loadQuizPack = async () => {
+      if (!i18nPackUrl || trPack) return;
+      try {
+        const res = await fetch(i18nPackUrl);
+        if (res.ok) {
+          trPack = await res.json();
+          applyQuizLang(curLang);
+        }
+      } catch {
+        // fallback to Spanish
+      }
+    };
+
+    window.addEventListener('tgl:lang', (e) => {
+      const next = (e as CustomEvent<string>).detail;
+      if (next !== 'es' && !trPack) loadQuizPack();
+      applyQuizLang(next);
+    });
+
     initRun();
     renderQuestion();
+    if (curLang !== 'es' && i18nPackUrl) {
+      loadQuizPack();
+    }
   });
 </script>

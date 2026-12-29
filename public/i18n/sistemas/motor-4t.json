@@ -1,0 +1,66 @@
+{
+  "piezas": {
+    "pt": {
+      "arbol-levas": { "nombre": "Comando de válvulas", "funcion": "Gira sincronizado com o virabrequim (na metade das RPM) e usa seus ressaltos para abrir e fechar as válvulas no momento exato.", "pista": "Fica na parte alta do motor (cabeçote), logo acima das válvulas." },
+      "bujia": { "nombre": "Vela de ignição", "funcion": "Gera a faísca elétrica que acende a mistura comprimida de ar e combustível ao final da compressão.", "pista": "Vai centralizada no cabeçote, apontada para a câmara de combustão." },
+      "valvula-admision": { "nombre": "Válvula de admissão", "funcion": "Abre no tempo de admissão para deixar entrar ar (ou mistura ar-combustível) no cilindro.", "pista": "É a válvula do lado esquerdo, ligada ao duto de admissão." },
+      "valvula-escape": { "nombre": "Válvula de escape", "funcion": "Abre ao fim da combustão para expulsar os gases queimados para o coletor de escape.", "pista": "É a válvula do lado direito, ligada ao duto de escape." },
+      "piston": { "nombre": "Pistão", "funcion": "Sobe e desce dentro do cilindro vedado pelos anéis; comprime a mistura e recebe a força da combustão.", "pista": "É o corpo metálico cilíndrico com anéis dentro do cilindro." },
+      "bloque": { "nombre": "Bloco", "funcion": "Estrutura principal do motor que aloja os cilindros, galerias de arrefecimento e mancais do virabrequim.", "pista": "É a parede externa maciça que envolve o cilindro." },
+      "biela": { "nombre": "Biela", "funcion": "Conecta o pistão ao virabrequim e transmite o movimento linear para o colo do virabrequim.", "pista": "É o braço rígido que liga o pistão ao virabrequim." },
+      "ciguenal": { "nombre": "Virabrequim", "funcion": "Converte o movimento alternativo dos pistões em rotação contínua para enviar ao câmbio e às rodas.", "pista": "Fica na parte mais baixa do motor e possui contrapesos." }
+    },
+    "en": {
+      "arbol-levas": { "nombre": "Camshaft", "funcion": "Spins synchronized with the crankshaft (at half its RPM) using lobes to open and close valves at the exact time.", "pista": "Located at the top of the cylinder head, right above the valves." },
+      "bujia": { "nombre": "Spark plug", "funcion": "Creates the electric spark that ignites the compressed air-fuel mixture at the end of the compression stroke.", "pista": "Centered in the cylinder head pointing into the combustion chamber." },
+      "valvula-admision": { "nombre": "Intake valve", "funcion": "Opens during the intake stroke to let fresh air (or air-fuel mix) enter the cylinder.", "pista": "Left-side valve connected to the intake port." },
+      "valvula-escape": { "nombre": "Exhaust valve", "funcion": "Opens after combustion to expel burned gases into the exhaust manifold.", "pista": "Right-side valve connected to the exhaust port." },
+      "piston": { "nombre": "Piston", "funcion": "Moves up and down inside the cylinder sealed by rings; compresses the charge and receives combustion force.", "pista": "Metal cylinder with rings moving inside the bore." },
+      "bloque": { "nombre": "Engine block", "funcion": "Main structural casting housing the cylinders, coolant jackets and crankshaft bearings.", "pista": "Solid outer wall surrounding the cylinder bore." },
+      "biela": { "nombre": "Connecting rod", "funcion": "Connects the piston to the crankshaft, transferring linear push to the crankpin.", "pista": "Rigid arm linking the bottom of the piston to the crankshaft." },
+      "ciguenal": { "nombre": "Crankshaft", "funcion": "Converts reciprocating piston motion into rotational power sent to the gearbox and wheels.", "pista": "Lowest rotating shaft with round counterweights." }
+    },
+    "ja": {
+      "arbol-levas": { "nombre": "カムシャフト", "funcion": "クランクの半分の回転数で同期回転し、カム山でバルブを正確に開閉します。", "pista": "ヘッド上部、バルブのすぐ上にあります。" },
+      "bujia": { "nombre": "スパークプラグ", "funcion": "圧縮行程の終わりに火花を飛ばし、混合気に点火します。", "pista": "シリンダーヘッド中央、燃焼室の上にあります。" },
+      "valvula-admision": { "nombre": "吸気バルブ", "funcion": "吸気行程で開き、新気（または混合気）をシリンダー内に入れます。", "pista": "左側（吸気ポート側）のバルブです。" },
+      "valvula-escape": { "nombre": "排気バルブ", "funcion": "燃焼後に開き、排気ガスをエキマニへ押し出します。", "pista": "右側（排気ポート側）のバルブです。" },
+      "piston": { "nombre": "ピストン", "funcion": "シリンダー内を上下し、混合気の圧縮と燃焼圧力の受け止めを行います。", "pista": "リングを備えたシリンダー内の金属部品です。" },
+      "bloque": { "nombre": "シリンダーブロック", "funcion": "シリンダー・冷却水路・クランク軸受を支えるエンジンの土台です。", "pista": "シリンダー外側を囲む頑丈な壁です。" },
+      "biela": { "nombre": "コンロッド", "funcion": "ピストンとクランクシャフトをつなぎ、往復力を伝えます。", "pista": "ピストン下部とクランクを結ぶ棒状部品です。" },
+      "ciguenal": { "nombre": "クランクシャフト", "funcion": "ピストンの上下運動を回転運動に変えて駆動系へ伝えます。", "pista": "エンジン最下部にあるカウンターウェイト付き軸です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "m4t-1": { "texto": "Qual é a ordem correta dos 4 tempos em um motor Otto?", "opciones": ["Admissão, compressão, combustão (expansão), escape", "Compressão, admissão, escape, combustão", "Admissão, escape, compressão, combustão", "Combustão, compressão, admissão, escape"], "explicacion": "Entra a mistura (admissão), é comprimida (compressão), a faísca acende gerando trabalho (combustão) e saem os gases (escape)." },
+      "m4t-2": { "texto": "Quantas voltas o virabrequim dá para completar um ciclo de 4 tempos?", "opciones": ["1 volta (360°)", "2 voltas (720°)", "4 voltas (1440°)", "Meia volta (180°)"], "explicacion": "Cada tempo corresponde a 180°. Quatro tempos somam 720°, ou duas voltas completas." },
+      "m4t-3": { "texto": "Qual peça transforma o movimento linear do pistão em rotação?", "opciones": ["A vela", "O comando de válvulas", "O virabrequim (com a biela)", "Os anéis do pistão"], "explicacion": "A biela transmite a força do pistão ao colo excêntrico do virabrequim." },
+      "m4t-4": { "texto": "Em um motor 4 tempos, em que velocidade gira o comando em relação ao virabrequim?", "opciones": ["No dobro de RPM", "Nas mesmas RPM", "Na metade de RPM", "Não gira"], "explicacion": "Cada válvula abre uma vez a cada duas voltas do virabrequim." },
+      "m4t-5": { "texto": "Para que servem principalmente os anéis do pistão?", "opciones": ["Suavizar o som do escape", "Vedar a câmara de combustão e controlar o óleo na parede do cilindro", "Sincronizar o comando", "Esfriar a vela"], "explicacion": "Os anéis superiores vedam compressão e o inferior raspa o excesso de óleo." },
+      "m4t-6": { "texto": "O que ocorre se a correia dentada romper em um motor de interferência?", "opciones": ["Só apaga uma luz do painel", "O motor ganha potência", "Os pistões podem bater nas válvulas abertas causando dano grave", "Para só o ar-condicionado"], "explicacion": "Sem sincronia, pistões e válvulas colidem no ponto morto superior." },
+      "m4t-7": { "texto": "O que é o 'cruzamento de válvulas' (overlap)?", "opciones": ["Quando uma válvula cai no cilindro", "O instante em que admissão e escape ficam abertas juntas entre fim do escape e início da admissão", "Cruzar cabos de vela", "A folga da vela"], "explicacion": "Aproveita a inércia dos gases saindo para ajudar a admitir mistura fresca em alta." },
+      "m4t-8": { "texto": "Qual diferença típica na taxa de compressão geométrica entre motor aspirado e turbo de rua?", "opciones": ["O turbo costuma usar taxa um pouco menor para evitar detonação sob pressão", "O turbo sempre usa o dobro", "Não há relação", "Turbo não tem compressão"], "explicacion": "Com ar já comprimido, reduzir um pouco a taxa geométrica previne pré-ignição/batida de pino." }
+    },
+    "en": {
+      "m4t-1": { "texto": "What is the correct order of the 4 strokes in an Otto engine?", "opciones": ["Intake, compression, power (combustion), exhaust", "Compression, intake, exhaust, power", "Intake, exhaust, compression, power", "Power, compression, intake, exhaust"], "explicacion": "Fresh air/fuel enters, gets compressed, spark ignites it to produce work, then burned gases exit." },
+      "m4t-2": { "texto": "How many crankshaft revolutions complete one full 4-stroke cycle?", "opciones": ["1 turn (360°)", "2 turns (720°)", "4 turns (1440°)", "Half turn (180°)"], "explicacion": "Each stroke is 180° of crank rotation; four strokes equal 720° (2 full turns)." },
+      "m4t-3": { "texto": "Which part converts linear piston movement into rotation?", "opciones": ["Spark plug", "Camshaft", "Crankshaft (with connecting rod)", "Piston rings"], "explicacion": "The rod pushes on the offset crankpin to turn the crankshaft." },
+      "m4t-4": { "texto": "At what speed does the camshaft spin compared to the crankshaft in a 4-stroke engine?", "opciones": ["Twice the RPM", "Same RPM", "Half the RPM", "It doesn’t spin"], "explicacion": "Each valve only opens once per two crankshaft revolutions." },
+      "m4t-5": { "texto": "What is the main job of piston rings?", "opciones": ["Quiet the exhaust", "Seal combustion pressure and control oil on the cylinder wall", "Time the camshaft", "Cool the spark plug"], "explicacion": "Compression rings seal gases while the oil ring scrapes excess oil back down." },
+      "m4t-6": { "texto": "What happens if a timing belt snaps on an interference engine?", "opciones": ["Only a dash light turns off", "Temporary power gain", "Pistons can strike open valves causing severe damage", "Only A/C stops"], "explicacion": "Without synchronization, pistons collide with open valves near TDC." },
+      "m4t-7": { "texto": "What is valve overlap?", "opciones": ["A bent valve falling in", "The brief moment both intake and exhaust valves are open between exhaust end and intake start", "Crossed plug wires", "Spark plug gap"], "explicacion": "Outgoing exhaust inertia helps pull fresh charge in, boosting high-RPM breathing." },
+      "m4t-8": { "texto": "How does static compression ratio typically compare on a street turbo engine vs NA?", "opciones": ["Turbo usually runs slightly lower static compression to avoid knock under boost", "Turbo always doubles it", "No relation", "Turbo engines have no compression"], "explicacion": "Boost raises effective cylinder pressure, so slightly lower static CR keeps detonation in check." }
+    },
+    "ja": {
+      "m4t-1": { "texto": "4ストロークエンジンの正しい行程順は？", "opciones": ["吸気 → 圧縮 → 燃焼（膨張）→ 排気", "圧縮 → 吸気 → 排気 → 燃焼", "吸気 → 排気 → 圧縮 → 燃焼", "燃焼 → 圧縮 → 吸気 → 排気"], "explicacion": "新気を吸い、圧縮し、点火で仕事を得て、排気ガスを排出します。" },
+      "m4t-2": { "texto": "1サイクル（4行程）完了するのにクランクは何回転する？", "opciones": ["1回転 (360°)", "2回転 (720°)", "4回転 (1440°)", "半回転 (180°)"], "explicacion": "1行程180° × 4 = 720°（2回転）です。" },
+      "m4t-3": { "texto": "ピストンの往復運動を回転運動に変える部品は？", "opciones": ["スパークプラグ", "カムシャフト", "クランクシャフト（とコンロッド）", "ピストンリング"], "explicacion": "コンロッドが偏心したクランクピンを押して回転させます。" },
+      "m4t-4": { "texto": "4ストエンジンでカムシャフトはクランクの何倍の速さで回る？", "opciones": ["2倍", "同じ", "半分", "回らない"], "explicacion": "クランク2回転につき1回だけ各バルブを開くため半分です。" },
+      "m4t-5": { "texto": "ピストンリングの主な役割は？", "opciones": ["排気音を静かにする", "燃焼室の気密保持とシリンダー壁のオイル調整", "カム同期", "プラグ冷却"], "explicacion": "圧縮リングでガス漏れを防ぎ、オイルリングで余分な油を掻き落とします。" },
+      "m4t-6": { "texto": "干渉型エンジンでタイミングベルトが切れるとどうなる？", "opciones": ["警告灯が消えるだけ", "一時的にパワーアップ", "ピストンとバルブが衝突し重大損傷を起こす", "エアコンだけ止まる"], "explicacion": "同期が失われると開いたバルブにピストンが当たります。" },
+      "m4t-7": { "texto": "バルブオーバーラップとは？", "opciones": ["バルブ破損", "排気終盤と吸気始めに吸排気バルブが同時に開く瞬間", "プラグコード交差", "プラグ隙間"], "explicacion": "排気の慣性で新気を引き込み、高回転の充填効率を高めます。" },
+      "m4t-8": { "texto": "市販ターボ車の幾何学圧縮比はNA車と比べてどうなりがち？", "opciones": ["ノッキング防止のためやや低めに設定されることが多い", "常に2倍", "無関係", "圧縮しない"], "explicacion": "過給で実圧縮が上がるため、少し低くして異常燃焼を抑えます。" }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "piezas": {
+    "pt": {
+      "embrague": { "nombre": "Embreagem", "funcion": "Acopla e desacopla o motor do câmbio para sair do zero e trocar marchas suavemente.", "pista": "Fica na extrema esquerda entre motor e câmbio." },
+      "eje-primario": { "nombre": "Eixo piloto (primário)", "funcion": "Recebe o giro do disco de embreagem e leva para dentro da caixa.", "pista": "É o eixo horizontal azul que entra pela esquerda." },
+      "engranajes": { "nombre": "Engrenagens (marchas)", "funcion": "Pares de engrenagens que mudam a relação: curtas dão torque, longas reduzem RPM.", "pista": "São os pares de engrenagens verticais sobre os eixos." },
+      "sincronizador": { "nombre": "Sincronizador", "funcion": "Iguala velocidades do eixo e da engrenagem antes do engate para não 'arranhar'.", "pista": "É a luva laranja entre as engrenagens no eixo principal." },
+      "selectora": { "nombre": "Garfo e trambulador", "funcion": "Move o sincronizador quando você aciona a alavanca de câmbio.", "pista": "É a haste rosa acima que desce até o sincronizador." },
+      "eje-secundario": { "nombre": "Eixo secundário (saída)", "funcion": "Entrega o giro já convertido ao cardã ou diferencial.", "pista": "É o eixo horizontal verde saindo pela direita." }
+    },
+    "en": {
+      "embrague": { "nombre": "Clutch", "funcion": "Connects and disconnects engine power from the gearbox for smooth starts and shifts.", "pista": "Far left between the engine and gearbox housing." },
+      "eje-primario": { "nombre": "Input shaft", "funcion": "Receives rotation from the clutch disc and feeds it into the transmission.", "pista": "Horizontal blue shaft entering from the left." },
+      "engranajes": { "nombre": "Gear sets", "funcion": "Paired gears that change ratios: short gears multiply torque, tall gears lower RPM.", "pista": "Vertical gear pairs mounted along the shafts." },
+      "sincronizador": { "nombre": "Synchronizer", "funcion": "Matches shaft and gear speed via friction cones before locking to prevent grinding.", "pista": "Orange collar between gears on the main shaft." },
+      "selectora": { "nombre": "Shift fork & lever", "funcion": "Slides the synchronizer sleeve when you move the shifter.", "pista": "Pink vertical rod above leading down to the synchronizer." },
+      "eje-secundario": { "nombre": "Output shaft", "funcion": "Sends the selected gear ratio out to the driveshaft or differential.", "pista": "Horizontal green shaft exiting on the right." }
+    },
+    "ja": {
+      "embrague": { "nombre": "クラッチ", "funcion": "エンジンとミッションの動力を断続し発進・変速を行います。", "pista": "左端、エンジンとミッションの間です。" },
+      "eje-primario": { "nombre": "インプットシャフト", "funcion": "クラッチからの回転をミッション内部へ入力します。", "pista": "左から入る青い横軸です。" },
+      "engranajes": { "nombre": "ギアセット（各速）", "funcion": "ギア比を変えてトルク重視・巡航重視を切り替えます。", "pista": "軸上に並ぶ縦の歯車ペアです。" },
+      "sincronizador": { "nombre": "シンクロナイザー", "funcion": "軸とギアの回転差を合わせてギア鳴りを防ぎます。", "pista": "中央のオレンジ色のスリーブです。" },
+      "selectora": { "nombre": "シフトフォーク＆レバー", "funcion": "シフト操作に応じてシンクロをスライドさせます。", "pista": "上からシンクロへ伸びるピンク色の棒です。" },
+      "eje-secundario": { "nombre": "アウトプットシャフト", "funcion": "変速後の回転をプロペラシャフトやデフへ出力します。", "pista": "右側へ出る緑色の横軸です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "cjm-1": { "texto": "O que a embreagem faz ao pisar no pedal?", "opciones": ["Freia a frente", "Desacopla motor e câmbio para trocar marchas ou parar sem morrer", "Desliga injeção", "Trava diferencial"], "explicacion": "Alivia a pressão no disco interrompendo o fluxo de força." },
+      "cjm-2": { "texto": "Por que a 1ª marcha tem mais força que a 5ª?", "opciones": ["Injeta mais gasolina", "Relação maior: o motor gira mais vezes por volta da roda", "Abre escape", "Pesa menos"], "explicacion": "Multiplica o torque para vencer a inércia inicial." },
+      "cjm-3": { "texto": "Qual a função do sincronizador?", "opciones": ["Esfriar óleo", "Igualar velocidades antes do engate evitando arranhar", "Subir pedal", "Aumentar boost"], "explicacion": "Sem ele seria preciso fazer dupla embreagem." },
+      "cjm-4": { "texto": "Por que evitar descansar o pé no pedal de embreagem?", "opciones": ["Gasta pneu", "Desgasta rolamento e disco podendo patinar", "Desliga ABS", "Vibra volante"], "explicacion": "Mesmo leve pressão reduz a carga do platô." },
+      "cjm-5": { "texto": "Vantagem do rev-matching nas reduções?", "opciones": ["Evita trancos, protege a transmissão e evita travar rodas motrizes", "Mais velocidade final", "Só em automáticos", "Esfria freio"], "explicacion": "Iguala as RPM antes de acoplar a marcha menor." },
+      "cjm-6": { "texto": "O que diferencia uma dog-box sequencial de competição?", "opciones": ["Acoplamento por garras sem sincronizadores: trocas ultrarrápidas, porém mais ruidosa e brusca", "Sem engrenagens", "Só 2 marchas", "Ar comprimido"], "explicacion": "Foco total em velocidade de troca sob carga." }
+    },
+    "en": {
+      "cjm-1": { "texto": "What happens when you press the clutch pedal?", "opciones": ["Applies front brakes", "Disconnects engine from gearbox to shift or stop without stalling", "Cuts fuel", "Locks diff"], "explicacion": "Releases clamp force on the clutch disc." },
+      "cjm-2": { "texto": "Why is 1st gear stronger than 5th gear?", "opciones": ["More fuel", "Higher reduction ratio multiplies engine torque to the wheels", "Opens exhaust", "Lighter"], "explicacion": "More engine spins per wheel spin = more torque." },
+      "cjm-3": { "texto": "What is the synchronizer’s job?", "opciones": ["Cool oil", "Match shaft and gear speeds before engagement to stop grinding", "Lift pedal", "Raise boost"], "explicacion": "Without synchros you must double-clutch shifts." },
+      "cjm-4": { "texto": "Why shouldn’t you rest your foot on the clutch pedal while driving?", "opciones": ["Wears tires", "Causes premature throw-out bearing and clutch disc wear", "Turns off ABS", "Shakes wheel"], "explicacion": "Light pressure partially unloads the pressure plate." },
+      "cjm-5": { "texto": "What is the benefit of rev-matching on downshifts?", "opciones": ["Smooth engagement, less drivetrain stress, avoids locking drive wheels", "Higher top speed", "Auto only", "Cools brakes"], "explicacion": "A quick throttle blip matches lower-gear RPM." },
+      "cjm-6": { "texto": "How does a racing dog-box differ from a street synchromesh gearbox?", "opciones": ["Uses dog rings instead of synchros for ultra-fast shifts (harsh/noisy)", "No gears", "2 speeds only", "Air powered"], "explicacion": "Trades street comfort for millisecond full-load shifts." }
+    },
+    "ja": {
+      "cjm-1": { "texto": "クラッチペダルを踏むと何が起きる？", "opciones": ["前輪ブレーキ", "エンジンとミッションを切り離し変速や停止を可能にする", "燃料カット", "デフロック"], "explicacion": "ディスクへの圧着力を解除し動力を遮断します。" },
+      "cjm-2": { "texto": "1速が5速より力強い理由は？", "opciones": ["燃料増量", "減速比が大きくトルクが増幅されるから", "排気開放", "軽量"], "explicacion": "タイヤ1回転あたりのエンジン回転数が多くなります。" },
+      "cjm-3": { "texto": "シンクロナイザーの役割は？", "opciones": ["オイル冷却", "回転差を揃えてギア鳴りを防ぐ", "ペダル上昇", "ブースト上昇"], "explicacion": "ないとダブルクラッチが必要になります。" },
+      "cjm-4": { "texto": "走行中にクラッチへ足を乗せ続けない理由は？", "opciones": ["タイヤ摩耗", "レリーズベアリングやディスクの早期摩耗・滑りを防ぐため", "ABS停止", "ハンドル振動"], "explicacion": "わずかな踏力でも半クラッチ状態になります。" },
+      "cjm-5": { "texto": "シフトダウン時のレブマッチの利点は？", "opciones": ["衝撃軽減・駆動系保護・タイヤロック防止", "最高速アップ", "AT専用", "ブレーキ冷却"], "explicacion": "ブリッピングで低いギアの回転数に合わせます。" },
+      "cjm-6": { "texto": "競技用ドグミッションの最大の特徴は？", "opciones": ["シンクロを持たずドグ噛み合いで超高速変速（音・衝撃大）", "ギアなし", "2速のみ", "空気圧駆動"], "explicacion": "快適性より瞬時の変速スピードを優先します。" }
+    }
+  }
+}

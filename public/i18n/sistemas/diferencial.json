@@ -1,0 +1,54 @@
+{
+  "piezas": {
+    "pt": {
+      "pinon": { "nombre": "Pinhão de ataque", "funcion": "Recebe o giro do cardã e o transmite a 90° para a coroa, multiplicando o torque.", "pista": "É a engrenagem cônica verde que desce do cardã." },
+      "corona": { "nombre": "Coroa", "funcion": "Gira movida pelo pinhão e faz rotar toda a caixa de satélites. Define a relação final.", "pista": "É a grande engrenagem vertical laranja." },
+      "satelites": { "nombre": "Satélites", "funcion": "Em linha reta giram junto com a caixa; em curva compensam a diferença de velocidade entre as rodas.", "pista": "São as engrenagens rosas acima e abaixo dentro da caixa." },
+      "planetarios": { "nombre": "Planetários", "funcion": "Acoplados aos semieixos, recebem o giro dos satélites e enviam às rodas.", "pista": "São as engrenagens ciano laterais ligadas aos semieixos." },
+      "caja-satelites": { "nombre": "Caixa de satélites", "funcion": "Carcaça presa à coroa que segura satélites e planetários. No LSD aloja discos ou helicoidais.", "pista": "É a estrutura cinza central dentro do diferencial." },
+      "palieres": { "nombre": "Semieixos", "funcion": "Barras laterais que levam o torque final diretamente aos cubos das rodas.", "pista": "São as barras horizontais azuis saindo para os lados." }
+    },
+    "en": {
+      "pinon": { "nombre": "Pinion gear", "funcion": "Takes driveshaft rotation and turns it 90° into the ring gear, multiplying torque.", "pista": "Green conical gear coming down from the driveshaft." },
+      "corona": { "nombre": "Ring gear", "funcion": "Driven by the pinion to spin the carrier. Ring/pinion ratio sets the final drive.", "pista": "Large vertical orange gear inside the housing." },
+      "satelites": { "nombre": "Spider gears", "funcion": "Spin with the carrier going straight; rotate on their axis in turns to allow wheel speed difference.", "pista": "Pink gears top and bottom inside the carrier." },
+      "planetarios": { "nombre": "Side gears", "funcion": "Splined directly to the axles, receiving torque from the spider gears.", "pista": "Cyan side gears connected to the axle shafts." },
+      "caja-satelites": { "nombre": "Differential carrier", "funcion": "Cage bolted to the ring gear holding the internal gears (and clutch packs in an LSD).", "pista": "Central grey housing surrounding the spider and side gears." },
+      "palieres": { "nombre": "Axle shafts", "funcion": "Transmit final torque sideways directly to the left and right wheel hubs.", "pista": "Horizontal blue bars running outward to the wheels." }
+    },
+    "ja": {
+      "pinon": { "nombre": "ピニオンギア", "funcion": "プロペラシャフトの回転を90度変換しリングギアへ伝えます。", "pista": "上部から降りる緑色のギアです。" },
+      "corona": { "nombre": "リングギア", "funcion": "ピニオンに駆動されデフケース全体を回します。ファイナル比を決定します。", "pista": "左側の大きなオレンジ色の縦ギアです。" },
+      "satelites": { "nombre": "ピニオン（スパイダー）ギア", "funcion": "旋回時に自転して左右輪の回転差を吸収します。", "pista": "ケース内上下のピンク色ギアです。" },
+      "planetarios": { "nombre": "サイドギア", "funcion": "ドライブシャフトに直結し左右輪へ駆動を伝えます。", "pista": "ケース内左右の水色ギアです。" },
+      "caja-satelites": { "nombre": "デフケース（キャリア）", "funcion": "リングギアに固定され内部ギア（LSDではクラッチ板）を収めます。", "pista": "中央の灰色の枠です。" },
+      "palieres": { "nombre": "ドライブシャフト", "funcion": "最終トルクを左右のホイールハブへ伝達します。", "pista": "左右へ伸びる青い横棒です。" }
+    }
+  },
+  "preguntas": {
+    "pt": {
+      "dif-1": { "texto": "Para que existe o diferencial?", "opciones": ["Frear mais rápido", "Permitir que roda interna e externa girem em velocidades diferentes em curvas", "Aumentar cavalos", "Desligar uma roda"], "explicacion": "A roda externa percorre mais distância numa curva." },
+      "dif-2": { "texto": "O que ocorre no diferencial aberto se uma roda fica no ar ou lama?", "opciones": ["Toda força vai para a outra", "A roda sem aderência patina sozinha e o carro perde tração", "O motor desliga", "Bloqueia sozinho"], "explicacion": "O torque máximo fica limitado ao da roda com menor resistência." },
+      "dif-3": { "texto": "O que é uma relação final mais 'curta' (ex. 4.10 vs 3.55)?", "opciones": ["Cardã menor", "Mais voltas do pinhão por giro de roda: melhor aceleração e RPM mais alta em estrada", "Mais velocidade final sempre", "Rodas menores"], "explicacion": "Ótima para drift, rali e arrancada." },
+      "dif-4": { "texto": "Vantagem do LSD frente ao diferencial soldado na rua?", "opciones": ["Permite curvar suave e bloqueia parcialmente sob torque/destracionamento", "Faz mais barulho", "Nunca patina", "Só funciona em FWD"], "explicacion": "O soldado arrasta pneus em manobras fechadas." },
+      "dif-5": { "texto": "No drift, diferença entre LSD 1-way, 1.5-way e 2-way?", "opciones": ["Número de rodas", "Quando bloqueia: 1-way só acelerando; 2-way acelerando e desacelerando; 1.5-way intermediário", "Tipo de óleo", "Tamanho do pinhão"], "explicacion": "O 2-way dá mais estabilidade nas transições e freio motor." },
+      "dif-6": { "texto": "Característica do diferencial Torsen frente ao de discos?", "opciones": ["Sem discos de desgaste, mas perde efeito se uma roda ficar 100% no ar", "Bloqueia 100% no ar", "Só em elétricos", "Sem óleo"], "explicacion": "Ele multiplica o torque disponível na roda com menor aderência." }
+    },
+    "en": {
+      "dif-1": { "texto": "Why do cars have a differential?", "opciones": ["Shorter braking", "To let inner and outer wheels spin at different speeds in turns", "More horsepower", "Shut off one wheel"], "explicacion": "The outside wheel travels a longer arc through a corner." },
+      "dif-2": { "texto": "What happens with an open diff if one driven wheel is on ice or in the air?", "opciones": ["All torque goes to grip wheel", "The low-grip wheel spins freely and the car barely moves", "Engine shuts off", "Locks automatically"], "explicacion": "An open diff sends equal torque to both sides, capped by the slipping wheel." },
+      "dif-3": { "texto": "What does a 'shorter' final drive (e.g. 4.10 vs 3.55) mean?", "opciones": ["Shorter driveshaft", "More pinion turns per wheel turn: quicker acceleration, higher highway RPM", "Always higher top speed", "Smaller tires"], "explicacion": "Preferred for drift, rally and drag launches." },
+      "dif-4": { "texto": "Why is an LSD better than a welded diff on the street?", "opciones": ["Turns smoothly in daily driving and locks progressively under load", "Louder", "Never spins tires", "FWD only"], "explicacion": "Welded diffs bind and chirp tires in tight parking maneuvers." },
+      "dif-5": { "texto": "In drifting, what separates 1-way, 1.5-way and 2-way LSDs?", "opciones": ["Wheel count", "Locking direction: 1-way accel only, 2-way accel & decel, 1.5-way full accel / partial decel", "Oil grade", "Pinion size"], "explicacion": "2-way LSDs keep rear stability on throttle lift and transitions." },
+      "dif-6": { "texto": "What defines a Torsen (helical) LSD vs a clutch-type LSD?", "opciones": ["No wearing clutch plates, but loses effect if one wheel has zero grip (in the air)", "100% locked in air", "EV only", "Needs no oil"], "explicacion": "It multiplies available torque — zero times any bias ratio is still zero." }
+    },
+    "ja": {
+      "dif-1": { "texto": "デファレンシャルが必要な理由は？", "opciones": ["制動距離短縮", "カーブで内外輪の回転差を許容するため", "馬力向上", "片輪停止"], "explicacion": "外輪は内輪より長い距離を進むためです。" },
+      "dif-2": { "texto": "オープンデフで片輪が氷上や宙に浮くと？", "opciones": ["もう片輪へ100%伝達", "滑る側だけ空転し進みにくくなる", "エンジン停止", "自動ロック"], "explicacion": "抵抗の少ない方へ回転が逃げてしまいます。" },
+      "dif-3": { "texto": "ファイナル比が「ショート」（例: 4.10 vs 3.55）とは？", "opciones": ["シャフトが短い", "加速が鋭くなり高速巡航の回転数が高くなる", "最高速が常に伸びる", "タイヤが小さい"], "explicacion": "ドリフトやラリーで多用されます。" },
+      "dif-4": { "texto": "街乗りでデフロックよりLSDが優れる点は？", "opciones": ["通常は滑らかに曲がり負荷時のみ差動制限する", "音が大きい", "絶対に滑らない", "FF専用"], "explicacion": "デフロックは低速旋回でタイヤを引きずります。" },
+      "dif-5": { "texto": "1-way / 1.5-way / 2-way LSDの違いは？", "opciones": ["タイヤ数", "効き方：1wayは加速のみ、2wayは加減速、1.5wayは加速強＋減速弱", "オイル種類", "ギアサイズ"], "explicacion": "ドリフトでは減速側も効く2wayが安定します。" },
+      "dif-6": { "texto": "トルセンLSDの特徴は？", "opciones": ["クラッチ板がなく摩耗しにくいが片輪完全浮きでは効果薄", "空中で100%ロック", "EV専用", "オイル不要"], "explicacion": "トルク感応式のため抵抗ゼロでは増幅できません。" }
+    }
+  }
+}
