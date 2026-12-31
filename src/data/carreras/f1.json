@@ -1,6 +1,6 @@
 {
   "temporada": 2026,
-  "actualizadoUtc": "2026-12-30T13:52:16.084Z",
+  "actualizadoUtc": "2026-12-31T14:04:50.616Z",
   "fuente": "https://api.jolpi.ca/ergast/f1/2026.json",
   "carreras": [
     {
@@ -188,42 +188,5 @@
       "fechaUtc": "2026-12-06T13:00:00Z"
     }
   ],
-  "ultimoResultado": {
-    "ronda": 23,
-    "nombre": "Abu Dhabi Grand Prix",
-    "circuito": "Yas Marina Circuit",
-    "fechaUtc": "2026-12-06T12:00:00Z",
-    "podio": [
-      {
-        "posicion": 1,
-        "piloto": "Max Verstappen",
-        "equipo": "Red Bull",
-        "tiempo": "1:27:36.635"
-      },
-      {
-        "posicion": 2,
-        "piloto": "Oscar Piastri",
-        "equipo": "McLaren",
-        "tiempo": "+1.672"
-      },
-      {
-        "posicion": 3,
-        "piloto": "Andrea Kimi Antonelli",
-        "equipo": "Mercedes",
-        "tiempo": "+2.315"
-      },
-      {
-        "posicion": 4,
-        "piloto": "George Russell",
-        "equipo": "Mercedes",
-        "tiempo": "+9.533"
-      },
-      {
-        "posicion": 5,
-        "piloto": "Lando Norris",
-        "equipo": "McLaren",
-        "tiempo": "+13.790"
-      }
-    ]
-  }
+  "ultimoResultado": null
 }
